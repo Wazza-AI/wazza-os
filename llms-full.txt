@@ -255,7 +255,7 @@ Troubleshooting →](https://os-guide.wazza.ai/troubleshooting.html)
 
 ## What's new in this release
 
-**Wazza OS 0.3.1** (build 344048ba2f7d, published 2026-11-27): a lighter download with a smaller VM image that keeps your files from 0.3, Wazza OS shown as one process, one Applications page that fills your screen for every VM, and many fixes to Chats, apps, tabs and updates. Every change is on [What's new](https://os-guide.wazza.ai/whats-new.html); the main ones:
+**Wazza OS 0.3.1** (build d281a0be9bb4, published 2026-11-26): a lighter download with a smaller VM image that keeps your files from 0.3, Wazza OS shown as one process, one Applications page that fills your screen for every VM, and many fixes to Chats, apps, tabs and updates. Every change is on [What's new](https://os-guide.wazza.ai/whats-new.html); the main ones:
 
 - The VM image is smaller, so the download is lighter. When you update from 0.3, your files, Chats and settings in the VM come over to the new image ([The Update page](https://os-guide.wazza.ai/update.html)).
 - One **Applications** page for all your VMs, filling the window, with a right-click menu everywhere and each running VM's CPU and memory on it; with two or more VMs, every tab shows which VM it belongs to ([Apps](https://os-guide.wazza.ai/apps.html)).
@@ -277,7 +277,7 @@ Troubleshooting →](https://os-guide.wazza.ai/troubleshooting.html)
 
 ## About this manual
 
-- Written for **Wazza OS 0.3.1** (build 344048ba2f7d, published 2026-11-27). The screenshots come from a test computer (Ubuntu 24.04, GNOME) running Wazza OS 0.2.0: alpha 2 and the builds that followed it, whose screens are the same.
+- Written for **Wazza OS 0.3.1** (build d281a0be9bb4, published 2026-11-26). The screenshots come from a test computer (Ubuntu 24.04, GNOME) running Wazza OS 0.2.0: alpha 2 and the builds that followed it, whose screens are the same.
 - Press `/` anywhere to search every page and heading; the search works offline.
 - The sun and moon button switches between dark (the default, like the app) and light.
 - Words in **bold** are what Wazza OS shows on screen: a button, a tab, a menu item. Home › Sign in › API keys means: open Home, then Sign in, then its API keys tab.
@@ -856,10 +856,42 @@ Tell the Wazza team what went wrong: what happened and what you expected. You ma
 
 ---
 
-Page: What's new in 0.3.1 (Start here)
+Page: What's new in 0.3.3 (Start here)
 Address: https://os-guide.wazza.ai/whats-new.html
 
 # What's new
+
+What changed in Wazza OS 0.3.3, since version 0.3.1: you can talk to your agents, in the new Voice app next to Chat, in Voice Computer Control next to Computer Control, and with a mic button in every Chat; Chats no longer stop with "can't reach the server"; and the 3D apps start and install again. Below it, what changed in 0.3.1 since 0.3, and in 0.3 since version 0.2.0.
+
+## 0.3.3 in short
+
+- Voice, a new app next to Chat: talk to your agent and hear its answer. A quick voice answers at once and hands real work to the tab's main Chat, which keeps working while you talk. The conversation stays in the Chat. See [Voice](https://os-guide.wazza.ai/voice.html).
+- Voice Computer Control, next to Computer Control: talk to an agent that uses your own computer's screen, keyboard and mouse.
+- A mic button in every Chat: click it once and it listens for one message, double-click it and it keeps listening. Only the Chat's own messages are read aloud; talking over the reading stops it most of the time, and a click on the mic button always does.
+- Talking over the voice stops it most of the time; the Stop button, a click on the orb and the talk key always stop it.
+- "Hey Wazza": turn on the wake word in a Voice tab's settings (it is off until you do), then say it to start talking. It may not hear some voices in noisy rooms. The mic button and the talk key always work.
+- Two natural voices, Spencer and Fairy Godmother, read the answers with pauses at the punctuation, at the speed you choose.
+- When you finish speaking, a soft sound says that Voice heard you, and it waits a moment in case you go on.
+- Speech to text runs on this computer: your voice never leaves it, only the words go to the Chat's model, as typed words do. Voice understands and speaks English.
+- Your microphone stays yours: Voice runs in its own sealed program with no network, and when you mute, the microphone closes at once.
+- Voice hears you over the noise of the room, and over its own reply when you use headphones.
+- Common voice commands work at once, with no model: say "stop", "say that again", "slower" or "what time is it".
+- What Wazza says and what it shows happen together: as your agent says "here are your settings", the settings come up.
+- Wazza reads a text aloud to you, paragraph by paragraph, and you steer it by voice: "wait", "go on", "go back", "skip this part". The paragraph it reads shows in the Voice tab, its sentence marked.
+- Ask Wazza to do things by voice: "Build me a website", "Show me the website", "Make the title blue". In Voice Computer Control it says each step as it does it, and a lesson's slides come up as it talks about them.
+- Your agents work freely in the background; they change what is on your screen only when you ask by voice, and how Voice listens stays the way you set it.
+- The tabs a Voice tab's agents open sit beside it in its tab group.
+- The pauses between Wazza's sentences are as long as people pause when they talk.
+- When an answer takes a moment, Wazza first says a short word, such as "One moment".
+- Hold Ctrl+Alt+Space or the mic button to talk. To use the key while another app is in front, turn on **Talk key in every app** in Settings › Chats & agents › Voice.
+- The voice orb shows when Voice listens, hears you, thinks and speaks, in every theme, and it uses no processor time while it is hidden or still.
+- The voice models download the first time you open Voice, from their own official sources, checked before use.
+- Wazza OS picks the fastest speech code your processor runs, so speech is real time on most processors of the last ten years.
+- Chats on Anthropic models with your own subscription no longer stop with "can't reach the server": a dropped connection comes back by itself, in the same Chat, so you no longer need to fork the conversation.
+- Godot starts in its VM tab again instead of stopping at once ("signal 6").
+- FreeCAD starts in its VM tab again, the same way.
+- Blender installs again: when download.blender.org refuses the download, Wazza OS takes Blender's official mirrors.
+- Wazza OS uses less memory when it is idle with no tab open.
 
 What changed in Wazza OS 0.3.1, since version 0.3: a lighter download with a smaller VM image that keeps your files from 0.3, Wazza OS shown as one process, one Applications page that fills your screen for every VM, and many fixes to Chats, apps, tabs and updates. Below it, what changed in 0.3 since version 0.2.0.
 
@@ -875,10 +907,9 @@ What changed in Wazza OS 0.3.1, since version 0.3: a lighter download with a sma
 - Kdenlive is no longer inside the download: it downloads the first time you open it.
 - All the 3D apps install, and every app install shows its download moving, as Wazza OS's own installer now does.
 - Installing an app such as Brave no longer adds a second app without an icon to Your apps, and Uninstall removes the app's package and only its own files.
-- Settings › General › Web browser: one choice of browser for every web app and every web link. A link opened inside a VM goes to that browser too, the one already running in your tab, instead of starting a second copy of it, and a web app such as YouTube runs in Brave when Brave is your choice, and one that falls back to Chromium when your chosen browser cannot run it opens with its sound, instead of an "AudioDenied" error; the first web app you open in Brave on a VM where Brave never ran starts in Brave too, with no first-run analytics notice on top of it.
-- Web apps and Incognito tabs keep their temporary browser profiles on the VM's disk and remove them when their tab closes, so many open web apps no longer fill the VM's memory; the private sign-in tab keeps its profile in memory only.
+- Settings › General › Web browser: one choice of browser for every web app and every web link. A link opened inside a VM goes to that browser too, the one already running in your tab, instead of starting a second copy of it, and a web app such as YouTube runs in Brave when Brave is your choice, and one that falls back to Chromium when your chosen browser cannot run it opens with its sound, instead of an "AudioDenied" error.
 - wsurf installs in the snap Chromium as in every other Chromium-based browser, and websites no longer take Chromium for a bot.
-- The Chat shown when Wazza OS opens starts its agent at once, so its model menu is ready, also the first time after an update. While a VM installs its security updates before its desktop, its start page says so. When the VM's disk is slow at that moment, the Chat waits for the VM and starts once it answers, instead of staying stuck. While a new Chat starts, its status shows each step of the start, such as Starting Hermes, and the slow disk while it waits for it, instead of "Chat ACP connection has not been observed" through the whole start.
+- The Chat shown when Wazza OS opens starts its agent at once, so its model menu is ready, also the first time after an update. While a VM installs its security updates before its desktop, its start page says so.
 - Agents look for Wazza OS's own skill for a task first, and make a file you ask for in its app's window, installing the app first when needed.
 - In a Chat, a line from Wazza OS that comes while an answer is being written is shown after the answer. A folded Thinking stays folded while it runs and says it is still running. An agent's own Chat shows the same agents control as the main Chat.
 - A Hermes Chat on Wazza OS MiMo sees Drive's screen, and a Chat whose model cannot read images gets a description of the screen instead.
@@ -910,7 +941,7 @@ What changed in Wazza OS 0.3.1, since version 0.3: a lighter download with a sma
 ### Apps
 
 - Sticky Notes opens again.
-- Wave Terminal, ONLYOFFICE and FreeCAD no longer cover your work with their first-run screens.
+- Wave Terminal and ONLYOFFICE no longer cover your work with their first-run screens.
 - Slides an agent makes in ONLYOFFICE show on screen.
 - An app tab restored after an app update is no longer blank.
 - An install that waits for the VM's own updates says so.
@@ -936,7 +967,7 @@ What changed in Wazza OS 0.3.1, since version 0.3: a lighter download with a sma
 - A Chat's agent does its web work in the apps you see, never in a hidden browser of its own.
 - An agent that checks on an app it started with a wrong id is told its own app starts by their exact ids, so it can go on.
 - An agent typing in a web page can press any printable key, such as "." or "@".
-- A helper agent that a Chat's model asks for starts also when the request does not say whether the helper is shown, and in a Hermes Chat also when the model writes the request slightly wrong (a stray closing bracket, or true or false in quotes).
+- A helper agent that a Chat's model asks for starts also when the request does not say whether the helper is shown.
 
 ### Drive
 
@@ -2179,7 +2210,7 @@ Version 0.3 (build 485dbf2b8dbf) brought these changes since version 0.2.0 (buil
 - The helper's probe connects, and probe-x11 asks Wazza OS's own X display.
 - The build writes its interface bundle under a lock.
 - A unit build hashes its own executable up to 4 GiB; the product keeps 1 GiB.
-- The not-confirmed words keep where the timeout comes from, "(the tool call timeout, Settings › Agent)".
+- The not-confirmed words keep where the timeout comes from, "(the tool call timeout, Settings › Chats & agents › Time limits)".
 - A call that timed out while its workspace effect was out with the window says it was not confirmed, never "closed" and never "NOT closed".
 - (a) x option (i): a tab drawn closing carries no update words.
 - Docs: Check::Dpkg's doc drops its unproven remark that a minimal guest has no awk.
@@ -3986,6 +4017,141 @@ Good first requests: "look at my screen and tell me what is open (do not click)"
 - A session reopened from [History](https://os-guide.wazza.ai/window.html#history) shows its conversation but cannot take new messages yet: start a new Computer Control session to go on.
 
 See also [Privacy and security](https://os-guide.wazza.ai/privacy-security.html).
+
+
+---
+
+Page: Voice: talk to your agents (Work with agents)
+Address: https://os-guide.wazza.ai/voice.html
+
+# Voice
+
+Voice lets you talk to your agents and hear them answer. You speak, Wazza OS turns your words into text on this computer, the agent answers, and a voice reads the answer aloud. The conversation stays in the Chat, so you can read it and type in it at any time. Voice understands and speaks English.
+
+- **What**: Talk to an agent and hear its answer
+
+- **Where**: The Voice and Voice Computer Control apps, and the mic button in every Chat
+
+- **Needs**: A microphone, and a one-time download of the voice models
+
+- **Stays on this computer**: Your voice: only the words it recognizes go to the Chat's model, as typed words do
+
+- **Ends**: When you mute, close the tab, or switch to another tab
+
+## Open Voice
+
+Open **Voice** from the Applications page, next to Chat. Its tab opens muted: tap the orb in the middle of the screen to start talking. Only your own tap or click starts it listening.
+
+A quick voice answers you at once, and hands real work to the tab's main Chat, which keeps working while you talk. Pick the models with the **Model** button in the row at the bottom.
+
+**Voice Computer Control**, next to Computer Control, is the same for an agent that uses your own computer's screen, keyboard and mouse ([Computer Control](https://os-guide.wazza.ai/computer-control.html)).
+
+Voice listens only in the tab you are looking at: switch to another tab and it stops listening; come back and it listens again. To keep one Voice tab listening while you work in other tabs, turn on **Keep listening when I switch tabs** in its **Audio & Voice** settings. The voice button in the top bar shows what the listening tab is doing.
+
+## How to talk to Wazza
+
+- Tap the orb in the middle of the screen to talk. The word under it says what Voice is doing: **Tap to talk**, **Listening**, **Thinking** or **Speaking**.
+- Tap it again to stop listening, or to stop Wazza while it speaks. With the keyboard, Tab to the orb and press Enter or Space.
+- Your words and Wazza's answers appear as quiet lines under the orb. Press / to type to Wazza instead.
+- The row at the bottom holds the rest: **Mute**, the listening mode, your microphone and speaker (tap them to pick others), the models, **Main** for the tab's main Chat and its agents, **Focus** and **Audio & Voice**.
+- You can change a model while you talk: pick another one in the row's model choice, or ask your agent to use another. The next answer comes from the new model, and the conversation goes on.
+- When an answer takes a moment, Wazza says a short word first, such as "One moment", so you know it heard you. It never says it over you, and never the same one twice in a row.
+- What Wazza says and what it shows happen together: when your agent says "here are your settings", the settings come up as it says it.
+- The tabs your Voice tab's agents open sit beside it, in its tab group, as a Chat's agents do.
+
+## The mic button in a Chat
+
+Every Chat has a mic button beside its message box.
+
+- Click it once: it listens for one message, then sends it.
+- Double-click it: it keeps listening, and sends each message as you finish it. Click again to stop.
+- Only the Chat's own messages to you are read aloud.
+- Speak while it reads, and it stops reading.
+
+## Ways to listen
+
+Choose how the tab listens with the switch on its voice bar:
+
+| Mode | The microphone | How you start talking |
+|---|---|---|
+| **Always listening** | Open while the tab is shown and unmuted | You speak |
+| **Push to talk** | Open only while you hold the key | You hold the key while you speak |
+| **Hey Wazza** | Listening only for "Hey Wazza" | You say "Hey Wazza" |
+
+Hey Wazza is off until you turn on **Wake word ("Hey Wazza")** in the tab's Audio & Voice settings. It may not hear some voices in noisy rooms. The mic button and the talk key always work.
+
+The talk key is **Ctrl+Alt+Space**. Hold it, or hold the mic button, and speak: Wazza listens while you hold it. A quick tap mutes or unmutes the tab. While Voice is listening, holding the talk key mutes it for as long as you hold it.
+
+To use the talk key while another app is in front, choose **Ctrl+Alt+Space** for **Talk key in every app** in Settings › Chats & agents › Voice. It is off until you turn it on, and your desktop asks you once to allow it. If your desktop cannot offer it, the key works while Wazza OS is in front.
+
+## When it heard you
+
+When you finish speaking, a soft, short sound says that Voice heard you, and the orb pulses. It then waits a moment in case you go on: speak again within it and your words join the same message. Turn on **Wait for me (a longer pause before I answer)** if you often pause in the middle of a sentence.
+
+## Interrupt it at any time
+
+Talking over the voice stops it most of the time; the **Stop** button, a click on the orb and the talk key always stop it.
+
+It does not take its own voice for yours: while it speaks, what the microphone hears can only stop it, never start a command.
+
+A long answer stops after a short part with *There's more in the chat. Say 'keep reading'.* Read the rest in the Chat.
+
+## Read aloud
+
+Ask Wazza to read a text to you, such as "Read me this page", and it reads it paragraph by paragraph, with a pause between paragraphs. Steer it by voice while it reads:
+
+- "Wait" pauses, and "go on" goes on from where it stopped.
+- "Go back" or "repeat the last part" says the sentence before again.
+- "Skip" goes to the next sentence, "skip this part" to the next paragraph, and "skip to the end" stops.
+- "Say that again" reads it again from the start.
+
+The paragraph it reads shows in the Voice tab, with the sentence it says marked.
+
+## Ask Wazza to do things
+
+- Give it a task by voice, such as "Build me a one-page website about cats". It does the work in the background and tells you how it goes.
+- Say "Show me the website" and its tab comes up. The conversation goes on in the tab it shows you, and Voice listens there the way you chose.
+- Fix it by speaking: "Make the title blue".
+- In Voice Computer Control, it says each step as it does it.
+- Ask for a lesson with slides, such as "Teach me Pythagoras with slides": each slide comes up as Wazza starts to talk about it.
+
+## The Audio & Voice settings
+
+Open **Audio & Voice** on the voice bar. Each Voice tab keeps its own settings:
+
+- **Voice**: Spencer or Fairy Godmother. **Speed**: from 0.75x to 2x. **Energy**: Calm, Normal or Lively. **Voice volume (dB)**.
+- **Register** (Polite, Formal, Casual) and **Answers** (Short, Normal, Detailed): how the voice speaks to you.
+- The microphone and the speaker to use, **Mic sensitivity**, **Mic gain (dB)**, **Automatic mic gain**, **Speaker gain cap (dB)**, and the two protections: **Protect the mic from clipping** and **Protect the speaker from distortion**.
+- Live meters while the settings are shown: **Microphone level**, **Noise floor**, **Echo cancellation** and **Output level**.
+
+## Your microphone and your privacy
+
+- Your voice is turned into text on this computer. Only that text goes to the Chat's model, the same as a message you type.
+- Voice runs in a separate, sealed program with no network at all, and it saves no recording.
+- When you mute, the microphone closes at once. If the voice program does not confirm it in time, Wazza OS stops that program.
+- The microphone you choose is the one it uses. With the system's default, it does not take a Bluetooth headset's microphone, so the headset keeps its sound quality; choose the headset's microphone to use it.
+- It never changes your computer's sound settings.
+- Your agents can use Voice for you. They can read what it is doing, mute it, stop it speaking, say a line and change its settings, but only to make it listen less. Only you turn the microphone or listening on, use the talk key, record your voice for the speaker check, or let it listen more.
+- Your agents work freely in the background, in their VM and through Wazza OS. They change what is on your screen (switch a tab, show a page) only when you ask them to by voice, for that request. How Voice listens (push to talk, always listening, Hey Wazza) stays the way you set it.
+- If an agent asks to delete your voice data, the Voice app shows **An agent asks to delete your voice data** with **Delete** and **Keep**. Nothing is deleted until you click **Delete**.
+
+## The first time: the voice models
+
+The first time you open Voice, it downloads its speech models from their own official sources and checks each file before use. Nothing is downloaded from Wazza, and Voice needs no account. If the disk is too full, Voice says so before it starts, with the room it needs.
+
+An administrator can give every user of the computer the voice models: place them in `/var/lib/wazza/voice-models`, or in the folder the voice policy, `/etc/wazza/policy.d/voice.json`, names as `modelFolder`. Voice takes each file there that belongs to root alone and matches its expected checksum, and downloads only the rest. With `"modelDownloads": false` in the policy, Voice downloads nothing.
+
+A cut download goes on where it stopped the next time Voice opens. **Cancel** on the Voice bar stops a download and leaves nothing behind. If Voice stops while it loads its listening models, its bar says which and offers **Check and download again**: every file is checked again, and what differs is downloaded again.
+
+## If it does not hear you
+
+- **"No sound from the microphone"**: the microphone is open but sends nothing. Check that it is not muted on the device or in your desktop's sound settings, and that the right microphone is chosen in **Audio & Voice**.
+- **"Voice restarted"**: the voice program stopped and started again; your conversation is still in the Chat.
+- **A noisy room**: set **Mic sensitivity** to Strict, then mute and unmute, so only speech close to the microphone is taken.
+
+## Credits
+
+The speaker check uses the CAM++ speaker model by WeSpeaker ([wespeaker-voxceleb-campplus](https://huggingface.co/Wespeaker/wespeaker-voxceleb-campplus)), trained on the [VoxCeleb](https://www.robots.ox.ac.uk/~vgg/data/voxceleb/) dataset. As WeSpeaker's [notes on its pretrained models](https://github.com/wenet-e2e/wespeaker/blob/master/docs/pretrained.md) say, the model follows its dataset's licence: [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
 
 ---
