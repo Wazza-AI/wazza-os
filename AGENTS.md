@@ -14,6 +14,9 @@ GitHub Pages serves from the `main` branch, at its root.
   verbatim), `AGENTS.md`, `CLAUDE.md` and `.nojekyll`.
 - `CNAME` names the guide's own domain, `os-guide.wazza.ai`, for GitHub Pages: it belongs to this repository too.
   Never delete, rename or change it, and never force-push over it (the publish keeps it).
+- `robots.txt` and `sitemap.xml` (added 2026-12-05 for search engines, with each page's last change from `git log`)
+  are here until `docs/manual/tools/build_manual.py` makes them: then add them to the publish allowlist and
+  delete this line. Until then, keep them through a publish, and add a new page to `sitemap.xml`.
 
 ## When you are asked to update the user guide
 

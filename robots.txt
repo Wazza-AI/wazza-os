@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://os-guide.wazza.ai/sitemap.xml
