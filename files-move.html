@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Move files · Wazza OS manual</title>
 <meta name="description" content="Every way to move files between your computer, the VMs and Chats in Wazza OS: drag and drop onto the Explorer, a Chat or an app, out of a VM; copy and paste; the Explorer's Download; where files land and how they are named; the file-copy settings; what a Chat's agent and an outside agent can copy.">
-<meta name="keywords" content="move files, drag and drop, drop, drag out, explorer, copy paste, file clipboard, attach, attachment, mention, download, download zip, from the vm, downloads, upload, copy to vm, transfer, import, report (2), copy1, progress, cancel, file copy permission, ask allow off, agent, computer.files.copy, computer.files.upload, computer.files.replace, wazza-os mcp, explorer tool">
+<meta name="keywords" content="move files, drag and drop, drop, drag out, explorer, copy paste, file clipboard, attach, attachment, mention, download, download zip, from the vm, downloads, upload, copy to vm, transfer, import, report (2), copy1, progress, cancel, file copy permission, allow, off, agent, computer.files.copy, computer.files.upload, computer.files.replace, wazza-os mcp, explorer tool">
 <!-- HEAD:BEGIN -->
 <link rel="canonical" href="https://os-guide.wazza.ai/files-move.html">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -92,16 +94,15 @@ it never writes over one of yours.</p>
   <div class="fact"><b>Why</b><span>Give an app or an agent your files; get the results back</span></div>
   <div class="fact"><b>Who</b><span>Everyone</span></div>
   <div class="fact"><b>Where</b><span>The Explorer, any tab, your own file manager</span></div>
-  <div class="fact"><b>Limit</b><span>On vm-2 and later VMs, Ctrl+C / Ctrl+V with this computer and drops onto the VM's window do not work yet</span></div>
+  <div class="fact"><b>Limit</b><span>With several VMs, copy and paste with this computer works with the VM you are looking at</span></div>
 </div>
 <p>Where files live (the VM's home, its <code>wazza_os</code> folder, company folders) and the Explorer itself:
 <a href="files.html">Files and sharing</a>.</p>
 
 <h2 id="which-way">Which way<a class="anchor" href="#which-way" aria-label="Link to Which way">#</a></h2>
-<div class="warn"><span class="callout-title">Not yet on vm-2 and later VMs</span>
-<p>On vm-2 and later VMs, copying files with Ctrl+C / Ctrl+V between this computer and the VM, or dropping files onto
-the VM's window, does not work yet (it works on vm-1), and nothing says so. Ask a Chat to copy them, or attach them
-from the Explorer.</p></div>
+<div class="note"><span class="callout-title">With several VMs</span>
+<p>Ctrl+C / Ctrl+V between this computer and a VM works with the VM you are looking at. What is copied in another VM
+does not reach this computer.</p></div>
 <div class="table-wrap"><table class="stack">
 <thead><tr><th>You want to…</th><th>Do this</th><th>It lands in</th></tr></thead>
 <tbody>
@@ -265,14 +266,11 @@ only.</p>
 <ul>
   <li><strong>Out of the VM</strong>: copy files in the VM's Files (<kbd>Ctrl</kbd>+<kbd>C</kbd>). Wazza OS copies them
   out at once and puts them on your computer's clipboard: <em>Ready to paste on this computer: poster-brief.txt</em>.
-  Paste them (<kbd>Ctrl</kbd>+<kbd>V</kbd>) in any folder of your file manager: they land where you paste. Your own
-  copy asks nothing; with <span class="ui">From a VM to this computer</span> set to <span class="ui">Off</span>,
-  nothing is copied.</li>
+  Paste them (<kbd>Ctrl</kbd>+<kbd>V</kbd>) in any folder of your file manager: they land where you paste.
+  With <span class="ui">From a VM to this computer</span> set to <span class="ui">Off</span>, nothing is copied.</li>
   <li><strong>Into the VM</strong>: copy files in your file manager, then paste them in a folder of the VM's Files.
   They are copied when you paste: <em>Pasted in vm-1: 1 file (28 KB)</em>. This follows
-  <span class="ui">From this computer to a VM</span>: Allow (the default) copies at once, Ask shows a question at the
-  paste (<em>Paste 1 item from this computer in vm-1?</em>, with <span class="ui">Allow</span>), Off copies no
-  files.</li>
+  <span class="ui">From this computer to a VM</span>: Allow (the default) copies them, Off copies no files.</li>
   <li>No limit of size or number: only the free disk where the files land counts.</li>
   <li>Copied <strong>text</strong> goes both ways in every case.</li>
 </ul>
@@ -306,28 +304,24 @@ folder's list the item reads <span class="ui">Download</span>):</p>
 
 <h2 id="what-the-file-copy-settings-cover">What the file-copy settings cover<a class="anchor" href="#what-the-file-copy-settings-cover" aria-label="Link to What the file-copy settings cover">#</a></h2>
 <p><a href="settings-files.html#between-this-computer-and-vms">Settings › Files &amp; sharing › Between this computer
-and VMs</a> has one setting each way: <span class="ui">Ask</span>, <span class="ui">Allow</span> or
-<span class="ui">Off</span>. <em>From this computer to a VM</em> is Allow by default, <em>From a VM to this
-computer</em> is Ask.</p>
+and VMs</a> has one setting each way: <span class="ui">Allow</span> (the default) or
+<span class="ui">Off</span>.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>How the files move</th><th>What the setting does</th></tr></thead>
 <tbody>
 <tr><td>Your own drag and drop; the Explorer's Copy, Paste and Download</td><td>Nothing to allow: your gesture is the
 consent. Off (from a VM) still stops drags out of a VM's window.</td></tr>
-<tr><td>Copy in the VM's apps, paste on your computer</td><td>No question (your own copy). Off: nothing is copied.</td></tr>
-<tr><td>Copy on your computer, paste in the VM's apps</td><td>Allow: copied at the paste. Ask: a question at the paste,
-with <span class="ui">Allow</span>. Off: no files (text still is).</td></tr>
-<tr><td>An agent's copy, either way</td><td>Allow: at once. Ask: a question with <span class="ui">Allow</span>; after 2
-minutes without it, nothing is copied. Off: refused, and the agent tells you. With the defaults: into a VM at once, to
-your computer after your Allow.</td></tr>
+<tr><td>Copy in the VM's apps, paste on your computer</td><td>Allow: copied. Off: nothing is copied.</td></tr>
+<tr><td>Copy on your computer, paste in the VM's apps</td><td>Allow: copied at the paste. Off: no files (text still
+is).</td></tr>
+<tr><td>An agent's copy into a VM</td><td>Allow: at once. Off: refused, and the agent tells you.</td></tr>
+<tr><td>An agent's copy to your computer</td><td>Allow: at once, if <span class="ui">Let this chat edit my files</span> is on in its
+<a href="chats.html#chat-settings">Chat settings</a>. Otherwise refused, and the agent tells you.</td></tr>
 <tr><td>An agent's copy between two VMs (<code>vm_copy</code>)</td><td>The stricter of the two settings it
-crosses: Off on either refuses it, Ask on either asks.</td></tr>
+crosses: Off on either refuses it.</td></tr>
 <tr><td>An agent's copy from a VM you are not viewing</td><td>The same rules, if <em>Chats in VMs you are
 not viewing can copy files</em> is on (the default); off, only the Chats of the VM you are viewing copy files.</td></tr>
 </tbody></table></div>
-<p>A question appears as a notice at the bottom right of the window and waits in Home ›
-<a href="window.html#notifications">Notifications</a> (<em>Needs you</em>), with its <span class="ui">Allow</span>,
-until it expires.</p>
 
 <h2 id="agents">Agents<a class="anchor" href="#agents" aria-label="Link to Agents">#</a></h2>
 
@@ -338,22 +332,22 @@ computer's files (below your home folder) it has these tools:</p>
 <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>computer.files.search</code></td><td>Finds files of your computer by name, below your home (hidden ones only
-when asked, never keys, keyrings or browser profiles).</td></tr>
+when asked, and never the usual places for keys, saved passwords and most browsers).</td></tr>
 <tr><td><code>computer.files.read</code></td><td>Reads one file below your home, up to 256 KB per read.</td></tr>
 <tr><td><code>computer.files.copy</code></td><td>Copies 1 to 64 files or folders of your computer into its VM (its
 <code>~/Downloads</code>, or the folder named). A taken name becomes <code>report (2).txt</code>.</td></tr>
 <tr><td><code>computer.files.upload</code></td><td>Copies 1 to 64 VM files or folders to your computer (your
-<code>Downloads/From the VM</code>, or a folder below your home), as new files only.</td></tr>
+<code>Downloads/From the VM</code>, or a folder below your home), as new files only. It needs
+<span class="ui">Let this chat edit my files</span> on in its <a href="chats.html#chat-settings">Chat settings</a>.</td></tr>
 <tr><td><code>computer.files.replace</code></td><td>Replaces a file on your computer with a VM file, only a file Wazza OS
-itself made there (an upload) that nobody changed since; never one of yours.</td></tr>
-<tr><td><code>computer.files.transfer</code></td><td>How far a copy, upload, replace or VM copy went: waiting for your
-Allow, running, done or failed.</td></tr>
+itself made there (an upload) that nobody changed since; never one of yours. It needs the same switch.</td></tr>
+<tr><td><code>computer.files.transfer</code></td><td>How far a copy, upload, replace or VM copy went: running, done or
+failed.</td></tr>
 <tr><td><code>computer.files.vm_copy</code></td><td>Copies 1 to 64 files or folders of its VM
 into another VM of this computer (<code>to</code>: <code>vm-2</code>…; that VM's <code>~/Downloads</code>, or a folder
 of its home), as new files only (a taken name becomes <code>report (2).txt</code>; names that start with a dot are left
 out). It follows the stricter of your two file-copy settings it crosses: <span class="ui">Off</span> on either refuses
-it, <span class="ui">Ask</span> on either waits for your <span class="ui">Allow</span> (on the notice of the VM it goes
-to), both <span class="ui">Allow</span> run it.</td></tr>
+it.</td></tr>
 </tbody></table></div>
 <p>The Chats of a VM you are not viewing copy files too, by the same rules
 (<a href="settings-files.html#between-this-computer-and-vms">Chats in VMs you are not viewing can copy files</a>, on
@@ -361,18 +355,9 @@ by default); searching and reading your computer's files stays with the Chats of
 <p>An example, on a VM tab's Chat with MiMo: <em>"Copy Documents/route-tests/report.txt from my computer into this
 VM's Documents folder. Then make report-checked.txt from it in the VM, with a last line: Checked in the VM. Then put
 report-checked.txt on my computer."</em></p>
-<figure class="shot half">
-  <div class="shot-frame"><img src="img/move-agent-steps.webp" width="550" height="804" alt="The Chat's steps: computer_files_read of the computer's report.txt, computer_files_copy into /home/ubuntu/Documents, read_file of report (3).txt, Write of report-checked.txt, computer_files_upload to Documents/route-tests, then the agent waiting for the user's Allow"></div>
-  <figcaption>The agent's steps: the copy landed as report (3).txt (two report files were already there); its upload
-  waits for your Allow.</figcaption>
-</figure>
-<figure class="shot">
-  <div class="shot-frame"><img src="img/move-agent-allow.webp" width="1070" height="254" alt="Home, Notifications: vm-1's Chat asks to copy 1 item to this computer? report-checked.txt. Allow adds them to the computer's Documents/route-tests folder as new files; nothing on this computer is changed otherwise. Allow button. Below: vm-1's Chat copied 1 file (69 B) from this computer into /home/ubuntu/Documents"></div>
-  <figcaption>The upload's question (also shown as a notice at the bottom right), and the copy before it.</figcaption>
-</figure>
-<p>The copy into the VM ran at once (<em>vm-1's Chat copied 1 file (69 B) from this computer into
-/home/ubuntu/Documents</em>); the upload waited for <span class="ui">Allow</span>, then
-<code>report-checked.txt</code> was in the folder on the computer, and the agent read it back.</p>
+<p>The copy into the VM runs at once (<em>vm-1's Chat copied 1 file (69 B) from this computer into
+/home/ubuntu/Documents</em>). The last step needs <span class="ui">Let this chat edit my files</span> on in the <a href="chats.html#chat-settings">Chat settings</a>.
+Without it, nothing is written on your computer, and the agent tells you so.</p>
 
 <h3 id="the-computer-control-chat">The Computer Control Chat<a class="anchor" href="#the-computer-control-chat" aria-label="Link to The Computer Control Chat">#</a></h3>
 <p>The <a href="computer-control.html">Computer Control</a> Chat runs on your computer, not in a VM: it lists,
@@ -408,12 +393,12 @@ one VM file copied into Wazza OS's share to read it on your computer</td></tr>
 <span class="prompt">$ </span><span class="cmd">wazza --gui explorer upload Pictures/hello-poster.png --vm vm-1</span>
 <span class="prompt">$ </span><span class="cmd">wazza --gui explorer transfer --from vm-1 --to host --folder ~/Documents Pictures/hello-poster.png</span>
 <span class="prompt">$ </span><span class="cmd">wazza --gui clipboard files</span></code></pre>
-<p><code>clipboard files</code> prints the two file-copy settings and the copies waiting for your Allow. Every
+<p><code>clipboard files</code> prints the two file-copy settings. Every
 subcommand: <a href="cli.html#files">The command line › Files</a>.</p>
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="files.html" rel="prev"><span class="dir">← Previous</span>Files and sharing</a><a class="next" href="mcp.html" rel="next"><span class="dir">Next →</span>The Wazza OS MCP</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
 <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#which-way">Which way</a></li><li class="lvl2"><a href="#drag-and-drop">Drag and drop</a></li><li class="lvl3"><a href="#onto-a-folder-of-the-explorer">Onto a folder of the Explorer</a></li><li class="lvl3"><a href="#onto-a-chat">Onto a Chat</a></li><li class="lvl3"><a href="#onto-an-apps-window">Onto an app&#x27;s window</a></li><li class="lvl3"><a href="#from-the-explorer-onto-a-chat">From the Explorer onto a Chat</a></li><li class="lvl3"><a href="#out-of-a-vm-onto-your-computer">Out of a VM, onto your computer</a></li><li class="lvl2"><a href="#copy-and-paste">Copy and paste</a></li><li class="lvl3"><a href="#with-the-explorer">With the Explorer</a></li><li class="lvl3"><a href="#with-the-vms-files-app">With the VM&#x27;s Files app</a></li><li class="lvl2"><a href="#the-explorers-download">The Explorer&#x27;s Download</a></li><li class="lvl2"><a href="#names-sizes-and-progress">Names, sizes and progress</a></li><li class="lvl2"><a href="#what-the-file-copy-settings-cover">What the file-copy settings cover</a></li><li class="lvl2"><a href="#agents">Agents</a></li><li class="lvl3"><a href="#a-chat-in-a-vm-tab">A Chat in a VM tab</a></li><li class="lvl3"><a href="#the-computer-control-chat">The Computer Control Chat</a></li><li class="lvl3"><a href="#agents-outside-wazza-os">Agents outside Wazza OS</a></li><li class="lvl2"><a href="#from-the-command-line">From the command line</a></li></ul></aside>
 </div>

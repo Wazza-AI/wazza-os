@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in, plans and API keys · Wazza OS manual</title>
-<meta name="description" content="How Chats get their models in Wazza OS: a Wazza OS account, logins with the plans you pay for (Claude, ChatGPT, Grok, Google, OpenRouter, Nous Portal), API keys of 73 providers with several keys per provider, custom OpenAI- or Anthropic-compatible APIs, and web app sign-ins.">
+<meta name="description" content="How Chats get their models in Wazza OS: a Wazza OS account, logins with the plans you pay for (Claude, ChatGPT, Grok, Google, OpenRouter, Nous Portal), API keys of more than 60 providers with several keys per provider, custom OpenAI- or Anthropic-compatible APIs, and web app sign-ins.">
 <meta name="keywords" content="sign in, login, account, api key, openrouter, openai, anthropic, claude, chatgpt, grok, gemini, deepseek, mistral, github copilot, custom api, ollama, lm studio, local model, web apps, google, microsoft, rotation, several keys, tokens by model, no model">
 <!-- HEAD:BEGIN -->
 <link rel="canonical" href="https://os-guide.wazza.ai/signin.html">
@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html" aria-current="page">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -122,6 +124,8 @@ has your Wazza OS account at the top, then four tabs: <span class="ui">Logins</s
   itself) or <span class="ui">On this computer</span> (your own browser opens the Google sign-in; paste back the address
   you land on). The same choices as in <a href="first-start.html#log-in-or-sign-up-online">the first start</a>.</li>
 </ul>
+<div class="warn"><span class="callout-title">Known issue in 0.3.4</span>
+<p>On a very busy computer the online sign-in can stay on 'Waiting...': press Cancel on the Sign in card, then use Email and password (an account made with Google: Log in / Sign up online, then On this computer).</p></div>
 <p>Earlier versions signed you in on a test website by default; Wazza OS now uses wazza.ai alone. After an update from one of
 them it says once, as a notice: <em>Wazza OS now uses wazza.ai: sign in again</em>. Sign in with this card.</p>
 <p>Once signed in, the account card at the bottom left of Home shows your name instead of <em>Not signed in</em>.
@@ -157,14 +161,14 @@ back), <em>Paused</em> or <em>Refused</em>. See <a href="#several-keys-or-accoun
 
 <h2 id="api-keys">API keys<a class="anchor" href="#api-keys" aria-label="Link to API keys">#</a></h2>
 <figure class="shot">
-  <div class="shot-frame"><img src="img/signin-tab-2.webp" width="1050" height="1010" alt="Sign in page, API keys tab: search 73 providers, and a card per provider (OpenRouter, ChatGPT / OpenAI, Claude / Anthropic, Grok / xAI, Google / Gemini, DeepSeek, Mistral, GitHub Copilot, AI21 and more), each with Add key and Get a key">
+  <div class="shot-frame"><img src="img/signin-tab-2.webp" width="1050" height="1010" alt="Sign in page, API keys tab: the provider search, and a card per provider (OpenRouter, ChatGPT / OpenAI, Claude / Anthropic, Grok / xAI, Google / Gemini, DeepSeek, Mistral, GitHub Copilot, AI21 and more), each with Add key and Get a key">
     <span class="mark" style="left:83%;top:30.5%">1</span>
     <span class="mark" style="left:10%;top:47.4%">2</span>
     <span class="mark" style="left:18%;top:47.4%">3</span></div>
-  <figcaption>Home › Sign in › API keys: 73 providers, the most used first, then A to Z.</figcaption>
+  <figcaption>Home › Sign in › API keys: the most used providers first, then A to Z.</figcaption>
 </figure>
 <ol class="steps">
-  <li><p>Find the provider: the most used are first; or type its name in <span class="ui">Search 73 providers</span>.</p></li>
+  <li><p>Find the provider: the most used are first; or type its name in the search box.</p></li>
   <li><p>Click <span class="ui">+ Add key</span> on its card.</p></li>
   <li><p>No key yet? <span class="ui">Get a key ›</span> opens the provider's page where you create one.</p></li>
 </ol>
@@ -254,8 +258,8 @@ standard input only, never as a word of the command line (which other users of t
 <p>Every subcommand and its arguments: <a href="cli.html#keys-and-sign-ins">The command line › Keys and sign-ins</a>.</p>
 </article>
 <!-- BOTTOM:BEGIN -->
-<nav class="pager" aria-label="Previous and next page"><a class="prev" href="parallel-tabs.html" rel="prev"><span class="dir">← Previous</span>Several agents at once</a><a class="next" href="drive.html" rel="next"><span class="dir">Next →</span>Drive: agents on screen</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="work-shapes.html" rel="prev"><span class="dir">← Previous</span>How agents split the work</a><a class="next" href="drive.html" rel="next"><span class="dir">Next →</span>Drive: agents on screen</a></nav>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
 <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#which-way-for-you">Which way is for you</a></li><li class="lvl2"><a href="#open-sign-in">Open Sign in</a></li><li class="lvl2"><a href="#your-wazza-os-account">Your Wazza OS account</a></li><li class="lvl2"><a href="#logins">Logins</a></li><li class="lvl2"><a href="#api-keys">API keys</a></li><li class="lvl3"><a href="#several-keys-or-accounts">Several keys or accounts</a></li><li class="lvl2"><a href="#custom-api">Custom API</a></li><li class="lvl2"><a href="#web-apps">Web apps</a></li><li class="lvl2"><a href="#from-the-command-line">From the command line</a></li></ul></aside>
 </div>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What's new · Wazza OS manual</title>
-<meta name="description" content="What changed in Wazza OS 0.3.3 since 0.3.1 (Voice: talk to your agents; the Chat fix for &quot;can't reach the server&quot;; the 3D apps), in 0.3.1 since 0.3, and in 0.3 since version 0.2.0: the agents, the Chat, Settings and Sign In, the Apps page, apps and their updates, tabs, the close guard, VMs, copy and paste, and Wazza OS's own updates.">
-<meta name="keywords" content="what's new, changes, changelog, release notes, new features, fixes, update, version, 0.3.1, 0.3">
+<meta name="description" content="What changed in Wazza OS 0.3.4 since 0.3.3 (personas, skills, helpers in their own tabs, Voice), in 0.3.3 since 0.3.1 (Voice: talk to your agents; the Chat fix for &quot;can't reach the server&quot;; the 3D apps), in 0.3.1 since 0.3, and in 0.3 since version 0.2.0: the agents, the Chat, Settings and Sign In, the Apps page, apps and their updates, tabs, the close guard, VMs, copy and paste, and Wazza OS's own updates.">
+<meta name="keywords" content="what's new, changes, changelog, release notes, new features, fixes, update, version, 0.3.4, 0.3.3, 0.3.1, 0.3">
 <!-- HEAD:BEGIN -->
 <link rel="canonical" href="https://os-guide.wazza.ai/whats-new.html">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html" aria-current="page">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html" aria-current="page">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -78,99 +80,187 @@
 </ul></div>
 </nav>
 <main id="main">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">User guide</a></li><li>Start here</li><li aria-current="page">What&#x27;s new in 0.3.3</li></ol></nav>
-<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#0-3-3-in-short">0.3.3 in short</a></li><li class="lvl2"><a href="#0-3-1-in-short">0.3.1 in short</a></li><li class="lvl2"><a href="#0-3-1-every-change-by-area">0.3.1, every change by area</a></li><li class="lvl3"><a href="#chats">Chats</a></li><li class="lvl3"><a href="#sign-in-and-the-first-start">Sign in and the first start</a></li><li class="lvl3"><a href="#updates">Updates</a></li><li class="lvl3"><a href="#apps">Apps</a></li><li class="lvl3"><a href="#tabs">Tabs</a></li><li class="lvl3"><a href="#agents">Agents</a></li><li class="lvl3"><a href="#drive">Drive</a></li><li class="lvl3"><a href="#stability">Stability</a></li><li class="lvl2"><a href="#what-changed-in-0-3-since-0-2-0">What changed in 0.3, since 0.2.0</a></li><li class="lvl2"><a href="#in-short">In short</a></li><li class="lvl2"><a href="#hermes-the-agent-in-each-vm-and-on-this-computer">Hermes (the agent in each VM, and on this computer)</a></li><li class="lvl2"><a href="#claude-code">Claude Code</a></li><li class="lvl2"><a href="#codex">Codex</a></li><li class="lvl2"><a href="#prime-agent">Prime Agent</a></li><li class="lvl2"><a href="#antigravity">Antigravity</a></li><li class="lvl2"><a href="#every-agent">Every agent</a></li><li class="lvl2"><a href="#models-the-model-window-and-sign-in">Models, the model window and Sign In</a></li><li class="lvl2"><a href="#chat">Chat</a></li><li class="lvl2"><a href="#settings-and-sign-in">Settings and Sign In</a></li><li class="lvl2"><a href="#copy-paste-and-files-between-this-computer-and-a-vm">Copy, paste and files between this computer and a VM</a></li><li class="lvl2"><a href="#vms-tabs-and-apps">VMs, tabs and apps</a></li><li class="lvl2"><a href="#the-apps-page">The Apps page</a></li><li class="lvl2"><a href="#getting-repairing-and-removing-apps">Getting, repairing and removing apps</a></li><li class="lvl2"><a href="#updates-for-apps">Updates for apps</a></li><li class="lvl2"><a href="#the-vm-s-system-and-its-first-installs">The VM&#x27;s system and its first installs</a></li><li class="lvl2"><a href="#browsers">Browsers</a></li><li class="lvl2"><a href="#apps-one-by-one">Apps, one by one</a></li><li class="lvl2"><a href="#the-tab-strip">The tab strip</a></li><li class="lvl2"><a href="#closing-apps-without-losing-work-the-close-guard">Closing apps without losing work (the close guard)</a></li><li class="lvl2"><a href="#tabs-coming-back-restore-history-and-favourites">Tabs coming back: restore, History and Favourites</a></li><li class="lvl2"><a href="#tabs-while-apps-update">Tabs while apps update</a></li><li class="lvl2"><a href="#vms">VMs</a></li><li class="lvl2"><a href="#keyboard-clipboard-and-files-into-vms">Keyboard, clipboard and files into VMs</a></li><li class="lvl2"><a href="#native-gpu-a-graphics-card-lent-to-a-vm">Native GPU (a graphics card lent to a VM)</a></li><li class="lvl2"><a href="#the-picture-of-each-vm-and-wazza-os-s-own-use-of-your-computer">The picture of each VM, and Wazza OS&#x27;s own use of your computer</a></li><li class="lvl2"><a href="#updating-wazza-os">Updating Wazza OS</a></li><li class="lvl2"><a href="#mcp-tools-and-servers">MCP tools and servers</a></li><li class="lvl2"><a href="#other-fixes">Other fixes</a></li><li class="lvl2"><a href="#internal-improvements">Internal improvements</a></li><li class="lvl2"><a href="#tests">Tests</a></li><li class="lvl2"><a href="#docs-and-guide">Docs and guide</a></li><li class="lvl2"><a href="#tools-and-release-pipeline">Tools and release pipeline</a></li><li class="lvl2"><a href="#generated-files">Generated files</a></li></ul></details></div>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">User guide</a></li><li>Start here</li><li aria-current="page">What&#x27;s new</li></ol></nav>
+<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#0-3-4">0.3.4: what you can do now</a></li><li class="lvl3"><a href="#new-voice">Voice</a></li><li class="lvl3"><a href="#new-crews-and-personas">Crews and personas</a></li><li class="lvl3"><a href="#new-sessions-at-once">AI sessions at once</a></li><li class="lvl3"><a href="#new-long-goals">Long goals</a></li><li class="lvl3"><a href="#new-security">Security</a></li><li class="lvl3"><a href="#new-download-host">The new download host</a></li><li class="lvl3"><a href="#new-speed">Speed</a></li><li class="lvl3"><a href="#new-apps">Apps</a></li><li class="lvl2"><a href="#0-3-4-fixed">0.3.4: what&#x27;s fixed</a></li><li class="lvl2"><a href="#0-3-4-known-issues">0.3.4: known issues</a></li><li class="lvl2"><a href="#0-3-3-in-short">0.3.3 in short</a></li><li class="lvl2"><a href="#0-3-1-in-short">0.3.1 in short</a></li><li class="lvl2"><a href="#0-3-1-every-change-by-area">0.3.1, every change by area</a></li><li class="lvl3"><a href="#chats">Chats</a></li><li class="lvl3"><a href="#sign-in-and-the-first-start">Sign in and the first start</a></li><li class="lvl3"><a href="#updates">Updates</a></li><li class="lvl3"><a href="#apps">Apps</a></li><li class="lvl3"><a href="#tabs">Tabs</a></li><li class="lvl3"><a href="#agents">Agents</a></li><li class="lvl3"><a href="#drive">Drive</a></li><li class="lvl3"><a href="#stability">Stability</a></li><li class="lvl2"><a href="#what-changed-in-0-3-since-0-2-0">What changed in 0.3, since 0.2.0</a></li><li class="lvl2"><a href="#in-short">In short</a></li><li class="lvl2"><a href="#hermes-the-agent-in-each-vm-and-on-this-computer">Hermes (the agent in each VM, and on this computer)</a></li><li class="lvl2"><a href="#claude-code">Claude Code</a></li><li class="lvl2"><a href="#codex">Codex</a></li><li class="lvl2"><a href="#prime-agent">Prime Agent</a></li><li class="lvl2"><a href="#antigravity">Antigravity</a></li><li class="lvl2"><a href="#every-agent">Every agent</a></li><li class="lvl2"><a href="#models-the-model-window-and-sign-in">Models, the model window and Sign In</a></li><li class="lvl2"><a href="#chat">Chat</a></li><li class="lvl2"><a href="#settings-and-sign-in">Settings and Sign In</a></li><li class="lvl2"><a href="#copy-paste-and-files-between-this-computer-and-a-vm">Copy, paste and files between this computer and a VM</a></li><li class="lvl2"><a href="#vms-tabs-and-apps">VMs, tabs and apps</a></li><li class="lvl2"><a href="#the-apps-page">The Apps page</a></li><li class="lvl2"><a href="#getting-repairing-and-removing-apps">Getting, repairing and removing apps</a></li><li class="lvl2"><a href="#updates-for-apps">Updates for apps</a></li><li class="lvl2"><a href="#the-vm-s-system-and-its-first-installs">The VM&#x27;s system and its first installs</a></li><li class="lvl2"><a href="#browsers">Browsers</a></li><li class="lvl2"><a href="#apps-one-by-one">Apps, one by one</a></li><li class="lvl2"><a href="#the-tab-strip">The tab strip</a></li><li class="lvl2"><a href="#closing-apps-without-losing-work-the-close-guard">Closing apps without losing work (the close guard)</a></li><li class="lvl2"><a href="#tabs-coming-back-restore-history-and-favourites">Tabs coming back: restore, History and Favourites</a></li><li class="lvl2"><a href="#tabs-while-apps-update">Tabs while apps update</a></li><li class="lvl2"><a href="#vms">VMs</a></li><li class="lvl2"><a href="#keyboard-clipboard-and-files-into-vms">Keyboard, clipboard and files into VMs</a></li><li class="lvl2"><a href="#native-gpu-a-graphics-card-lent-to-a-vm">Native GPU (a graphics card lent to a VM)</a></li><li class="lvl2"><a href="#the-picture-of-each-vm-and-wazza-os-s-own-use-of-your-computer">The picture of each VM, and Wazza OS&#x27;s own use of your computer</a></li><li class="lvl2"><a href="#updating-wazza-os">Updating Wazza OS</a></li><li class="lvl2"><a href="#mcp-tools-and-servers">MCP tools and servers</a></li><li class="lvl2"><a href="#other-fixes">Other fixes</a></li><li class="lvl2"><a href="#internal-improvements">Internal improvements</a></li><li class="lvl2"><a href="#tests">Tests</a></li><li class="lvl2"><a href="#docs-and-guide">Docs and guide</a></li><li class="lvl2"><a href="#tools-and-release-pipeline">Tools and release pipeline</a></li><li class="lvl2"><a href="#generated-files">Generated files</a></li></ul></details></div>
 <!-- TOP:END -->
 <article class="doc">
 <h1>What's new</h1>
-<!-- PRE-STAGED by VOICE-DESIGN 2026-11-28 08:4x for AUDIT's one read (zk-a0 08:25): the 0.3.3 lines are the
-     changelog's (lanetools/voice-app/release-033/CHANGELOG-0.3.3-DRAFT.txt), each under its ROW comment: a line stays only
-     if its row ships in the final build (checked against TF), and every ROW comment is removed when the page lands. -->
-<p class="lead">What changed in Wazza OS 0.3.3, since version 0.3.1: you can talk to your agents, in the new Voice app
-next to Chat, in Voice Computer Control next to Computer Control, and with a mic button in every Chat; Chats no longer
-stop with "can't reach the server"; and the 3D apps start and install again. Below it, what changed in 0.3.1 since 0.3,
-and in 0.3 since version 0.2.0.</p>
+<p class="lead">Wazza OS 0.3.4: talk over the voice, crews of specialists that start when a request needs them, several AI sessions at once, long goals, 31 more apps, and a new download host. Below it: what changed in 0.3.3, in 0.3.1 and in 0.3.</p>
+
+<h2 id="0-3-4">0.3.4: what you can do now<a class="anchor" href="#0-3-4" aria-label="Link to 0.3.4: what you can do now">#</a></h2>
+<h3 id="new-voice">Voice<a class="anchor" href="#new-voice" aria-label="Link to Voice">#</a></h3>
+<p>More: <a href="voice.html">Voice</a>.</p>
+<ul>
+  <li>Talk over the voice and it stops at once to listen. A short "stop", "wait" or "never mind" ends what it was saying.</li>
+  <li>The voice no longer hears itself. Wazza OS takes its own voice, and the sound of a video or music playing on your computer, out of the microphone, on speakers too.</li>
+  <li>A cough or a short sound no longer stops the voice, on speakers or headphones.</li>
+  <li>Choose the speech accuracy, Standard or High, in the Voice tab.</li>
+  <li>When the speech recognition is unsure of a word, or hears a name, the voice asks you before anything is done with it.</li>
+  <li>Push to talk with your own talk key, recorded beside Listening in the Voice tab.</li>
+  <li>"Start listening when a Voice tab opens" works.</li>
+  <li>Move between tabs by voice, for example "show me the Gmail tab", "open the Voice tab" or "go back". The Voice tab keeps listening after a spoken switch.</li>
+  <li>The voice says in one short line what it understood, and never says something is done before it is.</li>
+  <li>Results come back to the Voice tab once each. A helper's result that was already told is not told again.</li>
+  <li>Take a request back or correct it in your own words ("no, wait", "I meant..."), and the voice passes it on.</li>
+  <li>Switch the agent behind Voice in the middle of a conversation. Its agents keep working, and a restarted Voice keeps the conversation.</li>
+  <li>The microphone and speaker you pick reach the Voice tab and its Chats at once. A microphone that comes back is used again by itself.</li>
+  <li>Record the voice Wazza OS obeys in the Voice app, and delete your voice data in Settings. An agent can't record or delete it.</li>
+  <li>An agent that turns the microphone on, or leaves a Voice tab listening, is named, with where to turn it off.</li>
+  <li>The voice is ready sooner after a VM starts and hears your first words at once.</li>
+  <li>Reading aloud stops when you say so, in any words, and goes on when you ask.</li>
+  <li>What an agent writes to a Voice tab shows there as that agent's, by its tab.</li>
+  <li>Let Voice open tabs and start helpers without a click from you, and ask it which agents are working.</li>
+  <li>Talk to an agent while it works. Your words join what it is doing, or become its next message when it is idle.</li>
+  <li>What a spoken line says it does is what it does, and an action that could not run goes back at once to the Chat that spoke it.</li>
+  <li>The voice sees a video playing in any app tab.</li>
+  <li>Ask to open a file that isn't there and you get the names of the files in its folder.</li>
+  <li>Many smaller fixes to how the voice understands you, passes your requests on and answers.</li>
+</ul>
+
+<h3 id="new-crews-and-personas">Crews and personas<a class="anchor" href="#new-crews-and-personas" aria-label="Link to Crews and personas">#</a></h3>
+<p>More: <a href="work-shapes.html#crews">Ways to work › Crews</a>.</p>
+<ul>
+  <li>When a request has several big parts for different specialists, Wazza OS offers a crew: one helper a part, each with its own persona, working at the same time in tabs you can watch.</li>
+  <li>Simple requests stay with one Chat. Wazza OS asks the Chat's own model how big the request is, two ways at once, and offers a crew only when both say so.</li>
+  <li>A crew's steps start in order when one needs another's result, and a check compares the whole result with what you asked.</li>
+  <li>Watch every helper. A helper works in its own tab, and the apps an agent opened close when it has finished.</li>
+  <li>263 personas, up from 8: specialists your agents can work as, from accounting to the trades, with a Copywriter, a Scriptwriter and a Press writer beside the Writer.</li>
+  <li>566 skills, up from 312: step-by-step methods your agents follow, and a helper can search them for its task.</li>
+  <li>Change personas and skills at any time. Type <code>/persona</code> or <code>/skill</code> in a Hermes, Claude Code, Antigravity or Prime Agent Chat.</li>
+  <li>Give one Chat its own tools. Type <code>/mcp</code> in a Hermes, Antigravity or Prime Agent Chat. Tools you add to one Chat stay in that Chat.</li>
+  <li>Hermes starts its crews reliably: a crew call it writes slightly wrong is read as meant, and a call that can't be read says exactly what to fix.</li>
+  <li>Fewer interruptions. Hermes, Claude Code and Codex agents no longer stop to ask permission for each step.</li>
+  <li>Each helper picks its persona and searches the skills for its own part of the request.</li>
+  <li>A crew Wazza OS offered starts whatever tab you are looking at.</li>
+  <li>Many smaller fixes to how crews plan, start, report and share their work.</li>
+</ul>
+
+<h3 id="new-sessions-at-once">AI sessions at once<a class="anchor" href="#new-sessions-at-once" aria-label="Link to AI sessions at once">#</a></h3>
+<p>More: <a href="settings-chats.html#ai-sessions-at-once">Settings › Chats &amp; agents › AI sessions at once</a>.</p>
+<ul>
+  <li>Choose in Settings how many AI sessions work at the same time. The others wait their turn in a line, and the window tells you who is waiting.</li>
+  <li>A crew shares those places fairly. A lead gives its place to its own waiting helper, and a paused Chat keeps its goal and its crew.</li>
+  <li>After an update or a restart, a Chat whose session never started opens it again in place, and a turn that was lost is sent again.</li>
+  <li>When a session is paused for your own Chat, your Chat goes first.</li>
+</ul>
+
+<h3 id="new-long-goals">Long goals<a class="anchor" href="#new-long-goals" aria-label="Link to Long goals">#</a></h3>
+<p>More: <a href="chats.html#long-goals">Chats › Long goals</a>.</p>
+<ul>
+  <li>A long request becomes a goal. The agent keeps working, turn after turn, until it is done, until the time or money you named is used up, or until you stop it.</li>
+  <li>Say or type "stop working", "cancel" or "stop everything" to end a goal and its agents.</li>
+  <li>A goal starts with its plan and goes through its parts one after another. Between turns you read "Go on."</li>
+  <li>What you write or say into a running turn reaches its goal, on every AI tool.</li>
+  <li>An answer Wazza OS goes on with by itself never ends a goal; only the limits you set do.</li>
+</ul>
+
+<h3 id="new-security">Security<a class="anchor" href="#new-security" aria-label="Link to Security">#</a></h3>
+<ul>
+  <li>A Chat that isn't allowed to edit your files can't change them, and can't copy files from a VM to your computer.</li>
+  <li>Files copied between a VM and your computer, and a VM's previews, attachments and text recognition, cross the folder every VM shares only sealed: only their own VM can open them.</li>
+  <li>An agent that reads another Chat is told how it stands to it, and can't write into a Chat outside its group.</li>
+  <li>Updates are signed with Wazza OS's own post-quantum key (SLH-DSA) as well as the old one, and both are checked.</li>
+  <li>Each AI tool works in its own Chat's folder and no longer sees a project of yours above it.</li>
+  <li>Copying files no longer asks (changed). Files you copy from a VM to your computer are copied right away; if you had set "Ask", it now works as "Allow". You can turn copying off in Settings.</li>
+  <li>A browser in a VM saves to that VM's Downloads folder.</li>
+  <li>More checks that keep each Chat, agent and app to what it may do.</li>
+</ul>
+
+<h3 id="new-download-host">The new download host<a class="anchor" href="#new-download-host" aria-label="Link to The new download host">#</a></h3>
+<ul>
+  <li>Wazza OS downloads its updates and its parts from os-downloads.wazza.ai only.</li>
+  <li>Apps download from their makers' own sites, never from Wazza OS's servers.</li>
+</ul>
+
+<h3 id="new-speed">Speed<a class="anchor" href="#new-speed" aria-label="Link to Speed">#</a></h3>
+<ul>
+  <li>A VM gives memory and processors it doesn't use back to your computer while it waits, and takes them again when work comes.</li>
+  <li>The first start after a VM boots is quicker. Voice and Hermes load what they need early, and a new VM's first tasks go before its updates.</li>
+  <li>A Voice Chat's first answer comes sooner, because it gets only what its first turn needs.</li>
+</ul>
+
+<h3 id="new-apps">Apps<a class="anchor" href="#new-apps" aria-label="Link to Apps">#</a></h3>
+<ul>
+  <li>31 apps are new in the catalog or now come with tools their Chat uses: JupyterLab, QGIS, KiCad, Zotero, draw.io, GnuCash, Penpot, LibreCAD, GanttProject, Scribus, Audacity, Wireshark, ParaView, RStudio, SAM, Krita, darktable, Anki, OpenRefine, Sweet Home 3D, GNU Octave, calibre, OpenSCAD, PrusaSlicer, Ardour, OmegaT, LanguageTool, ZAP, Remmina, Odoo and Thunderbird.</li>
+  <li>PDF Toolkit splits PDFs and makes scanned ones searchable, and text recognition says why a PDF can't be read.</li>
+  <li>Claude Code and Codex can run commands and write files in a VM tab.</li>
+  <li>Calibre, Anki and Spotify install again, Anki no longer asks at every start for its newest version, and a second Krita tab opens its own Krita.</li>
+</ul>
+
+<h2 id="0-3-4-fixed">0.3.4: what's fixed<a class="anchor" href="#0-3-4-fixed" aria-label="Link to 0.3.4: what&#x27;s fixed">#</a></h2>
+<ul>
+  <li>An update cut off by a power loss no longer blocks the next one.</li>
+  <li>The first start after an update shows its desktop first.</li>
+  <li>A tab that can't start says why in plain words, and a GIMP or Blender that hangs is no longer said to work.</li>
+  <li>A new tab never gets the number of a tab that is open, and selecting a tab whose app isn't running yet starts it.</li>
+  <li>The window's text is clearer, with one font for the shell and the Chat, and buttons with their proper look.</li>
+  <li>With several VMs, each VM keeps its own permissions, whatever VM the window shows.</li>
+  <li>The Wazza OS account card offers Other ways from the first second of a browser sign-in, and a sign-in still at work is no longer cut off after 50 seconds.</li>
+  <li>When a model's provider is busy (429, 503, 529), Wazza OS waits the time it asked for before trying again.</li>
+  <li>An update download left behind after installing from the website (about 4 GB) is removed.</li>
+  <li>Many smaller fixes to app starts, installs and the Chat's tools.</li>
+</ul>
+
+<h2 id="0-3-4-known-issues">0.3.4: known issues<a class="anchor" href="#0-3-4-known-issues" aria-label="Link to 0.3.4: known issues">#</a></h2>
+<ul>
+  <li>With 'AI sessions at once' set to a number (Unlimited by default), a crew agent paused for another Chat may stop instead of going on; its lead then finishes alone. Set it back to Unlimited, or type 'go on' in that agent's tab.</li>
+  <li>With two VMs open, a Voice Chat can't use its own VM's files, terminal or apps while the window shows the other VM. Show its VM again, then ask again.</li>
+  <li>Going back to an older version can cost a VM its desktop. This can happen if an app you installed there, such as ParaView or QGIS, upgraded the VM's Python packages. Updating Wazza OS again brings it back.</li>
+  <li>Wazza OS 0.3.3 and older cannot take this update in the app: install 0.3.4 from the website. See <a href="update.html#updating-from-wazza-os-0-3-3-and-older">Updating from Wazza OS 0.3.3 and older</a>.</li>
+  <li>On a very busy computer the online sign-in can stay on 'Waiting...': press Cancel on the Sign in card, then use Email and password (an account made with Google: Log in / Sign up online, then On this computer). See <a href="signin.html#your-wazza-os-account">Sign in › Your Wazza OS account</a>.</li>
+  <li>If a Chat says 'Could not open Chat ... HOST_MCP_WIRE_OWNER_REPLACED', stop the VM and start it again. See <a href="troubleshooting.html#a-chat-does-not-answer">Troubleshooting › A Chat does not answer</a>.</li>
+  <li>If your earlier Wazza OS had downloaded an update in the app that you never installed, and you then installed 0.3.4 from the website, that download stays in ~/.cache/wazza/data/app-update as a file named archive-….deb (or .rpm, .pkg.tar.zst, .tar.zst), about 4 GB. 0.3.4 no longer uses it: once 0.3.4 is running and no update is being downloaded or installed, you can delete it. See <a href="update.html#updating-from-wazza-os-0-3-3-and-older">Updating from Wazza OS 0.3.3 and older</a>.</li>
+</ul>
 
 <h2 id="0-3-3-in-short">0.3.3 in short<a class="anchor" href="#0-3-3-in-short" aria-label="Link to 0.3.3 in short">#</a></h2>
 <ul>
-  <!-- ROW: VOICE-M1, VOICE-M2, VOICE-M10 (owner U126): "and hands real work ... while you talk" only with M10's record,
-       else cut (AUDIT C6) -->
   <li><p>Voice, a new app next to Chat: talk to your agent and hear its answer. A quick voice answers at once and hands
   real work to the tab's main Chat, which keeps working while you talk. The conversation stays in the Chat. See
   <a href="voice.html">Voice</a>.</p></li>
-  <!-- ROW: VOICE-M1, VOICE-M2 (F87) -->
   <li><p>Voice Computer Control, next to Computer Control: talk to an agent that uses your own computer's screen, keyboard
   and mouse.</p></li>
-  <!-- ROW: VOICE-M1C (owner U130, U132, U136): the interrupt in the owner's words (U136 option A), as the M8 line -->
   <li><p>A mic button in every Chat: click it once and it listens for one message, double-click it and it keeps
   listening. Only the Chat's own messages are read aloud; talking over the reading stops it most of the time, and a click
   on the mic button always does.</p></li>
-  <!-- ROW: VOICE-M8 (owner U131, U132) + T5's listener; the owner's U136 (option A: it ships as it is, in his words; AUDIT
-       records U132's gate, 19/20, as shipped open by U136, still the target) -->
   <li><p>Talking over the voice stops it most of the time; the Stop button, a click on the orb and the talk key always
   stop it.</p></li>
-  <!-- ROW: VOICE-M13 {if the wake ships} (the owner's U136: an option the user turns on, off by default, with his note;
-       RC2, when AUDIT's gate 3, 0 self-wakes through the product path, passes on RC2's deb) -->
   <li><p>"Hey Wazza": turn on the wake word in a Voice tab's settings (it is off until you do), then say it to start
   talking. It may not hear some voices in noisy rooms. The mic button and the talk key always work.</p></li>
-  <!-- ROW: VOICE-M5, VOICE-T4B (the speak op): only with AUDIT's skeleton e on T4b's deb (AUDIT C9) -->
   <li><p>Two natural voices, Spencer and Fairy Godmother, read the answers with pauses at the punctuation, at the speed
   you choose.</p></li>
-  <!-- ROW: VOICE-M7 (the cue); its wait in case you go on only with VOICE-46A (T5) -->
   <li><p>When you finish speaking, a soft sound says that Voice heard you, and it waits a moment in case you go on.</p></li>
-  <!-- ROW: VOICE-M6 + VOICE-BUILD's listener (T5), VOICE-M3 -->
   <li><p>Speech to text runs on this computer: your voice never leaves it, only the words go to the Chat's model, as
   typed words do. Voice understands and speaks English.</p></li>
-  <!-- ROW: VOICE-M3 -->
   <li><p>Your microphone stays yours: Voice runs in its own sealed program with no network, and when you mute, the
   microphone closes at once.</p></li>
-  <!-- ROW: VOICE-M4 + T5's listener; "over its own reply" on a laptop's own speakers only with M8's laptop row (AUDIT C2) -->
   <li><p>Voice hears you over the noise of the room, and over its own reply when you use headphones.</p></li>
-  <!-- ROW: VOICE-M11: its live record is TYPED (T1b); SAYING them needs T5's listener and a spoken run (AUDIT C3) -->
   <li><p>Common voice commands work at once, with no model: say "stop", "say that again", "slower" or "what time is
   it".</p></li>
-  <!-- ROW: M17 the say-and-do timeline (RC4-FINAL) -->
   <li><p>What Wazza says and what it shows happen together: as your agent says "here are your settings", the settings
   come up.</p></li>
-  <!-- ROW: M18 read aloud + the follow-along (RC4-FINAL) -->
   <li><p>Wazza reads a text aloud to you, paragraph by paragraph, and you steer it by voice: "wait", "go on", "go back",
   "skip this part". The paragraph it reads shows in the Voice tab, its sentence marked.</p></li>
-  <!-- ROW: M19, M20, M23 + U162 (RC4-FINAL) -->
   <li><p>Ask Wazza to do things by voice: "Build me a website", "Show me the website", "Make the title blue". In Voice
   Computer Control it says each step as it does it, and a lesson's slides come up as it talks about them.</p></li>
-  <!-- ROW: U162 (RC4-FINAL) -->
   <li><p>Your agents work freely in the background; they change what is on your screen only when you ask by voice, and
   how Voice listens stays the way you set it.</p></li>
-  <!-- ROW: M21 (RC4-FINAL) -->
   <li><p>The tabs a Voice tab's agents open sit beside it in its tab group.</p></li>
-  <!-- ROW: M22 the pauses (BENCH's end-sure tail trim and gaps, RC4-FINAL) -->
   <li><p>The pauses between Wazza's sentences are as long as people pause when they talk.</p></li>
-  <!-- ROW: U153 the acknowledgement (RC3) -->
   <li><p>When an answer takes a moment, Wazza first says a short word, such as "One moment".</p></li>
-  <!-- ROW: VOICE-M15 the desktop talk key (bdf0fa6163f8, RC4-FINAL) -->
   <li><p>Hold Ctrl+Alt+Space or the mic button to talk. To use the key while another app is in front, turn on
   <span class="ui">Talk key in every app</span> in Settings › Chats &amp; agents › Voice.</p></li>
-  <!-- ROW: VOICE-M12 -->
   <li><p>The voice orb shows when Voice listens, hears you, thinks and speaks, in every theme, and it uses no processor
   time while it is hidden or still.</p></li>
-  <!-- ROW: VOICE-M16 / RS-22/23: only with BENCH's FETCH fix (T5) and TF's row for an in-app update and a fresh install
-       (AUDIT C4) -->
   <li><p>The voice models download the first time you open Voice, from their own official sources, checked before
   use.</p></li>
-  <!-- ROW: GGML-VARIANTS (voice/ggml-load, T5 if its proof passes), TAILOR-CPU (AUDIT C5: BENCH's measure) -->
   <li><p>Wazza OS picks the fastest speech code your processor runs, so speech is real time on most processors of the
   last ten years.</p></li>
-  <!-- ROW: ANTHROPIC-CHAT-UNREACHABLE-FORK-FIXES (owner U122, U124, U125) -->
   <li><p>Chats on Anthropic models with your own subscription no longer stop with "can't reach the server": a dropped
   connection comes back by itself, in the same Chat, so you no longer need to fork the conversation.</p></li>
-  <!-- ROW: U121.1 -->
   <li><p>Godot starts in its VM tab again instead of stopping at once ("signal 6").</p></li>
-  <!-- ROW: U121.3 -->
   <li><p>FreeCAD starts in its VM tab again, the same way.</p></li>
-  <!-- ROW: U121.2 -->
   <li><p>Blender installs again: when download.blender.org refuses the download, Wazza OS takes Blender's official
   mirrors.</p></li>
-  <!-- ROW: IDLE-RAM-033 (owner U133): only with its measured before/after run, and no figure (AUDIT C8) -->
   <li><p>Wazza OS uses less memory when it is idle with no tab open.</p></li>
 </ul>
 
@@ -2732,9 +2822,9 @@ and in 0.3 since version 0.2.0.</p>
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="window.html" rel="prev"><span class="dir">← Previous</span>Getting around</a><a class="next" href="chats.html" rel="next"><span class="dir">Next →</span>Chats, agents and models</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#0-3-3-in-short">0.3.3 in short</a></li><li class="lvl2"><a href="#0-3-1-in-short">0.3.1 in short</a></li><li class="lvl2"><a href="#0-3-1-every-change-by-area">0.3.1, every change by area</a></li><li class="lvl3"><a href="#chats">Chats</a></li><li class="lvl3"><a href="#sign-in-and-the-first-start">Sign in and the first start</a></li><li class="lvl3"><a href="#updates">Updates</a></li><li class="lvl3"><a href="#apps">Apps</a></li><li class="lvl3"><a href="#tabs">Tabs</a></li><li class="lvl3"><a href="#agents">Agents</a></li><li class="lvl3"><a href="#drive">Drive</a></li><li class="lvl3"><a href="#stability">Stability</a></li><li class="lvl2"><a href="#what-changed-in-0-3-since-0-2-0">What changed in 0.3, since 0.2.0</a></li><li class="lvl2"><a href="#in-short">In short</a></li><li class="lvl2"><a href="#hermes-the-agent-in-each-vm-and-on-this-computer">Hermes (the agent in each VM, and on this computer)</a></li><li class="lvl2"><a href="#claude-code">Claude Code</a></li><li class="lvl2"><a href="#codex">Codex</a></li><li class="lvl2"><a href="#prime-agent">Prime Agent</a></li><li class="lvl2"><a href="#antigravity">Antigravity</a></li><li class="lvl2"><a href="#every-agent">Every agent</a></li><li class="lvl2"><a href="#models-the-model-window-and-sign-in">Models, the model window and Sign In</a></li><li class="lvl2"><a href="#chat">Chat</a></li><li class="lvl2"><a href="#settings-and-sign-in">Settings and Sign In</a></li><li class="lvl2"><a href="#copy-paste-and-files-between-this-computer-and-a-vm">Copy, paste and files between this computer and a VM</a></li><li class="lvl2"><a href="#vms-tabs-and-apps">VMs, tabs and apps</a></li><li class="lvl2"><a href="#the-apps-page">The Apps page</a></li><li class="lvl2"><a href="#getting-repairing-and-removing-apps">Getting, repairing and removing apps</a></li><li class="lvl2"><a href="#updates-for-apps">Updates for apps</a></li><li class="lvl2"><a href="#the-vm-s-system-and-its-first-installs">The VM&#x27;s system and its first installs</a></li><li class="lvl2"><a href="#browsers">Browsers</a></li><li class="lvl2"><a href="#apps-one-by-one">Apps, one by one</a></li><li class="lvl2"><a href="#the-tab-strip">The tab strip</a></li><li class="lvl2"><a href="#closing-apps-without-losing-work-the-close-guard">Closing apps without losing work (the close guard)</a></li><li class="lvl2"><a href="#tabs-coming-back-restore-history-and-favourites">Tabs coming back: restore, History and Favourites</a></li><li class="lvl2"><a href="#tabs-while-apps-update">Tabs while apps update</a></li><li class="lvl2"><a href="#vms">VMs</a></li><li class="lvl2"><a href="#keyboard-clipboard-and-files-into-vms">Keyboard, clipboard and files into VMs</a></li><li class="lvl2"><a href="#native-gpu-a-graphics-card-lent-to-a-vm">Native GPU (a graphics card lent to a VM)</a></li><li class="lvl2"><a href="#the-picture-of-each-vm-and-wazza-os-s-own-use-of-your-computer">The picture of each VM, and Wazza OS&#x27;s own use of your computer</a></li><li class="lvl2"><a href="#updating-wazza-os">Updating Wazza OS</a></li><li class="lvl2"><a href="#mcp-tools-and-servers">MCP tools and servers</a></li><li class="lvl2"><a href="#other-fixes">Other fixes</a></li><li class="lvl2"><a href="#internal-improvements">Internal improvements</a></li><li class="lvl2"><a href="#tests">Tests</a></li><li class="lvl2"><a href="#docs-and-guide">Docs and guide</a></li><li class="lvl2"><a href="#tools-and-release-pipeline">Tools and release pipeline</a></li><li class="lvl2"><a href="#generated-files">Generated files</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#0-3-4">0.3.4: what you can do now</a></li><li class="lvl3"><a href="#new-voice">Voice</a></li><li class="lvl3"><a href="#new-crews-and-personas">Crews and personas</a></li><li class="lvl3"><a href="#new-sessions-at-once">AI sessions at once</a></li><li class="lvl3"><a href="#new-long-goals">Long goals</a></li><li class="lvl3"><a href="#new-security">Security</a></li><li class="lvl3"><a href="#new-download-host">The new download host</a></li><li class="lvl3"><a href="#new-speed">Speed</a></li><li class="lvl3"><a href="#new-apps">Apps</a></li><li class="lvl2"><a href="#0-3-4-fixed">0.3.4: what&#x27;s fixed</a></li><li class="lvl2"><a href="#0-3-4-known-issues">0.3.4: known issues</a></li><li class="lvl2"><a href="#0-3-3-in-short">0.3.3 in short</a></li><li class="lvl2"><a href="#0-3-1-in-short">0.3.1 in short</a></li><li class="lvl2"><a href="#0-3-1-every-change-by-area">0.3.1, every change by area</a></li><li class="lvl3"><a href="#chats">Chats</a></li><li class="lvl3"><a href="#sign-in-and-the-first-start">Sign in and the first start</a></li><li class="lvl3"><a href="#updates">Updates</a></li><li class="lvl3"><a href="#apps">Apps</a></li><li class="lvl3"><a href="#tabs">Tabs</a></li><li class="lvl3"><a href="#agents">Agents</a></li><li class="lvl3"><a href="#drive">Drive</a></li><li class="lvl3"><a href="#stability">Stability</a></li><li class="lvl2"><a href="#what-changed-in-0-3-since-0-2-0">What changed in 0.3, since 0.2.0</a></li><li class="lvl2"><a href="#in-short">In short</a></li><li class="lvl2"><a href="#hermes-the-agent-in-each-vm-and-on-this-computer">Hermes (the agent in each VM, and on this computer)</a></li><li class="lvl2"><a href="#claude-code">Claude Code</a></li><li class="lvl2"><a href="#codex">Codex</a></li><li class="lvl2"><a href="#prime-agent">Prime Agent</a></li><li class="lvl2"><a href="#antigravity">Antigravity</a></li><li class="lvl2"><a href="#every-agent">Every agent</a></li><li class="lvl2"><a href="#models-the-model-window-and-sign-in">Models, the model window and Sign In</a></li><li class="lvl2"><a href="#chat">Chat</a></li><li class="lvl2"><a href="#settings-and-sign-in">Settings and Sign In</a></li><li class="lvl2"><a href="#copy-paste-and-files-between-this-computer-and-a-vm">Copy, paste and files between this computer and a VM</a></li><li class="lvl2"><a href="#vms-tabs-and-apps">VMs, tabs and apps</a></li><li class="lvl2"><a href="#the-apps-page">The Apps page</a></li><li class="lvl2"><a href="#getting-repairing-and-removing-apps">Getting, repairing and removing apps</a></li><li class="lvl2"><a href="#updates-for-apps">Updates for apps</a></li><li class="lvl2"><a href="#the-vm-s-system-and-its-first-installs">The VM&#x27;s system and its first installs</a></li><li class="lvl2"><a href="#browsers">Browsers</a></li><li class="lvl2"><a href="#apps-one-by-one">Apps, one by one</a></li><li class="lvl2"><a href="#the-tab-strip">The tab strip</a></li><li class="lvl2"><a href="#closing-apps-without-losing-work-the-close-guard">Closing apps without losing work (the close guard)</a></li><li class="lvl2"><a href="#tabs-coming-back-restore-history-and-favourites">Tabs coming back: restore, History and Favourites</a></li><li class="lvl2"><a href="#tabs-while-apps-update">Tabs while apps update</a></li><li class="lvl2"><a href="#vms">VMs</a></li><li class="lvl2"><a href="#keyboard-clipboard-and-files-into-vms">Keyboard, clipboard and files into VMs</a></li><li class="lvl2"><a href="#native-gpu-a-graphics-card-lent-to-a-vm">Native GPU (a graphics card lent to a VM)</a></li><li class="lvl2"><a href="#the-picture-of-each-vm-and-wazza-os-s-own-use-of-your-computer">The picture of each VM, and Wazza OS&#x27;s own use of your computer</a></li><li class="lvl2"><a href="#updating-wazza-os">Updating Wazza OS</a></li><li class="lvl2"><a href="#mcp-tools-and-servers">MCP tools and servers</a></li><li class="lvl2"><a href="#other-fixes">Other fixes</a></li><li class="lvl2"><a href="#internal-improvements">Internal improvements</a></li><li class="lvl2"><a href="#tests">Tests</a></li><li class="lvl2"><a href="#docs-and-guide">Docs and guide</a></li><li class="lvl2"><a href="#tools-and-release-pipeline">Tools and release pipeline</a></li><li class="lvl2"><a href="#generated-files">Generated files</a></li></ul></aside>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/manual.js"></script>

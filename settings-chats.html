@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -79,7 +81,7 @@
 </nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">User guide</a></li><li>Settings</li><li aria-current="page">Chats &amp; agents</li></ol></nav>
-<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#new-chats">New Chats</a></li><li class="lvl2"><a href="#time-limits">Time limits</a></li><li class="lvl2"><a href="#network-and-keys">Network &amp; keys</a></li></ul></details></div>
+<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#new-chats">New Chats</a></li><li class="lvl2"><a href="#time-limits">Time limits</a></li><li class="lvl2"><a href="#ai-sessions-at-once">AI sessions at once</a></li><li class="lvl2"><a href="#network-and-keys">Network &amp; keys</a></li></ul></details></div>
 <!-- TOP:END -->
 <article class="doc">
 <h1>Settings › Chats &amp; agents</h1>
@@ -131,6 +133,25 @@ the same way.</td></tr>
 next call; a Chat's own commands at the Chat's next start. Raise the command limit for long builds, renders or
 downloads. From a terminal: <code>wazza --gui timeouts set --command 1800 --tool 120</code>.</p>
 
+<h2 id="ai-sessions-at-once">AI sessions at once<a class="anchor" href="#ai-sessions-at-once" aria-label="Link to AI sessions at once">#</a></h2>
+<p>For a computer that runs its own models, which can only answer so many requests at a time. <span class="ui">AI
+sessions at once</span> is <span class="ui">Unlimited</span> by default. Choose a number from 1 to 64 and click
+<span class="ui">Save</span>: at most that many AI sessions work at the same time, and the others wait for a free slot
+and go on by themselves, in order.</p>
+<ul>
+<li>A Chat you work in that has to wait says so in its tab, for example <em>'Report' waits for a free slot (2nd in
+line) and starts by itself.</em></li>
+<li>When you ask a Chat something while every slot is busy, an agent working in the background is paused for it
+(<em>Paused 'Research' until this one finishes.</em>) and goes on when a slot is free again. A paused agent keeps its
+place and what it was doing.</li>
+<li>Voice's main Chat is never paused while you talk to it.</li>
+<li>In a crew, a step shows <span class="ui">Waits for a free slot</span>, <span class="ui">Paused: another session has
+its slot</span> or <span class="ui">Closed by you</span>. Close a step that waits, and the next one in line takes its
+place; the crew's lead sees it was closed and can start it again later.</li>
+</ul>
+<div class="warn"><span class="callout-title">Known issue in 0.3.4</span>
+<p>With 'AI sessions at once' set to a number (Unlimited by default), a crew agent paused for another Chat may stop instead of going on; its lead then finishes alone. Set it back to Unlimited, or type 'go on' in that agent's tab.</p></div>
+
 <h2 id="network-and-keys">Network &amp; keys<a class="anchor" href="#network-and-keys" aria-label="Link to Network &amp; keys">#</a></h2>
 <figure class="shot">
   <div class="shot-frame"><img src="img/settings-chats-3.webp" width="1215" height="370" alt="Network and keys tab: Local services switch off; Provider gateway Auto or Off, Auto selected"></div>
@@ -142,7 +163,7 @@ downloads. From a terminal: <code>wazza --gui timeouts set --command 1800 --tool
 <tr><td data-label="Option">Local services</td><td data-label="Values"><strong>Off</strong> (default) / On</td><td data-label="What it does">Concerns Chats that run on your computer
 (not in the VM), such as a Computer Control Chat. Off: they reach the Internet and Wazza OS, never your computer's
 own services. On: from their next start they also reach services on your computer (<code>localhost</code>: a
-development server, a database), while your keys and sign-ins stay hidden from them. Only you can turn it on; an
+development server, a database), while the usual places for keys, saved passwords and the common browsers stay closed to them. Only you can turn it on; an
 agent can only turn it off.</td></tr>
 <tr><td data-label="Option">Provider gateway</td><td data-label="Values"><strong>Auto</strong> (default) / Off</td><td data-label="What it does">Wazza OS's gateway lets every agent use
 every provider you have: for example Claude Code and Antigravity with a model of your ChatGPT plan, or any agent
@@ -154,9 +175,9 @@ itself. A Chat takes the change at its next start.</td></tr>
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="settings-resources.html" rel="prev"><span class="dir">← Previous</span>VM resources</a><a class="next" href="settings-skills.html" rel="next"><span class="dir">Next →</span>Skills &amp; learning</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#new-chats">New Chats</a></li><li class="lvl2"><a href="#time-limits">Time limits</a></li><li class="lvl2"><a href="#network-and-keys">Network &amp; keys</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#new-chats">New Chats</a></li><li class="lvl2"><a href="#time-limits">Time limits</a></li><li class="lvl2"><a href="#ai-sessions-at-once">AI sessions at once</a></li><li class="lvl2"><a href="#network-and-keys">Network &amp; keys</a></li></ul></aside>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/manual.js"></script>

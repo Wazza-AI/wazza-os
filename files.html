@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html" aria-current="page">Files and sharing</a></li>
@@ -84,7 +86,7 @@
 <article class="doc">
 <h1>Files and sharing</h1>
 <p class="lead">Your computer and the VM have separate files. Agents and apps work on the VM's files; your own files
-go into the VM only when you put them there, and results come back to your computer as new files, never over yours.</p>
+go into the VM when you put them there or an agent copies them, and results come back to your computer as new files, never over yours.</p>
 
 <h2 id="where-files-live">Where files live<a class="anchor" href="#where-files-live" aria-label="Link to Where files live">#</a></h2>
 <div class="table-wrap"><table>
@@ -95,7 +97,7 @@ Pictures, Downloads, Desktop… The VM's own Files app and the Explorer show it.
 <tr><td><code>~/wazza_os</code> in the VM</td><td>A folder Wazza OS shares with the VM for its own work: files attached to
 Chats, previews, each Chat's working folder. Leave it to Wazza OS.</td></tr>
 <tr><td><code>~/Company/&lt;Name&gt;</code> in the VM</td><td>Company folders, read-only (<a href="#company-folders">below</a>).</td></tr>
-<tr><td>Your computer's <code>Downloads/From the VM</code></td><td>Files copied out of the VM land here, as new files.</td></tr>
+<tr><td>Your computer's <code>Downloads/From the VM</code></td><td>An agent's copies out of a VM land here, as new files.</td></tr>
 <tr><td>Your computer's <code>Downloads</code></td><td>VM backups (zip files), exported Chats.</td></tr>
 </tbody></table></div>
 <p>Wazza OS never changes your own files: what it writes on your computer is always a new file (with
@@ -136,10 +138,10 @@ an existing name is refused.</p>
   <li><strong>The Explorer</strong>: right-click › <span class="ui">Copy</span>, then paste in your file manager; or ›
   <span class="ui">Download to this computer</span> (your <code>Downloads</code>), or <span class="ui">Download zip</span>.</li>
   <li><strong>Drag out</strong> of an app of the VM (its Files app, for instance) onto your file manager.</li>
-  <li><strong>Copy and paste</strong> from the VM's Files app: by default Wazza OS asks first; the files land in
-  <code>Downloads/From the VM</code> and on your clipboard.</li>
-  <li><strong>Ask an agent</strong>: "put circle.png on my computer" (into <code>Downloads/From the VM</code>, after
-  your Allow).</li>
+  <li><strong>Copy and paste</strong> from the VM's Files app: the files go on your clipboard. Paste them in any
+  folder of your computer.</li>
+  <li><strong>Ask an agent</strong>: "put circle.png on my computer" (into <code>Downloads/From the VM</code>). First
+  switch on <span class="ui">Let this chat edit my files</span> in its <a href="chats.html#chat-settings">Chat settings</a>.</li>
 </ul>
 <p>Details: <a href="files-move.html#out-of-a-vm-onto-your-computer">Move files</a>. Copied <strong>text</strong>
 goes both ways between your computer and the VM, always: copy on one side, paste on the other.</p>
@@ -172,7 +174,7 @@ computers have them: <a href="settings-sync.html">Settings › Sync &amp; team</
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="custom-apps.html" rel="prev"><span class="dir">← Previous</span>Add your own apps</a><a class="next" href="files-move.html" rel="next"><span class="dir">Next →</span>Move files</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
 <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#where-files-live">Where files live</a></li><li class="lvl2"><a href="#the-explorer">The Explorer</a></li><li class="lvl2"><a href="#bring-your-files-into-the-vm">Bring your files into the VM</a></li><li class="lvl2"><a href="#get-files-out-of-the-vm">Get files out of the VM</a></li><li class="lvl2"><a href="#versions-and-undo">Versions and undo</a></li><li class="lvl2"><a href="#company-folders">Company folders</a></li><li class="lvl2"><a href="#sync-with-your-account">Sync with your account</a></li><li class="lvl2"><a href="#from-the-command-line">From the command line</a></li></ul></aside>
 </div>

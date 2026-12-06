@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -79,7 +81,7 @@
 </nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">User guide</a></li><li>Settings</li><li aria-current="page">The Update page</li></ol></nav>
-<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#open-the-update-page">Open the Update page</a></li><li class="lvl2"><a href="#install-an-update">Install an update</a></li><li class="lvl2"><a href="#updates-without-a-restart">Updates without a restart</a></li><li class="lvl2"><a href="#updates-that-restart-wazza-os">Updates that restart Wazza OS</a></li><li class="lvl2"><a href="#updating-from-wazza-os-0-3">Updating from Wazza OS 0.3</a></li><li class="lvl2"><a href="#updating-from-wazza-os-0-2-0">Updating from Wazza OS 0.2.0</a></li><li class="lvl2"><a href="#what-the-messages-mean">What the messages mean</a></li></ul></details></div>
+<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#open-the-update-page">Open the Update page</a></li><li class="lvl2"><a href="#install-an-update">Install an update</a></li><li class="lvl2"><a href="#updates-without-a-restart">Updates without a restart</a></li><li class="lvl2"><a href="#updates-that-restart-wazza-os">Updates that restart Wazza OS</a></li><li class="lvl2"><a href="#updating-from-wazza-os-0-3-3-and-older">Updating from Wazza OS 0.3.3 and older</a></li><li class="lvl2"><a href="#updating-from-wazza-os-0-3">Updating from Wazza OS 0.3</a></li><li class="lvl2"><a href="#updating-from-wazza-os-0-2-0">Updating from Wazza OS 0.2.0</a></li><li class="lvl2"><a href="#what-the-messages-mean">What the messages mean</a></li></ul></details></div>
 <!-- TOP:END -->
 <article class="doc">
 <h1>The Update page</h1>
@@ -99,6 +101,8 @@ tab strip). When an update is waiting, a notification says so too (Home › Noti
 </figure>
 <p><span class="ui">Check now</span> checks at once instead of waiting for the next hourly check. The page says
 <em>Wazza OS is up to date</em> only after a signed update list was really read and holds nothing newer.</p>
+<div class="warn"><span class="callout-title">Known issue in 0.3.4</span>
+<p>Wazza OS 0.3.3 and older cannot take this update in the app: install 0.3.4 from the website. See <a href="#updating-from-wazza-os-0-3-3-and-older">Updating from Wazza OS 0.3.3 and older</a>.</p></div>
 
 <h2 id="install-an-update">Install an update<a class="anchor" href="#install-an-update" aria-label="Link to Install an update">#</a></h2>
 <ol class="steps">
@@ -178,6 +182,20 @@ is closed. An app that can have only one version in a VM waits until no tab of i
   says so and waits too: close the Chromium tabs there, or stop that VM.</p></li>
   <li><p>After the restart, every tab comes back, and its app reopens with its project if the project was saved.</p></li>
 </ul>
+
+<h2 id="updating-from-wazza-os-0-3-3-and-older">Updating from Wazza OS 0.3.3 and older<a class="anchor" href="#updating-from-wazza-os-0-3-3-and-older" aria-label="Link to Updating from Wazza OS 0.3.3 and older">#</a></h2>
+<p>Wazza OS 0.3.3 and older cannot take this update in the app: install 0.3.4 from the website. Wazza OS now checks for its updates and downloads them from a new address, so in 0.3.3 and older
+<span class="ui">Check now</span> shows a refusal instead of the update. Install 0.3.4 from the website, as for a new
+install:</p>
+<ul>
+<li>With one command: <code>curl -fsSL https://os.wazza.ai/install.sh | sh</code> (<a href="install.html#install-with-one-command">Install
+with one command</a>).</li>
+<li>Or download the package for your system from <a href="https://os.wazza.ai/">os.wazza.ai</a> and install it
+(<a href="install.html#install">Install a downloaded package</a>).</li>
+</ul>
+<p>From 0.3.4 on, updates come in the app again.</p>
+<div class="warn"><span class="callout-title">Known issue in 0.3.4</span>
+<p>If your earlier Wazza OS had downloaded an update in the app that you never installed, and you then installed 0.3.4 from the website, that download stays in ~/.cache/wazza/data/app-update as a file named archive-….deb (or .rpm, .pkg.tar.zst, .tar.zst), about 4 GB. 0.3.4 no longer uses it: once 0.3.4 is running and no update is being downloaded or installed, you can delete it.</p></div>
 
 <h2 id="updating-from-wazza-os-0-3">Updating from Wazza OS 0.3<a class="anchor" href="#updating-from-wazza-os-0-3" aria-label="Link to Updating from Wazza OS 0.3">#</a></h2>
 <p>Version 0.3.1 brings a new, smaller VM image. When you update from 0.3, your files, Chats and settings in the VM come
@@ -291,9 +309,9 @@ the list of changes is affected; the update itself is fine.</td></tr>
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="settings-computer.html" rel="prev"><span class="dir">← Previous</span>This computer</a><a class="next" href="privacy-security.html" rel="next"><span class="dir">Next →</span>Privacy and security</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#open-the-update-page">Open the Update page</a></li><li class="lvl2"><a href="#install-an-update">Install an update</a></li><li class="lvl2"><a href="#updates-without-a-restart">Updates without a restart</a></li><li class="lvl2"><a href="#updates-that-restart-wazza-os">Updates that restart Wazza OS</a></li><li class="lvl2"><a href="#updating-from-wazza-os-0-3">Updating from Wazza OS 0.3</a></li><li class="lvl2"><a href="#updating-from-wazza-os-0-2-0">Updating from Wazza OS 0.2.0</a></li><li class="lvl2"><a href="#what-the-messages-mean">What the messages mean</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#open-the-update-page">Open the Update page</a></li><li class="lvl2"><a href="#install-an-update">Install an update</a></li><li class="lvl2"><a href="#updates-without-a-restart">Updates without a restart</a></li><li class="lvl2"><a href="#updates-that-restart-wazza-os">Updates that restart Wazza OS</a></li><li class="lvl2"><a href="#updating-from-wazza-os-0-3-3-and-older">Updating from Wazza OS 0.3.3 and older</a></li><li class="lvl2"><a href="#updating-from-wazza-os-0-3">Updating from Wazza OS 0.3</a></li><li class="lvl2"><a href="#updating-from-wazza-os-0-2-0">Updating from Wazza OS 0.2.0</a></li><li class="lvl2"><a href="#what-the-messages-mean">What the messages mean</a></li></ul></aside>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/manual.js"></script>

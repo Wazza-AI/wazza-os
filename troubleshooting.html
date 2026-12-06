@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -144,6 +146,7 @@ window shows</a>)</td></tr>
   <code>sudo apparmor_parser -r /etc/apparmor.d/wazza-bwrap</code>.</li>
   <li><strong>Its VM stopped</strong>: the Chat says its VM stopped before its agent was ready: start the VM, then open
   the Chat again.</li>
+  <li><strong>Known issue in 0.3.4</strong>: If a Chat says 'Could not open Chat ... HOST_MCP_WIRE_OWNER_REPLACED', stop the VM and start it again. Stop and Start are in <a href="settings-vms.html">Settings › Virtual machines</a>.</li>
 </ul>
 
 <h2 id="an-app-tab-stays-black-or-frozen">An app tab stays black or frozen<a class="anchor" href="#an-app-tab-stays-black-or-frozen" aria-label="Link to An app tab stays black or frozen">#</a></h2>
@@ -181,8 +184,9 @@ window shows</a>)</td></tr>
 <h2 id="files-do-not-copy">Files do not copy<a class="anchor" href="#files-do-not-copy" aria-label="Link to Files do not copy">#</a></h2>
 <ul>
   <li>Settings › Files &amp; sharing: a direction set to <span class="ui">Off</span> copies no files (text still
-  copies). With <span class="ui">Ask</span>, look for the question (<a href="settings-files.html">Files &amp; sharing</a>).</li>
-  <li>Files from the VM land in <code>Downloads/From the VM</code> on your computer, as new files, never over yours.</li>
+  copies). Choose <span class="ui">Allow</span> to copy them again (<a href="settings-files.html">Files &amp; sharing</a>).</li>
+  <li>Your own copies are on your clipboard until you paste them. An agent's copies land in <code>Downloads/From the VM</code>, as new files,
+  never over yours.</li>
   <li>An agent can copy only files below your home folder, and no hidden ones.</li>
 </ul>
 
@@ -220,6 +224,7 @@ window shows</a>)</td></tr>
   <li>An API key is refused when it is checked: copy it again from your provider's site, whole, with no space.</li>
   <li>Several accounts: the order and the rotation are on the Sign in page
   (<a href="signin.html#several-keys-or-accounts">Several keys or accounts</a>).</li>
+  <li><strong>Known issue in 0.3.4</strong>: On a very busy computer the online sign-in can stay on 'Waiting...': press Cancel on the Sign in card, then use Email and password (an account made with Google: Log in / Sign up online, then On this computer).</li>
 </ul>
 
 <h2 id="behind-a-proxy">Behind a proxy<a class="anchor" href="#behind-a-proxy" aria-label="Link to Behind a proxy">#</a></h2>
@@ -266,7 +271,7 @@ model, and what you asked.</p>
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="memory-cpu.html" rel="prev"><span class="dir">← Previous</span>Memory, CPU and disk</a><a class="next" href="glossary.html" rel="next"><span class="dir">Next →</span>Glossary</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
 <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#the-window-does-not-open">The window does not open</a></li><li class="lvl2"><a href="#the-vm-does-not-start">The VM does not start</a></li><li class="lvl2"><a href="#a-chat-does-not-answer">A Chat does not answer</a></li><li class="lvl2"><a href="#an-app-tab-stays-black-or-frozen">An app tab stays black or frozen</a></li><li class="lvl2"><a href="#an-app-does-not-install">An app does not install</a></li><li class="lvl2"><a href="#files-do-not-copy">Files do not copy</a></li><li class="lvl2"><a href="#no-sound">No sound</a></li><li class="lvl2"><a href="#computer-control-does-not-open">Computer Control does not open</a></li><li class="lvl2"><a href="#everything-is-slow">Everything is slow</a></li><li class="lvl2"><a href="#sign-in-problems">Sign-in problems</a></li><li class="lvl2"><a href="#behind-a-proxy">Behind a proxy</a></li><li class="lvl2"><a href="#updates">Updates</a></li><li class="lvl2"><a href="#start-fresh">Start fresh</a></li><li class="lvl2"><a href="#send-feedback">Send feedback</a></li></ul></aside>
 </div>

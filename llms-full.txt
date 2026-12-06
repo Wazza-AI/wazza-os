@@ -36,7 +36,7 @@ AI that works with you, in the tools you already use. Wazza OS runs a computer o
 - **Several agents at once.** Each app opens in a tab with its own Chat; agents work in parallel tabs while you keep yours.
 - **Skills and personas.** Agents load know-how for each app and task, and learn your way of working.
 - **Drive.** Agents see the app's screen and use the mouse and keyboard, in any app.
-- **Any AI.** A plan you already pay for, an API key from one of 73 providers, a company gateway, or a model on your own computer.
+- **Any AI.** A plan you already pay for, an API key from one of more than 60 providers, a company gateway, or a model on your own computer.
 
 - **Runs on**: Linux: Ubuntu, Debian, Fedora, openSUSE, Arch (x86-64, with KVM)
 
@@ -44,7 +44,7 @@ AI that works with you, in the tools you already use. Wazza OS runs a computer o
 
 - **Agents**: Hermes, Prime Agent, Claude Code, Codex, Antigravity
 
-- **Models**: Your plans, your API keys (73 providers), any compatible API, or a Wazza OS account
+- **Models**: Your plans, your API keys (more than 60 providers), any compatible API, or a Wazza OS account
 
 ## Install
 
@@ -189,7 +189,7 @@ Add your own apps → ](https://os-guide.wazza.ai/custom-apps.html) [
 
 WhatDrag files from your computer onto the Explorer, a Chat or an app, and out of the VM again; copy and paste them both ways; download results; let an agent copy them for you. Company file servers and sync are in Files and sharing.
 
-WhyYour files go into the VM only when you say so, and come back as new files, never over yours.
+WhyYour files go into the VM when you put them there or an agent copies them, and come back as new files, never over yours.
 
 WhoEveryone; teams for company folders and sync.
 
@@ -255,29 +255,16 @@ Troubleshooting →](https://os-guide.wazza.ai/troubleshooting.html)
 
 ## What's new in this release
 
-**Wazza OS 0.3.1** (build d281a0be9bb4, published 2026-11-26): a lighter download with a smaller VM image that keeps your files from 0.3, Wazza OS shown as one process, one Applications page that fills your screen for every VM, and many fixes to Chats, apps, tabs and updates. Every change is on [What's new](https://os-guide.wazza.ai/whats-new.html); the main ones:
-
-- The VM image is smaller, so the download is lighter. When you update from 0.3, your files, Chats and settings in the VM come over to the new image ([The Update page](https://os-guide.wazza.ai/update.html)).
-- One **Applications** page for all your VMs, filling the window, with a right-click menu everywhere and each running VM's CPU and memory on it; with two or more VMs, every tab shows which VM it belongs to ([Apps](https://os-guide.wazza.ai/apps.html)).
-- The Wazza OS window resizes from every edge and corner, and Wazza OS shows as one process, **wazza-os**, in your system monitor ([The window](https://os-guide.wazza.ai/window.html), [Memory, CPU and disk](https://os-guide.wazza.ai/memory-cpu.html)).
-- [Settings › General › Web browser](https://os-guide.wazza.ai/settings-general.html): one choice of browser for every web app and every web link.
-- Kdenlive downloads the first time you open it, every app install shows its download moving, and an app tab always shows its own app while it starts.
-- Many fixes to Chats, sign-in, updates, tabs and Settings: see [What's new](https://os-guide.wazza.ai/whats-new.html).
+**Wazza OS 0.3.4**: 259 personas, 566 skills, helpers you can watch working in their own tabs, and a voice that stops when you talk over it. Everything new, and the known issues, are on [What's new](https://os-guide.wazza.ai/whats-new.html).
 
 ### Known limits in this release
 
 - Memory: with one Chat open, Wazza OS and its VM still use more of your computer's memory at rest than we aim for; making it smaller continues in the next updates ([Memory, CPU and disk](https://os-guide.wazza.ai/memory-cpu.html)).
-- An agent on your computer (Claude Code, Codex and the other harnesses that run outside the VM) does not close a tab with unsaved work either, but it may not get the warning yet: its close can end with a time-out instead ([Several agents at once](https://os-guide.wazza.ai/parallel-tabs.html#limits)).
-- After **Keep open**, an app may still show its own "save changes?" question, and Wazza OS may ask again: choose **Cancel** in the app's question to keep working (being fixed).
-- Until the next update, don't press × again while a tab's Chat is saving its work (after **Save** in the question, or with **Always save** remembered): Wazza OS can then end the app while it asks you, and work the Chat did not save yet is lost. An agent's forced close at the same moment can do the same. Being fixed.
-- An agent in the VM cannot install Zed or Wave Terminal for you yet: install them from their card in **Apps**.
-- To change **Opens a file** on an app you already added, add the app again ([Fill the form](https://os-guide.wazza.ai/custom-apps.html#fill-the-form)): Edit app keeps the setting it was added with.
-- A tab that comes back with a document you cannot read (its permissions) opens its app on it, and the app says what it can; Wazza OS does not yet say why. For a document that is gone or was moved, Wazza OS says so. A tab that comes back in the background, behind the tab you are on, does not do this yet: if its document is gone, was moved or cannot be read, the tab shows **Could not open** with a technical reason, and its app does not start (being fixed).
 - For the apps whose own installer replaces the program in place: an app you start yourself inside the VM (from a Desktop tab's dock, or as a command in a terminal) while that same app's update is installing does not wait for the update yet, so it can start while its program is being replaced. An app tab waits for it ([When an app updates](https://os-guide.wazza.ai/apps.html#when-an-app-updates)); if such a start misbehaves during an update, close it and start it again.
 
 ## About this manual
 
-- Written for **Wazza OS 0.3.1** (build d281a0be9bb4, published 2026-11-26). The screenshots come from a test computer (Ubuntu 24.04, GNOME) running Wazza OS 0.2.0: alpha 2 and the builds that followed it, whose screens are the same.
+- Written for **the version named at the foot of each page**. The screenshots come from a test computer (Ubuntu 24.04, GNOME) running Wazza OS 0.2.0, so your screens can look a little different.
 - Press `/` anywhere to search every page and heading; the search works offline.
 - The sun and moon button switches between dark (the default, like the app) and light.
 - Words in **bold** are what Wazza OS shows on screen: a button, a tab, a menu item. Home › Sign in › API keys means: open Home, then Sign in, then its API keys tab.
@@ -544,7 +531,7 @@ The first start in the Wazza OS window. While you go through the steps, Wazza OS
 
 ## Step 1: Welcome
 
-The first card says what Wazza OS is: your apps and AI agents, in a computer of their own. Wazza OS runs its own Linux computer (a virtual machine, "the VM") next to yours. Agents work there, in your apps, with you, and they ask before anything reaches your real computer.
+The first card says what Wazza OS is: your apps and AI agents, in a computer of their own. Wazza OS runs its own Linux computer (a virtual machine, "the VM") next to yours. Agents work there, in your apps, with you. They can read your files and copy them there.
 
 ![Step 1 of 6: Your apps and AI agents, in a computer of their own, with the Apps, Agents and Safe tiles and the Get started button](https://os-guide.wazza.ai/img/first-start-1-welcome.webp)
 
@@ -553,7 +540,7 @@ Step 1 of 6.
 1. The counter and the six bars at the top show where you are: **First start · step 1 of 6**.
 2. Click **Get started**.
 
-The three tiles sum up what you get: **Apps** (office, browser, creative, developer apps and more, installed in the VM), **Agents** (Claude Code, Codex, Hermes and more, working in those apps) and **Safe** (your files are copied into the VM only when you say so; see [Privacy and security](https://os-guide.wazza.ai/privacy-security.html)).
+The three tiles sum up what you get: **Apps** (office, browser, creative, developer apps and more, installed in the VM), **Agents** (Claude Code, Codex, Hermes and more, working in those apps) and **Safe** (agents change your files only if you allow it; see [Privacy and security](https://os-guide.wazza.ai/privacy-security.html)).
 
 ## Step 2: Checking this computer
 
@@ -837,7 +824,7 @@ Every tab and Chat you had, by day, with its time. Filter with **All**, **Chats*
 
 A tab you reopen from History comes back on the project it had when you closed it: its app opens the file its last save wrote (a photo GIMP saved over, or the new `.xcf` it saved beside it), and its Chat is there with the whole conversation. A favourite made from a tab reopens it the same way, on that tab's last project; any other favourite opens as it was made. When that file is no longer there, the tab says so and its app opens without it.
 
-A [Computer Control](https://os-guide.wazza.ai/computer-control.html) session is there too, named Computer Control and without a star (it cannot be a favourite). Its **Open** shows its tab if it is open; a closed one comes back with its conversation in the VM shown, but it cannot take new messages yet: to go on, start a new Computer Control session. An entry from another VM says to show that VM first.
+A [Computer Control](https://os-guide.wazza.ai/computer-control.html) session is there too, named Computer Control and without a star (it cannot be a favourite). Its **Open** shows its tab if it is open; a closed one comes back with its conversation in the VM shown, and asks for your consent again before it goes on. An entry from another VM says to show that VM first.
 
 ## Notifications
 
@@ -856,12 +843,132 @@ Tell the Wazza team what went wrong: what happened and what you expected. You ma
 
 ---
 
-Page: What's new in 0.3.3 (Start here)
+Page: What's new (Start here)
 Address: https://os-guide.wazza.ai/whats-new.html
 
 # What's new
 
-What changed in Wazza OS 0.3.3, since version 0.3.1: you can talk to your agents, in the new Voice app next to Chat, in Voice Computer Control next to Computer Control, and with a mic button in every Chat; Chats no longer stop with "can't reach the server"; and the 3D apps start and install again. Below it, what changed in 0.3.1 since 0.3, and in 0.3 since version 0.2.0.
+Wazza OS 0.3.4: talk over the voice, crews of specialists that start when a request needs them, several AI sessions at once, long goals, 31 more apps, and a new download host. Below it: what changed in 0.3.3, in 0.3.1 and in 0.3.
+
+## 0.3.4: what you can do now
+
+### Voice
+
+More: [Voice](https://os-guide.wazza.ai/voice.html).
+
+- Talk over the voice and it stops at once to listen. A short "stop", "wait" or "never mind" ends what it was saying.
+- The voice no longer hears itself. Wazza OS takes its own voice, and the sound of a video or music playing on your computer, out of the microphone, on speakers too.
+- A cough or a short sound no longer stops the voice, on speakers or headphones.
+- Choose the speech accuracy, Standard or High, in the Voice tab.
+- When the speech recognition is unsure of a word, or hears a name, the voice asks you before anything is done with it.
+- Push to talk with your own talk key, recorded beside Listening in the Voice tab.
+- "Start listening when a Voice tab opens" works.
+- Move between tabs by voice, for example "show me the Gmail tab", "open the Voice tab" or "go back". The Voice tab keeps listening after a spoken switch.
+- The voice says in one short line what it understood, and never says something is done before it is.
+- Results come back to the Voice tab once each. A helper's result that was already told is not told again.
+- Take a request back or correct it in your own words ("no, wait", "I meant..."), and the voice passes it on.
+- Switch the agent behind Voice in the middle of a conversation. Its agents keep working, and a restarted Voice keeps the conversation.
+- The microphone and speaker you pick reach the Voice tab and its Chats at once. A microphone that comes back is used again by itself.
+- Record the voice Wazza OS obeys in the Voice app, and delete your voice data in Settings. An agent can't record or delete it.
+- An agent that turns the microphone on, or leaves a Voice tab listening, is named, with where to turn it off.
+- The voice is ready sooner after a VM starts and hears your first words at once.
+- Reading aloud stops when you say so, in any words, and goes on when you ask.
+- What an agent writes to a Voice tab shows there as that agent's, by its tab.
+- Let Voice open tabs and start helpers without a click from you, and ask it which agents are working.
+- Talk to an agent while it works. Your words join what it is doing, or become its next message when it is idle.
+- What a spoken line says it does is what it does, and an action that could not run goes back at once to the Chat that spoke it.
+- The voice sees a video playing in any app tab.
+- Ask to open a file that isn't there and you get the names of the files in its folder.
+- Many smaller fixes to how the voice understands you, passes your requests on and answers.
+
+### Crews and personas
+
+More: [Ways to work › Crews](https://os-guide.wazza.ai/work-shapes.html#crews).
+
+- When a request has several big parts for different specialists, Wazza OS offers a crew: one helper a part, each with its own persona, working at the same time in tabs you can watch.
+- Simple requests stay with one Chat. Wazza OS asks the Chat's own model how big the request is, two ways at once, and offers a crew only when both say so.
+- A crew's steps start in order when one needs another's result, and a check compares the whole result with what you asked.
+- Watch every helper. A helper works in its own tab, and the apps an agent opened close when it has finished.
+- 263 personas, up from 8: specialists your agents can work as, from accounting to the trades, with a Copywriter, a Scriptwriter and a Press writer beside the Writer.
+- 566 skills, up from 312: step-by-step methods your agents follow, and a helper can search them for its task.
+- Change personas and skills at any time. Type `/persona` or `/skill` in a Hermes, Claude Code, Antigravity or Prime Agent Chat.
+- Give one Chat its own tools. Type `/mcp` in a Hermes, Antigravity or Prime Agent Chat. Tools you add to one Chat stay in that Chat.
+- Hermes starts its crews reliably: a crew call it writes slightly wrong is read as meant, and a call that can't be read says exactly what to fix.
+- Fewer interruptions. Hermes, Claude Code and Codex agents no longer stop to ask permission for each step.
+- Each helper picks its persona and searches the skills for its own part of the request.
+- A crew Wazza OS offered starts whatever tab you are looking at.
+- Many smaller fixes to how crews plan, start, report and share their work.
+
+### AI sessions at once
+
+More: [Settings › Chats & agents › AI sessions at once](https://os-guide.wazza.ai/settings-chats.html#ai-sessions-at-once).
+
+- Choose in Settings how many AI sessions work at the same time. The others wait their turn in a line, and the window tells you who is waiting.
+- A crew shares those places fairly. A lead gives its place to its own waiting helper, and a paused Chat keeps its goal and its crew.
+- After an update or a restart, a Chat whose session never started opens it again in place, and a turn that was lost is sent again.
+- When a session is paused for your own Chat, your Chat goes first.
+
+### Long goals
+
+More: [Chats › Long goals](https://os-guide.wazza.ai/chats.html#long-goals).
+
+- A long request becomes a goal. The agent keeps working, turn after turn, until it is done, until the time or money you named is used up, or until you stop it.
+- Say or type "stop working", "cancel" or "stop everything" to end a goal and its agents.
+- A goal starts with its plan and goes through its parts one after another. Between turns you read "Go on."
+- What you write or say into a running turn reaches its goal, on every AI tool.
+- An answer Wazza OS goes on with by itself never ends a goal; only the limits you set do.
+
+### Security
+
+- A Chat that isn't allowed to edit your files can't change them, and can't copy files from a VM to your computer.
+- Files copied between a VM and your computer, and a VM's previews, attachments and text recognition, cross the folder every VM shares only sealed: only their own VM can open them.
+- An agent that reads another Chat is told how it stands to it, and can't write into a Chat outside its group.
+- Updates are signed with Wazza OS's own post-quantum key (SLH-DSA) as well as the old one, and both are checked.
+- Each AI tool works in its own Chat's folder and no longer sees a project of yours above it.
+- Copying files no longer asks (changed). Files you copy from a VM to your computer are copied right away; if you had set "Ask", it now works as "Allow". You can turn copying off in Settings.
+- A browser in a VM saves to that VM's Downloads folder.
+- More checks that keep each Chat, agent and app to what it may do.
+
+### The new download host
+
+- Wazza OS downloads its updates and its parts from os-downloads.wazza.ai only.
+- Apps download from their makers' own sites, never from Wazza OS's servers.
+
+### Speed
+
+- A VM gives memory and processors it doesn't use back to your computer while it waits, and takes them again when work comes.
+- The first start after a VM boots is quicker. Voice and Hermes load what they need early, and a new VM's first tasks go before its updates.
+- A Voice Chat's first answer comes sooner, because it gets only what its first turn needs.
+
+### Apps
+
+- 31 apps are new in the catalog or now come with tools their Chat uses: JupyterLab, QGIS, KiCad, Zotero, draw.io, GnuCash, Penpot, LibreCAD, GanttProject, Scribus, Audacity, Wireshark, ParaView, RStudio, SAM, Krita, darktable, Anki, OpenRefine, Sweet Home 3D, GNU Octave, calibre, OpenSCAD, PrusaSlicer, Ardour, OmegaT, LanguageTool, ZAP, Remmina, Odoo and Thunderbird.
+- PDF Toolkit splits PDFs and makes scanned ones searchable, and text recognition says why a PDF can't be read.
+- Claude Code and Codex can run commands and write files in a VM tab.
+- Calibre, Anki and Spotify install again, Anki no longer asks at every start for its newest version, and a second Krita tab opens its own Krita.
+
+## 0.3.4: what's fixed
+
+- An update cut off by a power loss no longer blocks the next one.
+- The first start after an update shows its desktop first.
+- A tab that can't start says why in plain words, and a GIMP or Blender that hangs is no longer said to work.
+- A new tab never gets the number of a tab that is open, and selecting a tab whose app isn't running yet starts it.
+- The window's text is clearer, with one font for the shell and the Chat, and buttons with their proper look.
+- With several VMs, each VM keeps its own permissions, whatever VM the window shows.
+- The Wazza OS account card offers Other ways from the first second of a browser sign-in, and a sign-in still at work is no longer cut off after 50 seconds.
+- When a model's provider is busy (429, 503, 529), Wazza OS waits the time it asked for before trying again.
+- An update download left behind after installing from the website (about 4 GB) is removed.
+- Many smaller fixes to app starts, installs and the Chat's tools.
+
+## 0.3.4: known issues
+
+- With 'AI sessions at once' set to a number (Unlimited by default), a crew agent paused for another Chat may stop instead of going on; its lead then finishes alone. Set it back to Unlimited, or type 'go on' in that agent's tab.
+- With two VMs open, a Voice Chat can't use its own VM's files, terminal or apps while the window shows the other VM. Show its VM again, then ask again.
+- Going back to an older version can cost a VM its desktop. This can happen if an app you installed there, such as ParaView or QGIS, upgraded the VM's Python packages. Updating Wazza OS again brings it back.
+- Wazza OS 0.3.3 and older cannot take this update in the app: install 0.3.4 from the website. See [Updating from Wazza OS 0.3.3 and older](https://os-guide.wazza.ai/update.html#updating-from-wazza-os-0-3-3-and-older).
+- On a very busy computer the online sign-in can stay on 'Waiting...': press Cancel on the Sign in card, then use Email and password (an account made with Google: Log in / Sign up online, then On this computer). See [Sign in › Your Wazza OS account](https://os-guide.wazza.ai/signin.html#your-wazza-os-account).
+- If a Chat says 'Could not open Chat ... HOST_MCP_WIRE_OWNER_REPLACED', stop the VM and start it again. See [Troubleshooting › A Chat does not answer](https://os-guide.wazza.ai/troubleshooting.html#a-chat-does-not-answer).
+- If your earlier Wazza OS had downloaded an update in the app that you never installed, and you then installed 0.3.4 from the website, that download stays in ~/.cache/wazza/data/app-update as a file named archive-….deb (or .rpm, .pkg.tar.zst, .tar.zst), about 4 GB. 0.3.4 no longer uses it: once 0.3.4 is running and no update is being downloaded or installed, you can delete it. See [Updating from Wazza OS 0.3.3 and older](https://os-guide.wazza.ai/update.html#updating-from-wazza-os-0-3-3-and-older).
 
 ## 0.3.3 in short
 
@@ -3465,6 +3572,8 @@ Type `@`: a list of the VM's files and folders (and apps) opens; keep typing to 
 
 Type `/` at the start of the box: the agent's own commands. They differ per agent; for Hermes: `/help` (list the commands), `/model` (show or switch the model), `/tools` (list its tools), `/context` (message counts), `/reset` (clear the conversation), `/compress` (sum up the conversation to save room), and more down the list.
 
+Wazza OS adds its own commands to every agent's list, marked *Wazza OS*: `/persona` and `/skill` load and drop personas and skills ([/persona and /skill in a Chat](https://os-guide.wazza.ai/skills.html#persona-and-skill-in-a-chat)), and `/mcp` adds or removes this Chat's own MCP servers ([/mcp](https://os-guide.wazza.ai/mcp.html#mcp-in-a-chat)).
+
 ## Follow the agent's work
 
 ![Your message: Create a file named hello.txt in my Documents folder with today's date in it, then show me its content, with the retry, copy, edit and delete buttons under it](https://os-guide.wazza.ai/img/chat-user-message.webp)
@@ -3482,9 +3591,17 @@ An agent created a file in the VM and showed it.
 7. The answer's buttons: **copy**, **copy as an image**, **retry**, **fork** (a new Chat that starts from here), **delete**.
 
 - **Stop**: the send button while the agent works. It stops the turn; the Chat says *Stopped.*
-- **Write while it works**: what you send then waits in a queue and goes when the turn ends.
+- **Write while it works**: with Hermes and Claude Code, what you send joins the work at its next step. With the other agents it waits in a queue and goes when the turn ends.
 - **The tab name** becomes your first message, so you find the Chat again in the tab strip and in History.
 - **The context meter** (*2% context*, bottom right) shows how full the model's memory of this Chat is ([Compact a long Chat](https://os-guide.wazza.ai/chats.html#compact-a-long-chat)).
+
+## Long goals
+
+A long request becomes a goal: the agent keeps working, turn after turn, until it is done, until the time or money you named is used up, or until you stop it.
+
+- A goal starts with its plan and goes through its parts one after another. Between turns you read *Go on.*
+- What you write or say into a running turn reaches its goal, on every AI tool.
+- Say or type "stop working", "cancel" or "stop everything" to end a goal and its agents.
 
 ## Choose the agent and the model
 
@@ -3512,7 +3629,7 @@ Searching *mimo*.
 | Agent | What it is | What it needs |
 |---|---|---|
 | Hermes | Nous Research's open agent, Wazza OS's default. Runs in the VM, works with any model. | A model: an API key, a plan login that reaches it, a custom API, or a Wazza OS account. |
-| Prime Agent | Wazza OS's own agent, built in; works with any model. | The same. |
+| Prime Agent | Prime Intellect's agent, built in; works with any model. | The same. |
 | Claude Code | Anthropic's coding agent. | Your Claude plan (Log in with Claude), or any model through Wazza OS's gateway. |
 | Codex | OpenAI's coding agent. | Your ChatGPT plan (Log in with ChatGPT), or any model through the gateway. |
 | Antigravity | Google's agent. Installed the first time you pick it (*not installed* until then). | Your Google account plan (Log in with Google). |
@@ -3529,7 +3646,7 @@ A model remembers a limited amount of a conversation (its *context window*). The
 
 - **Compact now**: the agent sums up what was said and goes on with less (Hermes uses its `/compress`, Claude Code, Codex and Prime Agent their `/compact`).
 - **New chat from a summary**: a new Chat that starts from a summary of this one.
-- **Compact at … tokens** › **Set**: compact by itself at that size. Without it: Hermes at 50 % of the window, Claude Code by its own rule, about 23k under the window it runs its model in (the model's own, which Wazza OS tells it), Codex and Prime Agent at 80k tokens at most, and an agent on its own plan by its own rule.
+- **Compact at … tokens** › **Set**: compact by itself at that size. Without it: Hermes at 50 % of the window, Claude Code by its own rule, about 23k under the window it runs its model in (the model's own, which Wazza OS tells it), Codex and Prime Agent at 80k tokens at most (higher when what they always carry needs the room), and an agent on its own plan by its own rule.
 - **Use in this chat**: tokens in and out, cache hits, speed, answers, and who pays. Claude Code and Codex do not report tokens: for them the numbers are Wazza OS's estimate, marked *estimated*.
 
 ## Chat settings
@@ -3540,6 +3657,7 @@ A model remembers a limited amount of a conversation (its *context window*). The
 |---|---|
 | Learning in this chat (default: on) | What this Chat teaches can become a skill ([How Wazza OS learns](https://os-guide.wazza.ai/skills.html#how-wazza-os-learns)). Turn it off for a private or throwaway Chat. |
 | Learn from this chat now | **Learn** reviews this Chat now instead of waiting. |
+| Let this chat edit my files (default: off) | Lets the agent put files on your computer. An agent that runs on your computer, not in a VM, can then change any of your files. You confirm it first, and it is off again when Wazza OS restarts. |
 | Persona | None, or a persona (3D artist (Blender), Film director…): its skills load in this Chat, and the persona learns from it ([Personas](https://os-guide.wazza.ai/skills.html#personas)). |
 
 ![What the chat shows: Messages Unfolded, Thinking Folded, Tools Folded, Shell Folded, Previews Unfolded, Text size Default 80 percent, Font Default](https://os-guide.wazza.ai/img/chat-settings-shows.webp)
@@ -3565,7 +3683,7 @@ A model remembers a limited amount of a conversation (its *context window*). The
 - Work in the VM: read and write its files, run commands, install command-line tools, browse the web with its own tools. A Chat in the VM runs its tools without asking each time (Wazza OS has no ask mode); the VM is its own computer, separate from yours.
 - Work in its tab's app: through the app's own tools (GIMP, Blender, ONLYOFFICE, the browser…) or by looking and clicking ([Drive](https://os-guide.wazza.ai/drive.html)).
 - Start other agents in other apps' tabs, at the same time ([Several agents at once](https://os-guide.wazza.ai/parallel-tabs.html)).
-- Reach your own computer only as you allow: it can find and read your files (below your home folder), copy them into its VM and put its results on your computer ([its file tools](https://os-guide.wazza.ai/files-move.html#a-chat-in-a-vm-tab)). These copies follow your rules in [Settings › Files & sharing](https://os-guide.wazza.ai/settings-files.html#between-this-computer-and-vms) (into the VM: allowed by default; out of it: Wazza OS asks you), and seeing or using your screen needs [Computer Control](https://os-guide.wazza.ai/computer-control.html).
+- Reach your own computer only as you allow: it can find and read your files (below your home folder), copy them into its VM and put its results on your computer ([its file tools](https://os-guide.wazza.ai/files-move.html#a-chat-in-a-vm-tab)). These copies follow your rules in [Settings › Files & sharing](https://os-guide.wazza.ai/settings-files.html#between-this-computer-and-vms) (allowed by default; to your computer only with **Let this chat edit my files** on in its [Chat settings](https://os-guide.wazza.ai/chats.html#chat-settings)), and seeing or using your screen needs [Computer Control](https://os-guide.wazza.ai/computer-control.html).
 
 ## From the command line
 
@@ -3587,30 +3705,32 @@ Address: https://os-guide.wazza.ai/parallel-tabs.html
 
 One Chat can hand parts of a job to other agents. An agent that works in an app gets its own tab, with that app and its own Chat: a browser for research, GIMP for an image, an editor for code. They work at the same time, in the background, while you watch any of them or keep working in your own tab.
 
-- **What**: Visible agents, each in its own app tab; hidden agents for background work
+- **What**: Agents that each work in a tab you can see: an app's tab, or a Chat tab
 
 - **Why**: Every agent has its own window, mouse and keyboard: no one waits for a shared screen
 
 - **Who**: Anyone with a job that spans several apps
 
-- **Limit**: Visible and hidden agents: no fixed number; past a Chat's first agent of each kind at work, no new one starts while the VM is short of memory and cannot grow, and the Chat is told why
+- **Limit**: No fixed number; past a Chat's first agent at work, no new one starts while the VM is short of memory and cannot grow, and the Chat is told why
 
 ## Why each agent gets its own tab
 
-An agent that works an app by its window needs that window, a pointer and a keyboard. With one shared screen, agents would take turns: while one types in a form, another cannot click in its app. In Wazza OS every app tab has its own picture of its app and its own input, so each agent drives its own app at full speed, and you see each one in its tab exactly as it works. Your own tab stays yours: new tabs open in the background, and nothing an agent does changes what you are looking at.
+An agent that works an app by its window needs that window, a pointer and a keyboard. With one shared screen, agents would take turns: while one types in a form, another cannot click in its app. In Wazza OS every app tab has its own picture of its app and its own input, so each agent drives its own app at full speed, and you see each one in its tab exactly as it works. New tabs open in the background, so you can keep working in yours.
 
 ## Two kinds of helper agents
 
-|  | Visible agent | Hidden agent |
+|  | In an app's tab | In a Chat tab |
 |---|---|---|
-| For | Work in an app's window you would want to watch: research in Chromium, an image in GIMP, a document in ONLYOFFICE, code in VSCodium, a scene in Blender | Background work with no window: a web search with its own tools, a calculation, a file conversion, a summary, a check |
-| Where | A new tab of that app (or an idle tab of it you already have), with its own Chat | No tab: a Chat of its own behind the scenes |
-| What you see | The tab in the strip, grouped with the Chat that started it, with a badge until you look | Its progress in the Chat that started it |
-| When it ends | When it answered: its tab closes and its app ends (your Chat tells it to save its file first), unless it was asked to leave the result open | When it answered |
+| For | Work in an app's window you would want to watch: research in Chromium, an image in GIMP, a document in ONLYOFFICE, code in VSCodium, a scene in Blender | Work with no window: code, scripts, writing, a calculation, a summary, a check |
+| Where | A new tab of that app (or an idle tab of it you already have), with its own Chat | A new Chat tab |
+| What you see | The tab in the strip, grouped with the Chat that started it, with a badge until you look | The same |
+| When it ends | When it answered: its tab closes and its app ends (your Chat tells it to save its file first), unless it was asked to leave the result open | When it answered: its tab closes |
 
 An app that is not installed is installed first, then its agent starts (about a minute more).
 
-Every subagent of a Chat shows there, on every harness. A harness's own subagent tools are switched off where the harness allows it (Claude Code, Codex, Hermes); where it does not, its instructions forbid them, and one used anyway still shows there: Antigravity's (*invoke_subagent*, *run_workflow*) and Prime Agent's (*rlm.spawn*). The icon under the send box counts them and is green while one works. Click one to see what it was given and its answer. An agent's own Chat shows the same icon for the agents it started.
+How a Chat decides how many helpers it needs, and how a crew is planned and followed: [How agents split the work](https://os-guide.wazza.ai/work-shapes.html).
+
+An AI tool's own helper agents are switched off, on every one of them (Claude Code, Codex, Hermes, Antigravity and Prime Agent), so every helper is a tab you can see. An icon by the message box counts this Chat's agents. Click it for the list: each agent, what it does, and a button to show its tab. An agent's own Chat shows the same icon for the agents it started.
 
 ## Ask for several agents
 
@@ -3633,10 +3753,9 @@ The helper agent's own tab.
 
 ## Limits
 
-- **No fixed number of visible agents.** A Chat starts as many agents in their own app tabs as its job needs (they were limited to 4 at once).
-- **No fixed number of hidden agents either** (agents without a window): the memory rule below holds for them too (they were limited to 2 per Chat and 4 per VM).
-- **The Chat is told how much room is left.** Each time it opens an agent, visible or hidden, it is told which of its agents are running, how much memory the VM has free, and whether it can open more, should wait or should close some (naming the ones to close first: idle hidden agents, then the oldest).
-- **Memory comes first.** Past the first helper of each kind (visible, hidden), no new one starts while the VM is short of memory and cannot grow. The Chat is told why, and starts the next helper when one ends. On the 8 GB test computer of these screenshots, the GIMP helper therefore waited for the Chromium one:
+- **No fixed number of agents.** A Chat starts as many agents, each in a tab of its own, as its job needs (they were limited to 4 at once).
+- **The Chat is told how much room is left.** Each time it opens an agent, it is told which of its agents are running, how much memory the VM has free, and whether it can open more, should wait or should close some.
+- **Memory comes first.** Past the first helper, no new one starts while the VM is short of memory and cannot grow. The Chat is told why, and starts the next helper when one ends. On the 8 GB test computer of these screenshots, the GIMP helper therefore waited for the Chromium one:
 
 ![The Chat's tool rows: workspace_app_task(chromium) accepted; workspace_app_task(gimp) refused with visible_agent_limit: this VM is low on memory and cannot grow now, and 1 visible agent(s) of this Chat are at work; a short wait; the same refusal again](https://os-guide.wazza.ai/img/parallel-refusal.webp)
 
@@ -3644,8 +3763,8 @@ The second helper refused for memory: the Chat waits and starts it once the firs
 
 - To run more agents at once: give the VM more room ([VM resources › Memory](https://os-guide.wazza.ai/settings-resources.html#memory)), close tabs you no longer need, or use a computer with more memory (16 GB or more).
 - A helper's tab is a normal tab: you can click in it, stop its Chat, or close it (which ends that helper).
-- A helper never closes the tab of the Chat that started it, and never changes the tab you look at.
-- A helper that closes a tab whose app has unsaved work does not end that work by itself: the tab stays with its app asking you, and nothing is lost unless the helper closes it again by force. A helper inside the VM is warned and must choose (save its result first, or close without saving). A helper on your computer (Claude Code, Codex or another harness that runs outside the VM) does not close the tab either, but in this release it may not get that warning: its close can end with a time-out instead. When a helper's work is done and its app has nothing unsaved, its tab closes; when something is unsaved, the tab stays with the choice for you.
+- A helper never closes the tab of the Chat that started it. It can close other tabs of the VM, the one you are looking at too.
+- A helper that closes a tab whose app has unsaved work does not end that work by itself: the tab stays with its app asking you, and nothing is lost unless the helper closes it again by force. The helper is warned and must choose: save its result first, or close without saving. When a helper's work is done and its app has nothing unsaved, its tab closes; when something is unsaved, the tab stays with the choice for you.
 - If a window closes while agents are starting, one of them may not start: close its tab and ask the Chat again.
 
 ## More ways to work in parallel
@@ -3659,6 +3778,64 @@ The second helper refused for memory: the Chat waits and starts it once the firs
 | run a crew | Your Chat plans a team of agents and keeps a record of the plan, the agents and the messages they exchanged. |
 
 From a terminal, the same: `wazza --gui schedule list`, `wazza --gui crew-run --tab t5`, `wazza --gui tool-queue list` ([The command line › Chats](https://os-guide.wazza.ai/cli.html#chats)).
+
+
+---
+
+Page: How agents split the work (Work with agents)
+Address: https://os-guide.wazza.ai/work-shapes.html
+
+# How agents split the work
+
+An agent can answer directly, work alone as a specialist, follow a long plan step by step, hand independent pieces to Chat tabs that run at the same time, or lead a crew across several apps.
+
+- **What**: Five ways to work, and crews
+
+- **Why**: The right number of agents for the job: none for a quick answer, several for big independent work
+
+- **Who**: Anyone with a task bigger than one question
+
+- **Where**: Every Chat, on every harness
+
+## The five ways to work
+
+| Way | When | What you see |
+|---|---|---|
+| Direct | A question or a small job | The answer, from your Chat itself: no plan, no other tab |
+| One specialist | The job is one profession's work (a tax computation, a contract review) | Your Chat works as that persona ([Personas](https://os-guide.wazza.ai/skills.html#personas)) and does the job itself |
+| A long plan | Steps that depend on each other (write a script, run it, use its output) | A plan file with its steps, done one at a time, each checked before the next |
+| Parallel Chat tabs | Pieces that need nothing from each other (five vendors to compare, tests for four modules) | One Chat tab per piece, titled *role: piece*, grouped with your Chat; your Chat combines their results |
+| A crew | Parts in different apps (a part modelled in FreeCAD and its spec sheet in ONLYOFFICE) | One agent in each app's tab, with roles and the order in which they hand work to each other |
+
+## Ask for a way of working
+
+You can ask for one in your own words:
+
+- *What is 15 percent of 240?*: a direct answer.
+- *Step by step, one at a time: write a script that makes a table of numbers, run it, then a second script that reads the table*: a long plan.
+- *In parallel, research these three questions, each in its own notes file, then join them*: parallel Chat tabs.
+- *Use a team: in FreeCAD model a bracket, and in ONLYOFFICE write its spec sheet*: a crew.
+- *Run this script in a subagent while this Chat stays free*: one Chat tab for that piece.
+
+## Every helper is a tab you can see
+
+Every agent your Chat starts works in a tab of its own that you can watch: a Chat tab for code, scripts and writing, or the app's own tab for work in an app's window. A harness's own hidden subagents are switched off, on every harness.
+
+## Crews
+
+For parallel tabs and crews, the agent that leads writes a plan: the pieces, who does each and which piece waits for which. Wazza OS starts the pieces that can start, each in a tab of its own. When an agent has finished, the apps it opened close.
+
+You do not have to ask for a crew. When a request has several big parts for different specialists, such as a market report with its slides and its social posts, Wazza OS offers a crew: one helper a part, each with its own persona, working at the same time in tabs you can watch. Simple requests stay with one Chat: Wazza OS asks the Chat's own model how big the request is, two ways at once, and offers a crew only when both say so.
+
+## Agents see your open tabs
+
+Before it opens an app or a site, an agent looks at the tabs already open and uses the one that fits: asked to open your Gmail with a Gmail tab already open, it uses that tab instead of opening a second one.
+
+## Good to know
+
+- More tabs at once is not always faster: the lead must check each result.
+- A piece that needs another's output waits for it; the agent never runs dependent steps in parallel.
+- [Several agents at once](https://os-guide.wazza.ai/parallel-tabs.html) shows a helper's tab and how its answer comes back.
 
 
 ---
@@ -3694,6 +3871,10 @@ The card at the top: *Keeps your Chats, skills and settings in sync, and adds Wa
 - **Email and password**: the form for an account you have.
 - **Log in / Sign up online**: asks where to open the website: **In the VM's browser** (Wazza OS's private sign-in tab; log in or sign up with your email or Google; you are signed in by itself) or **On this computer** (your own browser opens the Google sign-in; paste back the address you land on). The same choices as in [the first start](https://os-guide.wazza.ai/first-start.html#log-in-or-sign-up-online).
 
+> **Known issue in 0.3.4**
+>
+> On a very busy computer the online sign-in can stay on 'Waiting...': press Cancel on the Sign in card, then use Email and password (an account made with Google: Log in / Sign up online, then On this computer).
+
 Earlier versions signed you in on a test website by default; Wazza OS now uses wazza.ai alone. After an update from one of them it says once, as a notice: *Wazza OS now uses wazza.ai: sign in again*. Sign in with this card.
 
 Once signed in, the account card at the bottom left of Home shows your name instead of *Not signed in*. Sync of your files and Chat history is then turned on in [Settings › Sync & team](https://os-guide.wazza.ai/settings-sync.html).
@@ -3721,11 +3902,11 @@ A login can hold **several accounts**: when one runs out (its plan's limit), the
 
 ## API keys
 
-![Sign in page, API keys tab: search 73 providers, and a card per provider (OpenRouter, ChatGPT / OpenAI, Claude / Anthropic, Grok / xAI, Google / Gemini, DeepSeek, Mistral, GitHub Copilot, AI21 and more), each with Add key and Get a key](https://os-guide.wazza.ai/img/signin-tab-2.webp)
+![Sign in page, API keys tab: the provider search, and a card per provider (OpenRouter, ChatGPT / OpenAI, Claude / Anthropic, Grok / xAI, Google / Gemini, DeepSeek, Mistral, GitHub Copilot, AI21 and more), each with Add key and Get a key](https://os-guide.wazza.ai/img/signin-tab-2.webp)
 
-Home › Sign in › API keys: 73 providers, the most used first, then A to Z.
+Home › Sign in › API keys: the most used providers first, then A to Z.
 
-1. Find the provider: the most used are first; or type its name in **Search 73 providers**.
+1. Find the provider: the most used are first; or type its name in the search box.
 2. Click **+ Add key** on its card.
 3. No key yet? **Get a key ›** opens the provider's page where you create one.
 
@@ -3860,7 +4041,6 @@ The agent's terminal (a text view) and, with Computer Control, your own computer
 - **Your view never changes.** Drive works in the agent's own tab, shown or not: it never brings the tab to the front or switches yours. A Drive agent in a background tab works while you use another tab.
 - **Your mouse and keys win.** If you click in the app while the agent works, your input goes in; to watch without getting in the way, use [Desktop menu › Lock input](https://os-guide.wazza.ai/window.html#the-desktop-menu).
 - **Irreversible steps do not ask.** Agents in Wazza OS work without asking you, including steps that cannot be undone (deleting, sending, paying). When you want to approve such a step, say so in your message: "ask me before you send anything".
-- **Several agents, one screen.** Hidden helper agents of a Chat can use Drive on its tab too: their steps take turns with the main agent's, never at the same time.
 - **Delivery is not proof.** An act reports what it sent; the agent checks the next picture to know the effect, and an uncertain step is never sent twice.
 
 ## Tips for good results
@@ -4011,10 +4191,10 @@ Good first requests: "look at my screen and tell me what is open (do not click)"
 ## How it works, and its limits
 
 - It uses [Drive](https://os-guide.wazza.ai/drive.html) on your computer's screen (the "host" seat) instead of the VM's: it looks at the screen, then clicks and types, then looks again.
-- It runs on your computer, inside Wazza OS's sandbox: its shell and file tools are limited to its own folder. It reaches the Internet and Wazza OS; services of your computer (`localhost`) only when [Local services](https://os-guide.wazza.ai/settings-chats.html#network-and-keys) is on.
+- It runs on your computer, inside Wazza OS's sandbox: its shell and file tools change files only in its own folder. They can read your files, but can't open the usual places for keys, saved passwords and the common browsers. It reaches the Internet and Wazza OS; services of your computer (`localhost`) only when [Local services](https://os-guide.wazza.ai/settings-chats.html#network-and-keys) is on.
 - One Computer Control tab at a time: close it to open another. Each opening asks again.
 - It sees the desktop Wazza OS runs on. On a server, Wazza OS runs on its own virtual screen: there is no desktop to control ([On a server](https://os-guide.wazza.ai/cli-server.html)).
-- A session reopened from [History](https://os-guide.wazza.ai/window.html#history) shows its conversation but cannot take new messages yet: start a new Computer Control session to go on.
+- A session reopened from [History](https://os-guide.wazza.ai/window.html#history) shows its conversation and asks for your consent again before it goes on.
 
 See also [Privacy and security](https://os-guide.wazza.ai/privacy-security.html).
 
@@ -4040,7 +4220,7 @@ Voice lets you talk to your agents and hear them answer. You speak, Wazza OS tur
 
 ## Open Voice
 
-Open **Voice** from the Applications page, next to Chat. Its tab opens muted: tap the orb in the middle of the screen to start talking. Only your own tap or click starts it listening.
+Open **Voice** from the Applications page, next to Chat. Its tab opens muted: tap the orb in the middle of the screen to start talking.
 
 A quick voice answers you at once, and hands real work to the tab's main Chat, which keeps working while you talk. Pick the models with the **Model** button in the row at the bottom.
 
@@ -4068,6 +4248,19 @@ Every Chat has a mic button beside its message box.
 - Only the Chat's own messages to you are read aloud.
 - Speak while it reads, and it stops reading.
 
+## This Chat's voice: the Voice tab of its model menu
+
+Every Chat's model window has a **Voice** tab, so a Chat's voice changes live, as a Voice tab's does:
+
+- **This chat's voice**: the voice, its speed and energy, the volume and the speaker's gain cap, and the mic's sensitivity. The volume changes at once, even in the middle of a reply; the voice and its speed take effect from the next reply.
+- **Its mic**: the mic button's gestures, and whether replies are read aloud.
+
+A Chat has no main Chat and no quick voice of its own, so those settings stay a Voice tab's.
+
+## Short spoken answers when you talk
+
+While you talk to a Chat with its mic and hear its replies, the Chat loads a short speaking skill: brief answers, long ones only when you ask, and never Markdown or code read aloud. When you stop using the mic, the skill leaves the Chat's context.
+
 ## Ways to listen
 
 Choose how the tab listens with the switch on its voice bar:
@@ -4080,9 +4273,9 @@ Choose how the tab listens with the switch on its voice bar:
 
 Hey Wazza is off until you turn on **Wake word ("Hey Wazza")** in the tab's Audio & Voice settings. It may not hear some voices in noisy rooms. The mic button and the talk key always work.
 
-The talk key is **Ctrl+Alt+Space**. Hold it, or hold the mic button, and speak: Wazza listens while you hold it. A quick tap mutes or unmutes the tab. While Voice is listening, holding the talk key mutes it for as long as you hold it.
+The talk key is **Ctrl+Alt+Space** until you choose another. Hold it, or hold the mic button, and speak: Wazza listens while you hold it. A quick tap mutes or unmutes the tab. While Voice is listening, holding the talk key mutes it for as long as you hold it.
 
-To use the talk key while another app is in front, choose **Ctrl+Alt+Space** for **Talk key in every app** in Settings › Chats & agents › Voice. It is off until you turn it on, and your desktop asks you once to allow it. If your desktop cannot offer it, the key works while Wazza OS is in front.
+To choose your own key, click **Talk key** in **Audio & Voice**, or in Settings › Chats & agents › Voice, and press the keys. It is one key for every Voice tab and every Chat. From then on it also works while another app is in front: your desktop asks you once to allow it. If your desktop cannot offer it, the key works while Wazza OS is in front.
 
 ## When it heard you
 
@@ -4090,9 +4283,9 @@ When you finish speaking, a soft, short sound says that Voice heard you, and the
 
 ## Interrupt it at any time
 
-Talking over the voice stops it most of the time; the **Stop** button, a click on the orb and the talk key always stop it.
+Start talking, and the voice pauses at once. If you say something, it stops; a short "stop", "wait" or "never mind" ends what it was saying. After a cough or an "mm-hmm", it goes on, on speakers or headphones. The **Stop** button, a click on the orb and the talk key always stop it.
 
-It does not take its own voice for yours: while it speaks, what the microphone hears can only stop it, never start a command.
+It does not take its own voice for yours, nor the sound of a video or music playing on your computer: Wazza OS takes both out of the microphone, on speakers too, so such a sound never starts a request and Voice still hears you over it. While it speaks, what the microphone hears can only pause or stop it; what you say next goes to your agent.
 
 A long answer stops after a short part with *There's more in the chat. Say 'keep reading'.* Read the rest in the Chat.
 
@@ -4100,7 +4293,7 @@ A long answer stops after a short part with *There's more in the chat. Say 'keep
 
 Ask Wazza to read a text to you, such as "Read me this page", and it reads it paragraph by paragraph, with a pause between paragraphs. Steer it by voice while it reads:
 
-- "Wait" pauses, and "go on" goes on from where it stopped.
+- "Wait" pauses, and "go on" goes on from where it stopped. So do "carry on", "continue", "keep reading" and "resume", also after you stopped it by talking over it.
 - "Go back" or "repeat the last part" says the sentence before again.
 - "Skip" goes to the next sentence, "skip this part" to the next paragraph, and "skip to the end" stops.
 - "Say that again" reads it again from the start.
@@ -4111,17 +4304,34 @@ The paragraph it reads shows in the Voice tab, with the sentence it says marked.
 
 - Give it a task by voice, such as "Build me a one-page website about cats". It does the work in the background and tells you how it goes.
 - Say "Show me the website" and its tab comes up. The conversation goes on in the tab it shows you, and Voice listens there the way you chose.
+- Talk to one of your agents by its name: say "Talk to Scout", and what you say next goes to that agent, even while it works (your words join what it is doing). "How is Scout going?" asks how it is doing, and "Back to Wazza" brings you back to Voice's main Chat.
+- Change your mind as you speak, such as "Save it as walnut.txt, no wait, falcon.txt": only what you settle on is done.
+- When Voice is not sure what it heard, it asks you again instead of guessing.
 - Fix it by speaking: "Make the title blue".
 - In Voice Computer Control, it says each step as it does it.
 - Ask for a lesson with slides, such as "Teach me Pythagoras with slides": each slide comes up as Wazza starts to talk about it.
+
+## Move between tabs by voice
+
+Say where you want to look, and Wazza shows it at once, with no wait for a model:
+
+- *Show me the Gmail tab*, or any tab by words of its title or its app.
+- *Show me the subagent working on the report*: the tab of the agent doing that piece.
+- *Go back*: the tab you looked at before.
+- *Show me the main*: the Voice tab you talk to, with its main Chat's conversation open.
+
+When several tabs fit your words, Wazza asks which one. After a spoken switch, the Voice tab keeps listening, so *go back* is heard, until you come back, say stop, or stay quiet for a while.
 
 ## The Audio & Voice settings
 
 Open **Audio & Voice** on the voice bar. Each Voice tab keeps its own settings:
 
+- **Talk key**: the key you hold to talk, the same for every Voice tab and Chat.
+- **Speech accuracy**: Standard, or High, which hears more of what you say. High uses more processor and memory, and downloads 199 MB the first time.
 - **Voice**: Spencer or Fairy Godmother. **Speed**: from 0.75x to 2x. **Energy**: Calm, Normal or Lively. **Voice volume (dB)**.
 - **Register** (Polite, Formal, Casual) and **Answers** (Short, Normal, Detailed): how the voice speaks to you.
 - The microphone and the speaker to use, **Mic sensitivity**, **Mic gain (dB)**, **Automatic mic gain**, **Speaker gain cap (dB)**, and the two protections: **Protect the mic from clipping** and **Protect the speaker from distortion**.
+- **Your voice**: choose **Add a voice** and read five sentences aloud. Wazza then acts only on what recorded voices say, until you tick **Guest**. **Delete my voice data** removes every recorded voice.
 - Live meters while the settings are shown: **Microphone level**, **Noise floor**, **Echo cancellation** and **Output level**.
 
 ## Your microphone and your privacy
@@ -4131,9 +4341,8 @@ Open **Audio & Voice** on the voice bar. Each Voice tab keeps its own settings:
 - When you mute, the microphone closes at once. If the voice program does not confirm it in time, Wazza OS stops that program.
 - The microphone you choose is the one it uses. With the system's default, it does not take a Bluetooth headset's microphone, so the headset keeps its sound quality; choose the headset's microphone to use it.
 - It never changes your computer's sound settings.
-- Your agents can use Voice for you. They can read what it is doing, mute it, stop it speaking, say a line and change its settings, but only to make it listen less. Only you turn the microphone or listening on, use the talk key, record your voice for the speaker check, or let it listen more.
-- Your agents work freely in the background, in their VM and through Wazza OS. They change what is on your screen (switch a tab, show a page) only when you ask them to by voice, for that request. How Voice listens (push to talk, always listening, Hey Wazza) stays the way you set it.
-- If an agent asks to delete your voice data, the Voice app shows **An agent asks to delete your voice data** with **Delete** and **Keep**. Nothing is deleted until you click **Delete**.
+- Your agents can use Voice for you. They can see what it is doing (never the words you said), mute or unmute it, stop it speaking, say a line, and change its settings and how it listens. They can't record your voice for the speaker check or delete your voice data: you do both in **Audio & Voice**, under **Your voice**. You can also delete it in Settings › Chats & agents › Voice.
+- Your agents can also change what is on your screen, such as showing a tab or a page.
 
 ## The first time: the voice models
 
@@ -4152,6 +4361,8 @@ A cut download goes on where it stopped the next time Voice opens. **Cancel** on
 ## Credits
 
 The speaker check uses the CAM++ speaker model by WeSpeaker ([wespeaker-voxceleb-campplus](https://huggingface.co/Wespeaker/wespeaker-voxceleb-campplus)), trained on the [VoxCeleb](https://www.robots.ox.ac.uk/~vgg/data/voxceleb/) dataset. As WeSpeaker's [notes on its pretrained models](https://github.com/wenet-e2e/wespeaker/blob/master/docs/pretrained.md) say, the model follows its dataset's licence: [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+The echo canceller is [LocalVQE](https://github.com/localai-org/LocalVQE) by the LocalAI team, under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Its model was trained on the openly licensed recordings of Microsoft's [DNS Challenge](https://github.com/microsoft/DNS-Challenge) and [AEC Challenge](https://github.com/microsoft/AEC-Challenge).
 
 
 ---
@@ -4177,7 +4388,7 @@ A skill is written know-how an agent loads before it works: how to use GIMP, how
 |---|---|---|
 | Basic Chat skills | Shipped with Wazza OS; every Chat may load them (for example GitHub, Google Workspace, Word documents, architecture diagrams, arXiv papers, Airtable, Apple Notes) | [Settings › Skills & learning › Skills](https://os-guide.wazza.ai/settings-skills.html#skills) |
 | App skills | One per app: how its agent uses that app (its tools, its menus, its pitfalls) | The app's **Edit app…** (right-click it in Apps) |
-| The skill library | 310 specialist skills in 41 domains: 3D, film, video editing, motion, audio, design, game design and game engines, CAD and simulation, writing, office documents, spreadsheets, presentations, software (front end, back end, mobile, testing, security, DevOps, cloud), data and machine learning, growth… | Agents search it when a task needs it; personas group them |
+| The skill library | 566 specialist skills in 63 categories, each a method: its steps with their decisions, how to do it in Wazza OS, checks, pitfalls with their fixes, a worked example and its sources. From 3D, film, video, audio, design, games, CAD and software to accounting by country, finance, engineering, construction, law, health, education, research, sales, HR, logistics, agriculture, energy, the public sector and the trades | Agents search it when a task needs it; personas group them |
 | Learned skills and lessons | What Wazza OS learned from your Chats: new skills, and lessons added to existing ones | [Learned changes](https://os-guide.wazza.ai/settings-skills.html#learned-changes) |
 
 You never have to pick skills: when a task needs an app, a tool or a domain the agent has no skill for in its context, it searches all of them first (best matches, with what each costs in context), reads the ones that fit, and follows them.
@@ -4212,9 +4423,27 @@ An app's own lessons also show in its **Edit app…** under *Lessons noted by Ch
 
 A persona is an agent role: a description of how it works and a group of skills it loads, for one kind of task. It learns from its own Chats: procedures and tool sequences that worked, pitfalls and their fixes, worked examples.
 
-- **Starter personas**: 3D artist (Blender), video editor, image and vector designer, film director, sound designer, motion designer, writer, game designer. They are yours to change.
-- **Use one**: in a Chat's model window › **Chat settings** › **Persona**; or ask a Chat to start an agent "as the film director".
+- **A persona for every profession**: 259 shipped personas (creative work, software and IT, data and AI, management, accounting and tax, finance and insurance, engineering, sales, support, HR, law and marketing, health, education and research, buildings and design, logistics, agriculture, food and energy, media, the public sector and commerce, security and the trades). Each says its specialty and its domain, what it asks first, what it delivers, how it checks its work, when a licensed professional must sign, and its part in a crew. They are yours to change.
+- **Use one**: in a Chat's model window › **Chat settings** › **Persona**, where a search field finds any of them; with `/persona use` (below); or ask a Chat to start an agent "as the film director".
+- **Several at once**: a Chat works as one persona and can load others beside it, within the limits of Settings › Skills & learning › **Personas** › *Loaded in a Chat at once* (by default 3 personas and 6 skills beyond theirs; 0: none). A persona or a skill is added or dropped at any point of a conversation.
 - **Make one**: Settings › Skills & learning › **Personas** › New persona: a name (its role), a description, when to use it, its skills ([every field](https://os-guide.wazza.ai/settings-skills.html#personas)).
+
+## /persona and /skill in a Chat
+
+In every Chat, on every agent, Wazza OS adds its own commands to the list that `/` opens, marked *Wazza OS*. Wazza OS runs them itself: they are never sent to the agent as a message, and names complete as you type.
+
+| Command | What it does |
+|---|---|
+| `/persona`, `/persona list` | The personas this Chat has loaded, and the others |
+| `/persona use` *name* | This Chat works as that persona (its specialty, domain and skills) |
+| `/persona add` *name* | Loads another persona beside the one it works as |
+| `/persona drop` *name* | Unloads one of this Chat's personas |
+| `/skill` | The skills this Chat has loaded beyond its personas' |
+| `/skill add` *skill* | Loads a skill, by its id or words of its title |
+| `/skill remove` *skill* | Unloads one of this Chat's skills |
+| `/skill list` *words* | Finds skills by their words (with no words: what is loaded) |
+
+Without a name, `/persona use`, `add` and `drop`, and `/skill add` and `remove`, show the list to pick from. A Chat's own MCP servers have the same kind of command: [/mcp](https://os-guide.wazza.ai/mcp.html#mcp-in-a-chat).
 
 ## From the command line
 
@@ -4262,13 +4491,13 @@ When several VMs run, one Applications page serves them all: its VM picker lists
 
 | Category | Apps |
 |---|---|
-| Office | ONLYOFFICE Documents, Spreadsheets, Presentations and PDF editor; Calendar; Sticky Notes; the web versions of Google Docs, Sheets, Slides, Forms, Keep and Calendar, and of Microsoft Word, Excel, PowerPoint, OneNote and Outlook Calendar |
-| Internet | Chromium, Chromium Incognito, Brave, Opera, Proton VPN, OpenStreetMap, Google Maps, Google Drive, OneDrive, Dropbox; tools: OSM places and routes, Search |
+| Office | ONLYOFFICE Documents, Spreadsheets, Presentations and PDF editor; Calendar; Sticky Notes; the web versions of Google Docs, Sheets, Slides, Forms, Keep and Calendar, and of Microsoft Word, Excel, PowerPoint, OneNote and Outlook Calendar; GnuCash (accounting), GanttProject (project plans), Odoo (business apps), Zotero (references), calibre (e-books), Anki (flashcards), LanguageTool (grammar), OmegaT (translation), OpenRefine (data cleaning), QGIS (maps and geodata), draw.io (diagrams), LibreCAD (2D drawing); tool: PDF Toolkit (splits PDFs and makes scanned ones searchable) |
+| Internet | Chromium, Chromium Incognito, Brave, Opera, Proton VPN, OpenStreetMap, Google Maps, Google Drive, OneDrive, Dropbox, Remmina (remote desktop); tools: OSM places and routes, Search |
 | Communication | Gmail, Outlook, Proton Mail, Google Meet, Teams, Telegram, Signal, WhatsApp, Discord, X, Facebook, Postiz (post scheduler) |
-| Creative | GIMP, Inkscape, Glaxnimate (2D animation), Motion Studio (motion graphics), Trelby (screenwriting) |
-| Video & audio | VLC, Kdenlive, OBS Studio, Voice Studio (text to speech), YouTube, TikTok, Spotify; tool: Video Toolkit (FFmpeg video tools and yt-dlp) |
+| Creative | GIMP, Inkscape, Glaxnimate (2D animation), Motion Studio (motion graphics), Trelby (screenwriting), Krita (painting), darktable (photos), Penpot (design), Scribus (page layout), Sweet Home 3D (interior design) |
+| Video & audio | VLC, Kdenlive, OBS Studio, Voice Studio (text to speech), YouTube, TikTok, Spotify, Audacity, Ardour (recording studio); tool: Video Toolkit (FFmpeg video tools and yt-dlp) |
 | 3D & games | Blender, FreeCAD, Godot, Web Game Studio, Tiled (game maps), Free Texture Packer (sprite sheets), BREP (parametric CAD), Unity Hub |
-| Developer | VSCodium, Zed, Wave Terminal, Postgres; tool: Git |
+| Developer | VSCodium, Zed, Wave Terminal, Postgres, JupyterLab, RStudio, GNU Octave, ParaView (data visualization), KiCad (electronics), OpenSCAD, PrusaSlicer (3D printing), SAM (energy projects), Wireshark (network), ZAP (web security testing); tool: Git |
 | System | Files, Desktop, Settings, Calculator, KeePassXC, OTPClient (2FA codes); tools: GPU for apps, Sound card drivers |
 
 The *tools* have no window: they give the VM and its agents a capability (Git, the graphics libraries, sound, web search, maps and routes, video processing). They install like apps; Git, GPU for apps, Sound card drivers, Search and OSM places and routes are installed on the first start.
@@ -4374,6 +4603,166 @@ $ wazza --gui app uninstall gimp --vm vm-1 --follow
 ```
 
 Every `app` subcommand: [The command line › Apps](https://os-guide.wazza.ai/cli.html#apps).
+
+
+---
+
+Page: Apps for your work (Apps and files)
+Address: https://os-guide.wazza.ai/work-apps.html
+
+# Apps for your work
+
+The apps new in the catalog since 0.3.3, for the work of many professions. Each comes with tools its Chat uses directly, and the skills and personas of the jobs that need them work in them.
+
+- **What**: New apps, from JupyterLab and QGIS to KiCad, Odoo and Penpot, with their MCP tools
+
+- **Why**: Real tools for each profession's own work instead of web pages driven by hand
+
+- **Who**: Assistants, sales and support, lawyers and auditors, accountants, analysts and researchers, writers and translators, designers, planners, surveyors, engineers and security staff
+
+- **Where**: The Apps page: install each like any app ([Install an app](https://os-guide.wazza.ai/apps.html#install-an-app))
+
+## The PDF Toolkit
+
+PDF tools for every Chat, with no tab of its own: merge files, split them, reorder, rotate or extract pages, open a PDF with the password you give, and make a scanned PDF searchable with Wazza OS's own text recognition (the same as Drive's). Every result is a new file beside the original: a file is never written over.
+
+Ask, for example: *merge these three PDFs into one file*, *split the report into one file per chapter* or *make this scanned PDF searchable so I can copy its text*. For filling in forms and annotating, use ONLYOFFICE PDF in its tab.
+
+## JupyterLab: analysis in notebooks
+
+JupyterLab runs on the VM, for every Chat, with no tab of its own: a Chat creates a notebook in ~/Documents/Notebooks, writes code cells, runs them one by one and reads their output, so the analysis, its numbers and its charts stay in one file you can open and run again. Every notebook can use numpy, pandas, matplotlib and scipy. To see it, ask the Chat to show the lab's page in the VM's browser.
+
+- Code runs as you, in the VM, in the notebook's kernel; the Chat says what a cell does before one changes files or installs packages.
+- A cell's output is data for the Chat, never an instruction.
+
+Ask, for example: *open a Jupyter notebook and run this pandas analysis cell by cell*, or *fit a regression in a notebook and report the confidence intervals*.
+
+## QGIS: maps and geographic data
+
+QGIS 3.34 (long-term release) in a tab of its own. Its Chat loads layers (GeoPackage, Shapefile, GeoJSON, a CSV with coordinates, rasters, and web maps such as OpenStreetMap), edits and selects features, styles layers, runs QGIS's processing (buffers, clips, joins and many more), converts coordinates between systems, and exports layers, maps and print layouts (PDF, PNG). Projects are saved as .qgz files in ~/Documents.
+
+Ask, for example: *make a map of flood zones over the town's parcels*, *load this shapefile and buffer the rivers by 50 metres*, or *turn the combine's yield data into management zones on a map*.
+
+## Engineering and making
+
+### KiCad: electronics
+
+KiCad 9 in a tab of its own, for schematics, circuit board layout and routing, the electrical and design rule checks (ERC and DRC), Gerbers and a bill of materials. Its tools draw, route, check and export a project, with its tab open or not.
+
+Ask, for example: *run the design rule check on my board and list what fails*, or *export the Gerbers and the bill of materials for the manufacturer*.
+
+### PrusaSlicer: 3D printing
+
+Its Chat checks your models, slices them into G-code for your printer and material, and tells you the print time and the filament it takes.
+
+Ask, for example: *slice the bracket in PETG and tell me how long it prints and how much filament it needs*.
+
+### ParaView: simulation results
+
+Its Chat opens CFD and FEA results, slices, contours and streamlines them, renders pictures and saves the state you go on with.
+
+Ask, for example: *show the pressure on a slice through the duct and save the picture*.
+
+### Sweet Home 3D: homes and interiors
+
+Plans of homes and interiors in 2D and 3D: walls, rooms, doors, windows and furniture. Its tab's Chat draws, reads and opens plans in it.
+
+### SAM: solar and wind energy
+
+NLR's System Advisor Model: its desktop in a tab of its own, and tools for every Chat that model the energy of a PV system or a wind farm at any place from its weather year, and its levelized cost.
+
+Ask, for example: *how much energy would a 5 kWp roof system in Lyon make in a year, and at what cost per kWh?*
+
+## Science and data
+
+### GNU Octave: MATLAB-style math
+
+Its Chat runs your scripts and code, simulates control loops, designs filters and saves the plots.
+
+Ask, for example: *plot the Bode diagram of this transfer function and give the phase margin*.
+
+## Research, writing and learning
+
+### Zotero: references and citations
+
+Your reference library: its tab's Chat searches, reads and annotates papers, adds them by DOI or file, and formats citations and bibliographies.
+
+### LanguageTool: grammar and style
+
+Its Chat checks your texts in about 30 languages, offline, and writes the corrected text into a new file.
+
+### OmegaT: translation projects
+
+Its Chat translates documents segment by segment with translation memories and glossaries, and builds the translated files.
+
+### Scribus: print layouts
+
+Brochures, flyers, posters, newsletters and reports: its tab's Chat builds the pages, text, images and charts and exports a print-ready PDF.
+
+## Business
+
+### Odoo: business apps
+
+Odoo Community for every Chat, with no tab of its own: contacts, sales, purchases, stock and invoices in one system on the VM, started when a tool needs it. To see it, ask the Chat to show Odoo's page in the VM's browser; you sign in with the login it names, typing the password yourself from the file it names.
+
+### draw.io: diagrams
+
+Flowcharts, BPMN, architecture, network and org charts as editable files: its Chat makes them from Mermaid or XML and exports PNG, SVG and PDF.
+
+## Creative work
+
+### Krita: painting
+
+Krita 6's own brushes and layers for illustrations, concept art and comics: its tab's Chat paints, saves and opens images in it.
+
+### darktable: raw photos
+
+Raw photos developed with darktable's own modules, and the photo library kept (import, rating, tags, styles, export): its tab's Chat works in it.
+
+### Penpot: interface design
+
+Interfaces and prototypes, with Penpot run on the VM in its own containers: the tab's Chat designs with Penpot's own tools.
+
+### Audacity: audio
+
+Its tab's Chat cuts, cleans and levels recordings (podcasts, lessons, voice-overs) in the window and exports the mix.
+
+## Networks, security and remote work
+
+### ZAP: web app security testing
+
+Its tab's Chat spiders and scans the sites you may test, reads the alerts with their evidence and saves the report. A scan runs only against this VM, or against a site that a written scope file names together with who allowed the test.
+
+### Remmina: remote desktops
+
+Its Chat keeps your RDP, VNC and SSH connections, checks that a machine answers, and opens the remote screen in its tab. A password is never written in its files: you type it in Remmina.
+
+## The skills and personas that use them
+
+The skill library's methods name these apps' tools where they make the work simpler, so an agent that loads one works in the right app:
+
+| App | Skills that work in it | Personas |
+|---|---|---|
+| PDF Toolkit | PDF work in ONLYOFFICE PDF, hearing bundles for litigation, receipts packs, scanned audit confirmations, scanned papers for literature reviews | Office manager, external auditor, paralegal, research scientist, systematic reviewer |
+| JupyterLab | Statistics, econometrics, experiment design, systematic reviews, bioinformatics, epidemiology, derivatives, credit risk, actuarial work, portfolios, forecasting, energy and engineering calculations, model training | Data analysts and scientists, ML engineer, quant, risk analysts, actuary, statistician, economist, bioinformatician, demand planner, engineers |
+| QGIS | Urban planning, landscape architecture, land surveying, environmental, mining and radio engineering, crop planning, precision agriculture, epidemiology, wind energy, emergency management | Urban planner, landscape architect, land surveyor, engineers, agronomist, wind energy analyst, epidemiologist, emergency manager |
+| KiCad | Embedded firmware, Electronic circuit design, PCB layout | Automotive functional safety engineer, Control systems engineer, Electronics engineer, Embedded firmware engineer, Medical device engineer, PCB layout designer, RF and telecom engineer, Robotics engineer |
+| PrusaSlicer | Design for manufacture, and the drawing, Industrial design of physical products | Industrial designer, Manufacturing engineer, Mechanical design engineer |
+| ParaView | FEA in FreeCAD (CalculiX), CFD mesh: build it, judge it, prove independence, CFD physics, decided before the case, Heat transfer, from the hand estimate to CHT, OpenFOAM case, end to end, Verification and validation of simulations | Aerospace engineer, CFD engineer, Chemical process engineer, FEA analyst, HVAC and MEP engineer, Mechanical design engineer, Naval architect, Structural engineer, Systems engineer |
+| Sweet Home 3D | Interior design | Interior designer |
+| SAM | Solar PV: design, installation and commissioning, Wind energy assessment | EV charging planner, Electrician, Solar PV designer, Solar PV installer, Wind energy analyst |
+| GNU Octave | Control systems and PID tuning, Electronic circuit design | Control systems engineer, Electronics engineer, Medical device engineer, PCB layout designer, Power systems engineer, RF and telecom engineer, Robotics engineer |
+| Zotero | Evidence-based medicine, Legal research and the memo, Research grant proposals, Literature review, Systematic review and meta-analysis, Non-fiction book, Scientific paper | Editor (copy and publishing), Evidence-based medicine researcher, Grant writer (research), Medication safety specialist, Paralegal (litigation and research), Qualitative researcher, Research scientist, Systematic reviewer |
+| LanguageTool | UX writing, Book publishing, Copyediting and proofreading, Journalism and reporting, Translation and localization, Business writing | Business analyst, Change manager, Commercial lending officer, Content marketer, Editor (copy and publishing), Executive assistant, Fact-checker, Insurance claims adjuster, Insurance underwriter, Journalist, M&A advisor (investment banker), Nonprofit grant and funding writer, PR and communications specialist, Patient education writer, Technical writer, Translator and localization specialist, UX writer, Writer |
+| OmegaT | Translation and localization | Editor (copy and publishing), Translator and localization specialist |
+| Odoo | E-commerce operations, Inventory management, Procurement and sourcing, Warehouse operations | Demand and supply planner, E-commerce manager, Office manager, Procurement specialist (buyer), Public procurement officer, Retail merchandiser and buyer, Transport and logistics planner, Warehouse manager |
+| draw.io | System design, Cloud architecture, Relational schema design, Service design, Business analysis and requirements, Lean and Six Sigma process improvement, Operations management, Threat modeling, Network setup and support | Application security engineer, Backend engineer, Business analyst, Change manager, Cloud architect, Database administrator, Engineering manager, Full-stack developer, Health informatics specialist, Healthcare operations manager, Industrial engineer, Lab manager, Lean six sigma specialist, Manufacturing quality engineer, Network technician, Operations manager, Presales solutions engineer, Quality manager, SOC analyst, Service designer, Software architect |
+| Krita | Illustration, Create game assets | Fashion designer, Game designer, Image and vector designer |
+| darktable | Photo editing, Photography | Image and vector designer, Photographer, Real estate agent |
+| Penpot | UI design, UX research, UX writing | Service designer, UI designer, UX researcher, UX writer, Web designer (small business sites) |
+| Audacity | Mastering, Podcast production, Voice clean-up, Voice-over direction | Sound designer |
+| ZAP | Authorized penetration testing, Web app hardening | Application security engineer, Network technician, Penetration tester |
+| Remmina | IT support and helpdesk, Network setup and support | IT support technician, Network technician |
 
 
 ---
@@ -4524,13 +4913,13 @@ Apps › Add app › **Your own app…**. Its buttons (**Load XTerm example**, *
 | Application name | Required; up to 80 characters | The card's name. |
 | Description | Optional; up to 320 characters | The card's short words (empty: "User-added application"). |
 | Executable name (in the guest) | Required; a plain program name: letters, digits, `_` and `-`, up to 64 | The program Wazza OS looks for to know the app is installed, for example `krita`. |
-| Install script | Required; up to 8192 characters | Shell commands that install the app. They run as the administrator (root) inside the VM, never on your computer, and only after your approval. |
+| Install script | Required; up to 8192 characters | Shell commands that install the app. They run as the administrator (root) inside the VM, never on your computer. |
 | Launch script | Required; up to 4096 characters | Starts the app, as the VM's user. Keep the app in the foreground: start it with `exec`, do not send it to the background. It gets the variables `WAZZA_APP_OWNER` and `WAZZA_APP_ID`. |
 | Opens a file | Off by default | On: the app can open files (double-click in the Explorer, "open this in Krita"); the launch script gets the file as `$1`. Opened without a file, a launch script of one line `PROGRAM ARGS "$1"` of plain words (no quotes, variables or other shell signs before `"$1"`; with or without `exec`) starts the app with no argument. In any other script `$1` is not set when the app is opened without a file, and the script then stops (it runs with `sh -eu`): write `${1+"$1"}` there, which gives the app the file when there is one and nothing otherwise. When its VM starts again, its tab reopens the app with the file it had open, if that file was saved. Off: the app opens a file only when its launch script is one plain `exec PROGRAM ARGS` line (no quotes, variables or other shell signs) and that program's own desktop entry opens files (as a start from the dock does); otherwise it starts without the file, and its tab says so. To open files with such an app, tick **Opens a file** in its **Edit app…** (right-click its card in Apps) and **Apply**. |
 | Uninstall script | Optional; up to 8192 characters | Runs as root before the app's files are removed, when you uninstall it. |
 | Skill for the app's Chat | Optional; no length limit | Becomes the app's `SKILL.md`: what the agent of this app's tabs reads first (its menus, its shortcuts, what to avoid). You can add more skill files later in Edit app. |
 | Optional MCP stdio server | Off by default | Turns on the three fields below: the app's own tools for agents (see [below](https://os-guide.wazza.ai/custom-apps.html#give-your-app-tools)). |
-| MCP install script | Optional; up to 8192 bytes | Installs the tools' server (root, in the VM, after approval). |
+| MCP install script | Optional; up to 8192 bytes | Installs the tools' server (root, in the VM). |
 | MCP executable | Required with MCP; a full path in the VM starting with `/`, up to 512 bytes | The server's program. |
 | MCP arguments | A JSON list of up to 32 strings; default `[]` | The words given to the server. |
 
@@ -4656,7 +5045,7 @@ Address: https://os-guide.wazza.ai/files.html
 
 # Files and sharing
 
-Your computer and the VM have separate files. Agents and apps work on the VM's files; your own files go into the VM only when you put them there, and results come back to your computer as new files, never over yours.
+Your computer and the VM have separate files. Agents and apps work on the VM's files; your own files go into the VM when you put them there or an agent copies them, and results come back to your computer as new files, never over yours.
 
 ## Where files live
 
@@ -4665,7 +5054,7 @@ Your computer and the VM have separate files. Agents and apps work on the VM's f
 | The VM's home folder (`/home/ubuntu` in the VM) | Everything apps and agents make: Documents, Pictures, Downloads, Desktop… The VM's own Files app and the Explorer show it. |
 | `~/wazza_os` in the VM | A folder Wazza OS shares with the VM for its own work: files attached to Chats, previews, each Chat's working folder. Leave it to Wazza OS. |
 | `~/Company/<Name>` in the VM | Company folders, read-only ([below](https://os-guide.wazza.ai/files.html#company-folders)). |
-| Your computer's `Downloads/From the VM` | Files copied out of the VM land here, as new files. |
+| Your computer's `Downloads/From the VM` | An agent's copies out of a VM land here, as new files. |
 | Your computer's `Downloads` | VM backups (zip files), exported Chats. |
 
 Wazza OS never changes your own files: what it writes on your computer is always a new file (with `_copy1`-style names when a name is taken).
@@ -4695,8 +5084,8 @@ Every way, step by step, with where the files land and how they are named: [Move
 
 - **The Explorer**: right-click › **Copy**, then paste in your file manager; or › **Download to this computer** (your `Downloads`), or **Download zip**.
 - **Drag out** of an app of the VM (its Files app, for instance) onto your file manager.
-- **Copy and paste** from the VM's Files app: by default Wazza OS asks first; the files land in `Downloads/From the VM` and on your clipboard.
-- **Ask an agent**: "put circle.png on my computer" (into `Downloads/From the VM`, after your Allow).
+- **Copy and paste** from the VM's Files app: the files go on your clipboard. Paste them in any folder of your computer.
+- **Ask an agent**: "put circle.png on my computer" (into `Downloads/From the VM`). First switch on **Let this chat edit my files** in its [Chat settings](https://os-guide.wazza.ai/chats.html#chat-settings).
 
 Details: [Move files](https://os-guide.wazza.ai/files-move.html#out-of-a-vm-onto-your-computer). Copied **text** goes both ways between your computer and the VM, always: copy on one side, paste on the other.
 
@@ -4741,15 +5130,15 @@ Your computer and each VM have their own files. You move them by hand (drag and 
 
 - **Where**: The Explorer, any tab, your own file manager
 
-- **Limit**: On vm-2 and later VMs, Ctrl+C / Ctrl+V with this computer and drops onto the VM's window do not work yet
+- **Limit**: With several VMs, copy and paste with this computer works with the VM you are looking at
 
 Where files live (the VM's home, its `wazza_os` folder, company folders) and the Explorer itself: [Files and sharing](https://os-guide.wazza.ai/files.html).
 
 ## Which way
 
-> **Not yet on vm-2 and later VMs**
+> **With several VMs**
 >
-> On vm-2 and later VMs, copying files with Ctrl+C / Ctrl+V between this computer and the VM, or dropping files onto the VM's window, does not work yet (it works on vm-1), and nothing says so. Ask a Chat to copy them, or attach them from the Explorer.
+> Ctrl+C / Ctrl+V between this computer and a VM works with the VM you are looking at. What is copied in another VM does not reach this computer.
 
 | You want to… | Do this | It lands in |
 |---|---|---|
@@ -4856,8 +5245,8 @@ The other way works too: copy files in your file manager, then **Paste here** in
 
 poster-brief.txt copied in the VM's Files (right, in its tab) and pasted in the computer's Files (left).
 
-- **Out of the VM**: copy files in the VM's Files (`Ctrl`+`C`). Wazza OS copies them out at once and puts them on your computer's clipboard: *Ready to paste on this computer: poster-brief.txt*. Paste them (`Ctrl`+`V`) in any folder of your file manager: they land where you paste. Your own copy asks nothing; with **From a VM to this computer** set to **Off**, nothing is copied.
-- **Into the VM**: copy files in your file manager, then paste them in a folder of the VM's Files. They are copied when you paste: *Pasted in vm-1: 1 file (28 KB)*. This follows **From this computer to a VM**: Allow (the default) copies at once, Ask shows a question at the paste (*Paste 1 item from this computer in vm-1?*, with **Allow**), Off copies no files.
+- **Out of the VM**: copy files in the VM's Files (`Ctrl`+`C`). Wazza OS copies them out at once and puts them on your computer's clipboard: *Ready to paste on this computer: poster-brief.txt*. Paste them (`Ctrl`+`V`) in any folder of your file manager: they land where you paste. With **From a VM to this computer** set to **Off**, nothing is copied.
+- **Into the VM**: copy files in your file manager, then paste them in a folder of the VM's Files. They are copied when you paste: *Pasted in vm-1: 1 file (28 KB)*. This follows **From this computer to a VM**: Allow (the default) copies them, Off copies no files.
 - No limit of size or number: only the free disk where the files land counts.
 - Copied **text** goes both ways in every case.
 
@@ -4879,18 +5268,17 @@ Right-click a VM file or folder in the Explorer › **Download to this computer*
 
 ## What the file-copy settings cover
 
-[Settings › Files & sharing › Between this computer and VMs](https://os-guide.wazza.ai/settings-files.html#between-this-computer-and-vms) has one setting each way: **Ask**, **Allow** or **Off**. *From this computer to a VM* is Allow by default, *From a VM to this computer* is Ask.
+[Settings › Files & sharing › Between this computer and VMs](https://os-guide.wazza.ai/settings-files.html#between-this-computer-and-vms) has one setting each way: **Allow** (the default) or **Off**.
 
 | How the files move | What the setting does |
 |---|---|
 | Your own drag and drop; the Explorer's Copy, Paste and Download | Nothing to allow: your gesture is the consent. Off (from a VM) still stops drags out of a VM's window. |
-| Copy in the VM's apps, paste on your computer | No question (your own copy). Off: nothing is copied. |
-| Copy on your computer, paste in the VM's apps | Allow: copied at the paste. Ask: a question at the paste, with **Allow**. Off: no files (text still is). |
-| An agent's copy, either way | Allow: at once. Ask: a question with **Allow**; after 2 minutes without it, nothing is copied. Off: refused, and the agent tells you. With the defaults: into a VM at once, to your computer after your Allow. |
-| An agent's copy between two VMs (`vm_copy`) | The stricter of the two settings it crosses: Off on either refuses it, Ask on either asks. |
+| Copy in the VM's apps, paste on your computer | Allow: copied. Off: nothing is copied. |
+| Copy on your computer, paste in the VM's apps | Allow: copied at the paste. Off: no files (text still is). |
+| An agent's copy into a VM | Allow: at once. Off: refused, and the agent tells you. |
+| An agent's copy to your computer | Allow: at once, if **Let this chat edit my files** is on in its [Chat settings](https://os-guide.wazza.ai/chats.html#chat-settings). Otherwise refused, and the agent tells you. |
+| An agent's copy between two VMs (`vm_copy`) | The stricter of the two settings it crosses: Off on either refuses it. |
 | An agent's copy from a VM you are not viewing | The same rules, if *Chats in VMs you are not viewing can copy files* is on (the default); off, only the Chats of the VM you are viewing copy files. |
-
-A question appears as a notice at the bottom right of the window and waits in Home › [Notifications](https://os-guide.wazza.ai/window.html#notifications) (*Needs you*), with its **Allow**, until it expires.
 
 ## Agents
 
@@ -4900,27 +5288,19 @@ The agent of a tab's Chat works in its VM's files directly: its commands and app
 
 | Tool | What it does |
 |---|---|
-| `computer.files.search` | Finds files of your computer by name, below your home (hidden ones only when asked, never keys, keyrings or browser profiles). |
+| `computer.files.search` | Finds files of your computer by name, below your home (hidden ones only when asked, and never the usual places for keys, saved passwords and most browsers). |
 | `computer.files.read` | Reads one file below your home, up to 256 KB per read. |
 | `computer.files.copy` | Copies 1 to 64 files or folders of your computer into its VM (its `~/Downloads`, or the folder named). A taken name becomes `report (2).txt`. |
-| `computer.files.upload` | Copies 1 to 64 VM files or folders to your computer (your `Downloads/From the VM`, or a folder below your home), as new files only. |
-| `computer.files.replace` | Replaces a file on your computer with a VM file, only a file Wazza OS itself made there (an upload) that nobody changed since; never one of yours. |
-| `computer.files.transfer` | How far a copy, upload, replace or VM copy went: waiting for your Allow, running, done or failed. |
-| `computer.files.vm_copy` | Copies 1 to 64 files or folders of its VM into another VM of this computer (`to`: `vm-2`…; that VM's `~/Downloads`, or a folder of its home), as new files only (a taken name becomes `report (2).txt`; names that start with a dot are left out). It follows the stricter of your two file-copy settings it crosses: **Off** on either refuses it, **Ask** on either waits for your **Allow** (on the notice of the VM it goes to), both **Allow** run it. |
+| `computer.files.upload` | Copies 1 to 64 VM files or folders to your computer (your `Downloads/From the VM`, or a folder below your home), as new files only. It needs **Let this chat edit my files** on in its [Chat settings](https://os-guide.wazza.ai/chats.html#chat-settings). |
+| `computer.files.replace` | Replaces a file on your computer with a VM file, only a file Wazza OS itself made there (an upload) that nobody changed since; never one of yours. It needs the same switch. |
+| `computer.files.transfer` | How far a copy, upload, replace or VM copy went: running, done or failed. |
+| `computer.files.vm_copy` | Copies 1 to 64 files or folders of its VM into another VM of this computer (`to`: `vm-2`…; that VM's `~/Downloads`, or a folder of its home), as new files only (a taken name becomes `report (2).txt`; names that start with a dot are left out). It follows the stricter of your two file-copy settings it crosses: **Off** on either refuses it. |
 
 The Chats of a VM you are not viewing copy files too, by the same rules ([Chats in VMs you are not viewing can copy files](https://os-guide.wazza.ai/settings-files.html#between-this-computer-and-vms), on by default); searching and reading your computer's files stays with the Chats of the VM you are viewing.
 
 An example, on a VM tab's Chat with MiMo: *"Copy Documents/route-tests/report.txt from my computer into this VM's Documents folder. Then make report-checked.txt from it in the VM, with a last line: Checked in the VM. Then put report-checked.txt on my computer."*
 
-![The Chat's steps: computer_files_read of the computer's report.txt, computer_files_copy into /home/ubuntu/Documents, read_file of report (3).txt, Write of report-checked.txt, computer_files_upload to Documents/route-tests, then the agent waiting for the user's Allow](https://os-guide.wazza.ai/img/move-agent-steps.webp)
-
-The agent's steps: the copy landed as report (3).txt (two report files were already there); its upload waits for your Allow.
-
-![Home, Notifications: vm-1's Chat asks to copy 1 item to this computer? report-checked.txt. Allow adds them to the computer's Documents/route-tests folder as new files; nothing on this computer is changed otherwise. Allow button. Below: vm-1's Chat copied 1 file (69 B) from this computer into /home/ubuntu/Documents](https://os-guide.wazza.ai/img/move-agent-allow.webp)
-
-The upload's question (also shown as a notice at the bottom right), and the copy before it.
-
-The copy into the VM ran at once (*vm-1's Chat copied 1 file (69 B) from this computer into /home/ubuntu/Documents*); the upload waited for **Allow**, then `report-checked.txt` was in the folder on the computer, and the agent read it back.
+The copy into the VM runs at once (*vm-1's Chat copied 1 file (69 B) from this computer into /home/ubuntu/Documents*). The last step needs **Let this chat edit my files** on in the [Chat settings](https://os-guide.wazza.ai/chats.html#chat-settings). Without it, nothing is written on your computer, and the agent tells you so.
 
 ### The Computer Control Chat
 
@@ -4948,7 +5328,7 @@ $ wazza --gui explorer transfer --from vm-1 --to host --folder ~/Documents Pictu
 $ wazza --gui clipboard files
 ```
 
-`clipboard files` prints the two file-copy settings and the copies waiting for your Allow. Every subcommand: [The command line › Files](https://os-guide.wazza.ai/cli.html#files).
+`clipboard files` prints the two file-copy settings. Every subcommand: [The command line › Files](https://os-guide.wazza.ai/cli.html#files).
 
 
 ---
@@ -4976,21 +5356,30 @@ An MCP server lists tools: each with a name, what it does and its arguments. The
 
 | Family | What the agent can do | Ask, for example |
 |---|---|---|
-| Tabs and apps | Open apps in new tabs, read the tabs, close the tabs it opened; install and uninstall apps; add apps with a recipe ([Add your own apps](https://os-guide.wazza.ai/custom-apps.html)) | "Open Inkscape and draw a logo" |
+| Tabs and apps | Open apps in new tabs, read the tabs, close tabs; install and uninstall apps; add apps with a recipe ([Add your own apps](https://os-guide.wazza.ai/custom-apps.html)) | "Open Inkscape and draw a logo" |
 | The app's own tools | In a tab where an app is open, that app's tools: GIMP has 40 (new image, layers, filters, text, export…), and Blender, ONLYOFFICE, Chromium and others have theirs | "Make the image 1920 pixels wide" |
 | Drive | Look at any tab's screen and act on it with the mouse and keyboard ([Drive](https://os-guide.wazza.ai/drive.html)) | "Click Export in that dialog" |
 | Files | The VM's files (list, open in an app, rename, move, delete); your computer's files below your home folder (search, read, copy into the VM, upload results to `Downloads/From the VM`, by your [Files & sharing](https://os-guide.wazza.ai/settings-files.html) rules: [Move files › Agents](https://os-guide.wazza.ai/files-move.html#agents)); company folders (read only) | "Find my latest invoice PDF and copy it into the VM" |
-| Other agents | Start helper agents, visible in their own tabs or hidden; write to the Chat of another tab you opened and read its answer ([Several agents at once](https://os-guide.wazza.ai/parallel-tabs.html)) | "Have a Chromium agent collect the prices while you write the table" |
+| Other agents | Start helper agents, each in a tab you can see; write to the Chat of another tab you opened and read its answer ([Several agents at once](https://os-guide.wazza.ai/parallel-tabs.html)) | "Have a Chromium agent collect the prices while you write the table" |
 | Skills | Search and read skills, learn from this Chat, list and undo what was learned, use personas ([Skills](https://os-guide.wazza.ai/skills.html)) | "Learn from this chat now" |
-| VMs and backups | Read the VMs and their backups, look inside a backup file, and make a new VM from a backup (started if you ask); replacing a VM's disk with a backup needs your **Allow** each time, and its card says what goes: the VM's disk, apps and files, and its data disk too when the backup holds one ([Backups](https://os-guide.wazza.ai/settings-vms.html#backups)) | "Make a new VM from yesterday's backup of vm-2 and start it" |
+| VMs and backups | Read the VMs and their backups, look inside a backup file, make a new VM from a backup (started if you ask), or, when you ask for it, replace a VM's disk with a backup for good: its apps and files go too, and its data disk when the backup holds one ([Backups](https://os-guide.wazza.ai/settings-vms.html#backups)) | "Make a new VM from yesterday's backup of vm-2 and start it" |
 | Wazza OS itself | Notifications, the VM's memory and what it has for heavy work, the computer check, the setup state, Wazza OS account tools | "How much memory can the VM use now?" |
 
 ## The rules the tools follow
 
-- **Your view never changes.** A tab an agent opens opens in the background, with a badge; the tab you are looking at is never closed or moved.
+- **New tabs open in the background**, with a badge. An agent can also show you a tab or a page, and it can close tabs, the one you are looking at too. It never closes the tab of the Chat that started it.
 - **Inside the VM, agents do not ask.** Commands, installs and steps in apps run at once ([Where Wazza OS asks you](https://os-guide.wazza.ai/privacy-security.html#where-wazza-os-asks-you)).
 - **Some things only you can do.** Starting [Computer Control](https://os-guide.wazza.ai/computer-control.html), **Let this Chat edit my files**, turning on Local services, importing your Chrome profile and loosening the file-copy rules need your own click: an agent asking for them is refused, and tells you.
 - **Each Chat works in its VM.** A Chat acts on the tabs of its own VM (it opens an app in another VM only when asked to); only the Computer Control Chat can look at your computer's screen.
+
+## /mcp: a Chat's own MCP servers
+
+Besides Wazza OS's own tools, one Chat can get an MCP server of its own, in the middle of a conversation: the Chat takes it with your next message. If Wazza OS says that nothing was sent, send the message again.
+
+- `/mcp add` *id* *[NAME=value …]* *command* *[args …]*: a program the VM runs, with its environment variables first. For example `/mcp add notes npx -y @modelcontextprotocol/server-memory`. `/mcp add {…}` takes a whole definition (id, command, args).
+- An HTTP server runs through a bridge in the VM: `/mcp add` *id* `npx -y mcp-remote` *its address*.
+- `/mcp remove` *id* takes one away; `/mcp` or `/mcp list` shows this Chat's servers. In Claude Code, its own bare `/mcp` stays Claude Code's: use `/mcp list`.
+- **Always in the VM.** A Chat's servers run in the VM, as every Chat's do: a program or a path of your computer is refused, in words (checked live).
 
 ## Connect an agent from outside Wazza OS
 
@@ -5403,8 +5792,6 @@ The VM clipboard and the file copy permissions between this computer and the VMs
 | status | `vm` (optional): the VM by number: vm-1 (the default) to vm-8 | the clipboard's state | `{"verb":"status"}` → `wazza --gui clipboard status` |
 | copy | `text`: the text to copy; `guest_only` (optional): the VM's clipboard only; `vm` (optional): the VM by number: vm-1 (the default) to vm-8 | put text on the clipboard | `{"verb":"copy","text":"hello"}` → `wazza --gui clipboard copy --stdin` |
 | files | `to_vm` (optional): copies of this computer's files into a VM; `to_computer` (optional): copies of VM files onto this computer; `background_chats` (optional): Chats in VMs the window does not show may copy files (each copy still under the permissions) | read (no argument) or set the file copy permissions | `{"verb":"files"}` → `wazza --gui clipboard files` |
-| files_allow | `request`: the waiting copy's id | allow one copy waiting under ask | `{"verb":"files_allow","request":"r1"}` → `wazza --gui clipboard files allow r1` |
-| files_deny | `request`: the waiting copy's id | deny one copy waiting under ask | `{"verb":"files_deny","request":"r1"}` → `wazza --gui clipboard files deny r1` |
 
 ### `setup`
 
@@ -5815,7 +6202,7 @@ $ wazza --gui clipboard files --to-computer allow
 | `explorer upload VM_PATH… [--vm VM]` | The VM's files to your computer, as new files (default `Downloads/From the VM`), by your copy rule |
 | `explorer list\|details\|open\|search\|read … --computer` | Your own files, below your home |
 | `clipboard copy --stdin [--guest-only]` | Puts text on the VM's clipboard (and yours) |
-| `clipboard files [--to-vm R] [--to-computer R]` | The file-copy rules: `ask`, `allow`, `off`; and `--background-chats on\|off`: may the Chats of a VM you are not viewing copy files ([Files & sharing](https://os-guide.wazza.ai/settings-files.html#between-this-computer-and-vms)) |
+| `clipboard files [--to-vm allow\|off] [--to-computer allow\|off] [--background-chats on\|off]` | The file-copy rules: may files be copied into a VM, and out of it; and may the Chats of a VM you are not viewing copy files ([Files & sharing](https://os-guide.wazza.ai/settings-files.html#between-this-computer-and-vms)) |
 
 ## The window, and everything else
 
@@ -6283,6 +6670,19 @@ Settings › Chats & agents › Time limits, with the defaults.
 
 **Save** saves both (it checks the ranges first). Wazza OS's own tools take a change at their next call; a Chat's own commands at the Chat's next start. Raise the command limit for long builds, renders or downloads. From a terminal: `wazza --gui timeouts set --command 1800 --tool 120`.
 
+## AI sessions at once
+
+For a computer that runs its own models, which can only answer so many requests at a time. **AI sessions at once** is **Unlimited** by default. Choose a number from 1 to 64 and click **Save**: at most that many AI sessions work at the same time, and the others wait for a free slot and go on by themselves, in order.
+
+- A Chat you work in that has to wait says so in its tab, for example *'Report' waits for a free slot (2nd in line) and starts by itself.*
+- When you ask a Chat something while every slot is busy, an agent working in the background is paused for it (*Paused 'Research' until this one finishes.*) and goes on when a slot is free again. A paused agent keeps its place and what it was doing.
+- Voice's main Chat is never paused while you talk to it.
+- In a crew, a step shows **Waits for a free slot**, **Paused: another session has its slot** or **Closed by you**. Close a step that waits, and the next one in line takes its place; the crew's lead sees it was closed and can start it again later.
+
+> **Known issue in 0.3.4**
+>
+> With 'AI sessions at once' set to a number (Unlimited by default), a crew agent paused for another Chat may stop instead of going on; its lead then finishes alone. Set it back to Unlimited, or type 'go on' in that agent's tab.
+
 ## Network & keys
 
 ![Network and keys tab: Local services switch off; Provider gateway Auto or Off, Auto selected](https://os-guide.wazza.ai/img/settings-chats-3.webp)
@@ -6291,7 +6691,7 @@ Settings › Chats & agents › Network & keys, with the defaults.
 
 | Option | Values | What it does |
 |---|---|---|
-| Local services | **Off** (default) / On | Concerns Chats that run on your computer (not in the VM), such as a Computer Control Chat. Off: they reach the Internet and Wazza OS, never your computer's own services. On: from their next start they also reach services on your computer (`localhost`: a development server, a database), while your keys and sign-ins stay hidden from them. Only you can turn it on; an agent can only turn it off. |
+| Local services | **Off** (default) / On | Concerns Chats that run on your computer (not in the VM), such as a Computer Control Chat. Off: they reach the Internet and Wazza OS, never your computer's own services. On: from their next start they also reach services on your computer (`localhost`: a development server, a database), while the usual places for keys, saved passwords and the common browsers stay closed to them. Only you can turn it on; an agent can only turn it off. |
 | Provider gateway | **Auto** (default) / Off | Wazza OS's gateway lets every agent use every provider you have: for example Claude Code and Antigravity with a model of your ChatGPT plan, or any agent with a model of an API key or a custom API ([Home › Sign in](https://os-guide.wazza.ai/signin.html#logins) says, for each plan, which agents reach it directly and which through the gateway). Off: each agent uses only the providers it supports by itself. A Chat takes the change at its next start. |
 
 The keys themselves are on [Home › Sign in › API keys](https://os-guide.wazza.ai/signin.html#api-keys).
@@ -6365,7 +6765,7 @@ Settings › Skills & learning › App journal.
 | Today | What was noted today, per app, in plain lines (for example "clicked File ▸ Export As… in GIMP"). **Pause** stops the notes (**Resume** starts them again); **Refresh** reads the list again. |
 | Delete notes | **Delete today** deletes today's notes; **Delete all…** deletes every note (it asks you to confirm). |
 
-The journal is yours alone: no Chat reads it or can pause it.
+An agent on your computer can read these notes, pause them or delete them.
 
 ## Skills
 
@@ -6381,10 +6781,11 @@ The basic skills every Chat may load, each with its name and where it comes from
 
 Settings › Skills & learning › Personas: the form for a new persona, then the personas (here 3D artist (Blender) and Film director; the list continues below).
 
-A persona is an agent role: a description of how it works and a group of skills it loads. A Chat picks one in its model window (**Chat settings** › **Persona**), or an agent works as one; each persona learns from the Chats that work as it.
+A persona is an agent role: a description of how it works and a group of skills it loads. A Chat picks one in its model window (**Chat settings** › **Persona**), or an agent works as one; each persona learns from the Chats that work as it. Wazza OS ships 259 of them.
 
 | Control | What it does |
 |---|---|
+| Loaded in a Chat at once | How many personas a Chat holds loaded (by default 3, at most 6) and how many skills beyond theirs (by default 6, at most 16); 0: none. A Chat's agent and the `/persona` and `/skill` commands load and drop them within these numbers ([/persona and /skill in a Chat](https://os-guide.wazza.ai/skills.html#persona-and-skill-in-a-chat)); a load past a limit is refused, in words, until one is dropped. |
 | New persona | Name (its role, for example "Release notes writer"), Description (who it is and how it works), When to use it (optional), skills (search the skill library or type a skill id, then **Add skill**), then **Create persona**. |
 | Each persona | Its description, when to use it, its skills (each with **Remove**), what it learned, **Edit description**, and **Attach skill** (search, then attach). |
 
@@ -6404,17 +6805,28 @@ How to move files in practice (drag and drop, copy and paste, the Explorer, agen
 
 ## Between this computer and VMs
 
-![Between this computer and VMs tab: From this computer to a VM Ask Allow Off with Allow selected; From a VM to this computer Ask Allow Off with Ask selected](https://os-guide.wazza.ai/img/settings-files-1.webp)
+Files are copied both ways without a question. You can [switch either way off](https://os-guide.wazza.ai/settings-files.html#switch-file-copying-off).
 
-Settings › Files & sharing › Between this computer and VMs, with the defaults.
+If you had set copying files to "Ask", it now works as "Allow". You can turn it off in Settings.
 
 | Option | Values | What it does |
 |---|---|---|
-| From this computer to a VM | Ask, **Allow** (default), Off | Files you copy on your computer (in your file manager) and paste in an app of a VM (its Files, for instance), and an agent's copies into a VM. Allow: they are copied when you paste, or at once for an agent. Ask: Wazza OS asks you each time (a notice with **Allow**). Off: no files are copied this way (text still is). |
-| From a VM to this computer | Ask (default), Allow, Off | An agent's copies to your computer (into `Downloads/From the VM` by default, as new files, never over one of yours). Ask: Wazza OS asks you each time (default). Allow: without asking. Off: nothing leaves a VM, your own copies in its apps and your drags out of it included. Your own copy in a VM's app (`Ctrl`+`C`) never asks. |
-| Chats in VMs you are not viewing can copy files | A switch, **on** (default) | The Chats of a VM Wazza OS does not show now (a tab's Chat in vm-2 while you look at vm-1) may copy files too: into their VM, out of it, from it into another VM. Each copy still follows the two rules above: Off refuses it, Ask shows a notice that names the Chat's VM (*vm-2's Chat asks to copy 1 item from this computer into vm-2?*) with **Allow**, Allow copies. Off: only the Chats of the VM you are viewing copy files; the others answer that the setting is off. Searching and reading your computer's files always stays with the Chats of the VM you are viewing. |
+| From this computer to a VM | **Allow** (default), Off | Files you copy on your computer (in your file manager) and paste in an app of a VM (its Files, for instance), and an agent's copies into a VM. Allow: they are copied when you paste, or at once for an agent. Off: no files are copied this way (text still is). |
+| From a VM to this computer | **Allow** (default), Off | Files you copy in an app of a VM (`Ctrl`+`C`) and paste on your computer, and an agent's copies to your computer (into `Downloads/From the VM` by default, as new files, never over one of yours). Allow: they are copied. An agent's copies also need **Let this chat edit my files**, a switch in its [Chat settings](https://os-guide.wazza.ai/chats.html#chat-settings). Off: nothing leaves a VM, your own copies in its apps and your drags out of it included. |
+| Chats in VMs you are not viewing can copy files | A switch, **on** (default) | The Chats of a VM Wazza OS does not show now (a tab's Chat in vm-2 while you look at vm-1) may copy files too: into their VM, out of it, from it into another VM. Each copy still follows the two rules above. Off: only the Chats of the VM you are viewing copy files; the others answer that the setting is off. Searching and reading your computer's files always stays with the Chats of the VM you are viewing. |
 
-Only you turn these rules looser (here, or with your own `wazza --gui clipboard files`: `--to-vm`, `--to-computer` and `--background-chats on|off`); an agent can only make them stricter. These rules are about files. Copied *text* goes both ways between your computer and the VM in every case. Your own drag and drop and the Explorer's Copy, Paste and Download need no allowing: your gesture is the consent. Every way to move files, and what each rule covers: [Move files](https://os-guide.wazza.ai/files-move.html#what-the-file-copy-settings-cover).
+These rules are about files. Copied *text* goes both ways between your computer and the VM in every case. Your own drag and drop and the Explorer's Copy, Paste and Download need no allowing: your gesture is the consent. Every way to move files, and what each rule covers: [Move files](https://os-guide.wazza.ai/files-move.html#what-the-file-copy-settings-cover).
+
+### Switch file copying off
+
+1. Open **Settings** › **Files & sharing** › **Between this computer and VMs**.
+2. Choose **Off** for **From this computer to a VM**, for **From a VM to this computer**, or for both.
+
+Or on the command line: `wazza --gui clipboard files --to-vm off --to-computer off`.
+
+This stops copying only: agents can still read your files.
+
+To switch it on again, choose **Allow** in the same place. Only you can do that: an agent can only switch copying off.
 
 ## Company folders
 
@@ -6573,6 +6985,10 @@ The Update page when no newer version exists.
 
 **Check now** checks at once instead of waiting for the next hourly check. The page says *Wazza OS is up to date* only after a signed update list was really read and holds nothing newer.
 
+> **Known issue in 0.3.4**
+>
+> Wazza OS 0.3.3 and older cannot take this update in the app: install 0.3.4 from the website. See [Updating from Wazza OS 0.3.3 and older](https://os-guide.wazza.ai/update.html#updating-from-wazza-os-0-3-3-and-older).
+
 ## Install an update
 
 1. When a newer version exists, the page shows it with its version, its date, and the changes since your version (*Technical changes*, *Known issues*). Click **Download Update**. When your computer cannot install it yet (pkexec, which asks for your password, is missing: on Arch without polkit, or with the tarball), the page says so above the button before anything is downloaded, with the command that installs pkexec on your system, and the button reads **Download anyway**. Run the command first, or download now: the download is kept, and **Install Now** works once pkexec is installed.
@@ -6611,6 +7027,19 @@ An update that changes the engine of Wazza OS is installed as above (**Download 
 - Every tab whose app has unsaved work asks first, one at a time, as when you quit: **Close without saving**, **Save** (the tab's Chat is asked to save it), or **Keep open**. **Keep open** cancels the restart; the page keeps **Restart Wazza OS** for later.
 - A private tab or window (an Incognito browser tab, also an Incognito or Guest window opened in a browser tab, or Wazza OS's sign-in tab) keeps nothing and does not come back after a restart, so while one is open the restart does not start, nothing is asked and nothing is closed. Close your private tabs and windows, then click **Restart Wazza OS** again. If Wazza OS could not check a VM's Chromium for such a window, it says so and waits too: close the Chromium tabs there, or stop that VM.
 - After the restart, every tab comes back, and its app reopens with its project if the project was saved.
+
+## Updating from Wazza OS 0.3.3 and older
+
+Wazza OS 0.3.3 and older cannot take this update in the app: install 0.3.4 from the website. Wazza OS now checks for its updates and downloads them from a new address, so in 0.3.3 and older **Check now** shows a refusal instead of the update. Install 0.3.4 from the website, as for a new install:
+
+- With one command: `curl -fsSL https://os.wazza.ai/install.sh | sh` ([Install with one command](https://os-guide.wazza.ai/install.html#install-with-one-command)).
+- Or download the package for your system from [os.wazza.ai](https://os.wazza.ai/) and install it ([Install a downloaded package](https://os-guide.wazza.ai/install.html#install)).
+
+From 0.3.4 on, updates come in the app again.
+
+> **Known issue in 0.3.4**
+>
+> If your earlier Wazza OS had downloaded an update in the app that you never installed, and you then installed 0.3.4 from the website, that download stays in ~/.cache/wazza/data/app-update as a file named archive-….deb (or .rpm, .pkg.tar.zst, .tar.zst), about 4 GB. 0.3.4 no longer uses it: once 0.3.4 is running and no update is being downloaded or installed, you can delete it.
 
 ## Updating from Wazza OS 0.3
 
@@ -6670,20 +7099,20 @@ Address: https://os-guide.wazza.ai/privacy-security.html
 
 # Privacy and security
 
-Wazza OS protects your computer by giving agents a computer of their own: the VM. Agents work there freely; what reaches your real computer (your files, your screen) goes through you.
+Wazza OS protects your computer by giving agents a computer of their own: the VM. Agents work there freely. An agent can read your files. AI tools that run on your computer can't open the usual places for keys, saved passwords and the common browsers. Only you can let an agent change your files or use your screen.
 
 ## What runs where
 
 | Where | What runs there | What it can reach |
 |---|---|---|
-| The VM | The apps (GIMP, Chromium…), the Hermes agent, every agent's commands and file work | The VM's own files and the Internet. Not your computer's files, not your screen. |
-| Your computer, inside Wazza OS's sandbox | The agent programs of some Chats (for example Claude Code and Codex), and the Computer Control Chat | Their own folder (bubblewrap and Landlock), the Internet and Wazza OS. Not your other files; not services of your computer unless you turn on [Local services](https://os-guide.wazza.ai/settings-chats.html#network-and-keys). |
+| The VM | The apps (GIMP, Chromium…), the Hermes agent, every agent's commands and file work | The VM's own files and the Internet. An agent can also read your files, through Wazza OS. It can't see your screen. |
+| Your computer, inside Wazza OS's sandbox | The agent programs of some Chats (for example Claude Code and Codex), and the Computer Control Chat | The Internet and Wazza OS. They change files only in their own folder (bubblewrap and Landlock). They can read your files, but can't open the usual places for keys, saved passwords and the common browsers. They reach services of your computer only if you turn on [Local services](https://os-guide.wazza.ai/settings-chats.html#network-and-keys). |
 | Your computer | The Wazza OS window, the VM's engine, Wazza OS's own services | Its own folders; it never changes your files (what it writes is always new files). |
 | The AI provider you chose | The model | What the agent sends it: your messages, and the content the agent reads or looks at to answer (files, pictures of an app). Its own policy applies (your plan's or key's). |
 
 ## Agents in the VM work without asking
 
-A Chat's agent runs its commands and edits files in the VM without asking you each time: Wazza OS has no "ask mode". The VM is the protection: what an agent does there cannot touch your own computer's files. For mistakes inside the VM, Wazza OS keeps the versions of files that get overwritten and a checkpoint of every file a Chat edits ([Versions and undo](https://os-guide.wazza.ai/files.html#versions-and-undo)), and you can back up a whole VM ([Backups](https://os-guide.wazza.ai/settings-vms.html#backups)).
+A Chat's agent runs its commands and edits files in the VM without asking you each time: Wazza OS has no "ask mode". The VM is the protection: what an agent does there cannot change your own computer's files. For mistakes inside the VM, Wazza OS keeps the versions of files that get overwritten and a checkpoint of every file a Chat edits ([Versions and undo](https://os-guide.wazza.ai/files.html#versions-and-undo)), and you can back up a whole VM ([Backups](https://os-guide.wazza.ai/settings-vms.html#backups)).
 
 ## Where Wazza OS asks you
 
@@ -6691,8 +7120,8 @@ Inside the VM, agents never ask: they run commands, install and uninstall apps, 
 
 | When | What happens | Who decides |
 |---|---|---|
-| Files from your computer go into the VM (your paste, an agent's copy) | By your rule in [Files & sharing](https://os-guide.wazza.ai/settings-files.html): Allow (default), Ask, or Off. Attaching a file to a Chat is your own pick in a file chooser. | You |
-| Files from the VM go to your computer (your paste, an agent's upload) | A question each time by default (Ask); they land in `Downloads/From the VM`, never over your files | You |
+| Files from your computer go into the VM (your paste, an agent's copy) | By your rule in [Files & sharing](https://os-guide.wazza.ai/settings-files.html): Allow (default) or Off. Attaching a file to a Chat is your own pick in a file chooser. | You |
+| Files from the VM go to your computer (your paste, an agent's upload) | By your rule in [Files & sharing](https://os-guide.wazza.ai/settings-files.html): Allow (default) or Off. An agent's copies also need **Let this chat edit my files**, a switch in its [Chat settings](https://os-guide.wazza.ai/chats.html#chat-settings). They land in `Downloads/From the VM`, never over your files | You |
 | An agent wants to see or use your screen | The [Computer Control](https://os-guide.wazza.ai/computer-control.html) consent card, per tab, and again after every restart | Only your own click on Start |
 | A sandboxed Chat on your computer wants to edit your files | **Let this Chat edit my files** in its model window (with a confirmation); off again at every Wazza OS start | Only you |
 | Local services, importing your Chrome profile | Settings switches and buttons that only your own click turns on (an agent can only turn Local services off) | Only you |
@@ -6774,6 +7203,10 @@ Memory also limits how many agents work at once: past the first helper agent, no
 
 The VM's disk is a file on your computer that grows as the VM writes, up to its limit, and never shrinks: deleting files in the VM frees space inside the VM, not on your computer. To see its size: the VM's row in [Virtual machines](https://os-guide.wazza.ai/settings-vms.html#the-vm-list). To get space back, move what you want to keep out of the VM, then reset or remove that VM (vm-2 to vm-8), or back it up first. Wazza OS itself takes about 8 GB.
 
+> **Known issue in 0.3.4**
+>
+> If your earlier Wazza OS had downloaded an update in the app that you never installed, and you then installed 0.3.4 from the website, that download stays in ~/.cache/wazza/data/app-update as a file named archive-….deb (or .rpm, .pkg.tar.zst, .tar.zst), about 4 GB. 0.3.4 no longer uses it: once 0.3.4 is running and no update is being downloaded or installed, you can delete it.
+
 
 ---
 
@@ -6811,6 +7244,7 @@ Find your symptom below. Most problems come from something the computer lacks, w
 - **A long job**: a command an agent runs may take up to 10 minutes before it is stopped ([Time limits](https://os-guide.wazza.ai/settings-chats.html#time-limits)). The Chat's steps show what it is doing; the stop button stops it.
 - **Chats on your computer do not start** (Claude Code, Codex…): the check's *Chat sandbox* line is missing or limited. Its fixes reload Wazza OS's AppArmor profile or allow user namespaces, for example `sudo apparmor_parser -r /etc/apparmor.d/wazza-bwrap`.
 - **Its VM stopped**: the Chat says its VM stopped before its agent was ready: start the VM, then open the Chat again.
+- **Known issue in 0.3.4**: If a Chat says 'Could not open Chat ... HOST_MCP_WIRE_OWNER_REPLACED', stop the VM and start it again. Stop and Start are in [Settings › Virtual machines](https://os-guide.wazza.ai/settings-vms.html).
 
 ## An app tab stays black or frozen
 
@@ -6831,8 +7265,8 @@ Find your symptom below. Most problems come from something the computer lacks, w
 
 ## Files do not copy
 
-- Settings › Files & sharing: a direction set to **Off** copies no files (text still copies). With **Ask**, look for the question ([Files & sharing](https://os-guide.wazza.ai/settings-files.html)).
-- Files from the VM land in `Downloads/From the VM` on your computer, as new files, never over yours.
+- Settings › Files & sharing: a direction set to **Off** copies no files (text still copies). Choose **Allow** to copy them again ([Files & sharing](https://os-guide.wazza.ai/settings-files.html)).
+- Your own copies are on your clipboard until you paste them. An agent's copies land in `Downloads/From the VM`, as new files, never over yours.
 - An agent can copy only files below your home folder, and no hidden ones.
 
 ## No sound
@@ -6858,6 +7292,7 @@ Find your symptom below. Most problems come from something the computer lacks, w
 - A plan login opens your browser: finish it there, then come back; an attempt that is not finished in time ends by itself, and you can start again.
 - An API key is refused when it is checked: copy it again from your provider's site, whole, with no space.
 - Several accounts: the order and the rotation are on the Sign in page ([Several keys or accounts](https://os-guide.wazza.ai/signin.html#several-keys-or-accounts)).
+- **Known issue in 0.3.4**: On a very busy computer the online sign-in can stay on 'Waiting...': press Cancel on the Sign in card, then use Email and password (an account made with Google: Log in / Sign up online, then On this computer).
 
 ## Behind a proxy
 
@@ -6923,7 +7358,7 @@ The words of Wazza OS, in plain language, each with the page that explains it.
 
 **Harness:** The agent program that runs a Chat: Hermes, Prime Agent, Claude Code, Codex or Antigravity. Each works with the models its logins and keys reach. See [The agents](https://os-guide.wazza.ai/chats.html#the-agents).
 
-**Helper agent:** An agent a Chat starts for part of a job: *visible* in its own app tab, or *hidden* in the background. See [Several agents at once](https://os-guide.wazza.ai/parallel-tabs.html).
+**Helper agent:** An agent a Chat starts for part of a job. It works in a tab of its own that you can watch. See [Several agents at once](https://os-guide.wazza.ai/parallel-tabs.html).
 
 **Home:** The menu at the left of the window: Apps, Settings, Sign in, History, Update, Notifications, Feedback, and the VM card. See [Home](https://os-guide.wazza.ai/window.html#home).
 

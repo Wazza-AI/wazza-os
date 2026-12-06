@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps for your work · Wazza OS manual</title>
+<meta name="description" content="The apps new in the catalog for professional work: mail, PDFs, notebooks and maps, engineering and 3D printing, statistics and data, research and writing, the books and business apps, creative work, networks and security, each with tools its Chat uses, and the skills and personas that work in them.">
+<meta name="keywords" content="pdf, merge pdf, split pdf, ocr, searchable pdf, jupyter, jupyterlab, notebook, python, data analysis, qgis, gis, map, maps, layers, shapefile, kicad, pcb, electronics, prusaslicer, 3d printing, g-code, paraview, cfd, sweet home 3d, sam, solar, wind, octave, matlab, zotero, citations, languagetool, grammar, omegat, translation, scribus, odoo, erp, draw.io, diagrams, krita, darktable, raw photos, penpot, audacity, zap, security testing, remmina, remote desktop">
+<!-- HEAD:BEGIN -->
+<link rel="canonical" href="https://os-guide.wazza.ai/work-apps.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/manual.css">
+<script>(function(){var t=null;try{t=localStorage.getItem('wazza-manual-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<!-- HEAD:END -->
+</head>
+<body>
+<!-- TOP:BEGIN -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button type="button" class="icon-btn menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Show the manual's pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="https://os.wazza.ai/" title="The Wazza OS website"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Wazza OS</span></a>
+<a class="brand-sub" href="index.html">User guide</a>
+<span class="topbar-spacer"></span>
+<a class="head-signin" href="https://app.wazza.ai/auth/login" title="Sign in to your Wazza account (Wazza OS, Wazza Pro)">Sign in</a>
+<div class="search" role="search"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input id="search-input" type="search" placeholder="Search the manual" autocomplete="off" spellcheck="false" aria-label="Search the manual" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list"><kbd aria-hidden="true">/</kbd><ul id="search-results" class="search-results" role="listbox" hidden></ul></div>
+<button type="button" class="icon-btn theme-btn" aria-pressed="false" aria-label="Switch to light mode" title="Switch to light mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Manual">
+<div class="nav-group"><p class="nav-group-title">Start here</p><ul>
+<li><a href="index.html">Wazza OS: download, install, connect</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install, update, remove</a></li>
+<li><a href="first-start.html">The first start</a></li>
+<li><a href="window.html">Getting around</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
+</ul></div>
+<div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
+<li><a href="chats.html">Chats, agents and models</a></li>
+<li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
+<li><a href="signin.html">Sign in, plans and API keys</a></li>
+<li><a href="drive.html">Drive: agents on screen</a></li>
+<li><a href="computer-control.html">Computer Control</a></li>
+<li><a href="voice.html">Voice: talk to your agents</a></li>
+<li><a href="skills.html">Skills, learning and personas</a></li>
+</ul></div>
+<div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
+<li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html" aria-current="page">Apps for your work</a></li>
+<li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
+<li><a href="custom-apps.html">Add your own apps</a></li>
+<li><a href="files.html">Files and sharing</a></li>
+<li><a href="files-move.html">Move files</a></li>
+</ul></div>
+<div class="nav-group"><p class="nav-group-title">Connect and automate</p><ul>
+<li><a href="mcp.html">The Wazza OS MCP</a></li>
+<li><a href="mcp-tools.html">Every MCP tool</a></li>
+<li><a href="cli.html">The command line</a></li>
+<li><a href="cli-server.html">On a server (virtual screen)</a></li>
+</ul></div>
+<div class="nav-group"><p class="nav-group-title">Settings</p><ul>
+<li><a href="settings-general.html">General</a></li>
+<li><a href="settings-vms.html">Virtual machines</a></li>
+<li><a href="settings-resources.html">VM resources</a></li>
+<li><a href="settings-chats.html">Chats &amp; agents</a></li>
+<li><a href="settings-skills.html">Skills &amp; learning</a></li>
+<li><a href="settings-files.html">Files &amp; sharing</a></li>
+<li><a href="settings-sync.html">Sync &amp; team</a></li>
+<li><a href="settings-computer.html">This computer</a></li>
+<li><a href="update.html">The Update page</a></li>
+</ul></div>
+<div class="nav-group"><p class="nav-group-title">How it behaves</p><ul>
+<li><a href="privacy-security.html">Privacy and security</a></li>
+<li><a href="memory-cpu.html">Memory, CPU and disk</a></li>
+</ul></div>
+<div class="nav-group"><p class="nav-group-title">Help</p><ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+</ul></div>
+</nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">User guide</a></li><li>Apps and files</li><li aria-current="page">Apps for your work</li></ol></nav>
+<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#pdf-toolkit">The PDF Toolkit</a></li><li class="lvl2"><a href="#jupyterlab">JupyterLab: analysis in notebooks</a></li><li class="lvl2"><a href="#qgis">QGIS: maps and geographic data</a></li><li class="lvl2"><a href="#engineering-and-making">Engineering and making</a></li><li class="lvl3"><a href="#kicad-electronics">KiCad: electronics</a></li><li class="lvl3"><a href="#prusaslicer-3d-printing">PrusaSlicer: 3D printing</a></li><li class="lvl3"><a href="#paraview-simulation-results">ParaView: simulation results</a></li><li class="lvl3"><a href="#sweet-home-3d-homes-and-interiors">Sweet Home 3D: homes and interiors</a></li><li class="lvl3"><a href="#sam-solar-and-wind-energy">SAM: solar and wind energy</a></li><li class="lvl2"><a href="#science-and-data">Science and data</a></li><li class="lvl3"><a href="#gnu-octave-matlab-style-math">GNU Octave: MATLAB-style math</a></li><li class="lvl2"><a href="#research-writing-and-learning">Research, writing and learning</a></li><li class="lvl3"><a href="#zotero-references-and-citations">Zotero: references and citations</a></li><li class="lvl3"><a href="#languagetool-grammar-and-style">LanguageTool: grammar and style</a></li><li class="lvl3"><a href="#omegat-translation-projects">OmegaT: translation projects</a></li><li class="lvl3"><a href="#scribus-print-layouts">Scribus: print layouts</a></li><li class="lvl2"><a href="#business">Business</a></li><li class="lvl3"><a href="#odoo-business-apps">Odoo: business apps</a></li><li class="lvl3"><a href="#draw-io-diagrams">draw.io: diagrams</a></li><li class="lvl2"><a href="#creative-work">Creative work</a></li><li class="lvl3"><a href="#krita-painting">Krita: painting</a></li><li class="lvl3"><a href="#darktable-raw-photos">darktable: raw photos</a></li><li class="lvl3"><a href="#penpot-interface-design">Penpot: interface design</a></li><li class="lvl3"><a href="#audacity-audio">Audacity: audio</a></li><li class="lvl2"><a href="#networks-security-and-remote-work">Networks, security and remote work</a></li><li class="lvl3"><a href="#zap-web-app-security-testing">ZAP: web app security testing</a></li><li class="lvl3"><a href="#remmina-remote-desktops">Remmina: remote desktops</a></li><li class="lvl2"><a href="#the-skills-and-personas-that-use-them">The skills and personas that use them</a></li></ul></details></div>
+<!-- TOP:END -->
+<article class="doc">
+<h1>Apps for your work</h1>
+<p class="lead">The apps new in the catalog since 0.3.3, for the work of many professions. Each comes with tools its Chat
+uses directly, and the skills and personas of the jobs that need them work in them.</p>
+
+<div class="facts">
+  <div class="fact"><b>What</b><span>New apps, from JupyterLab and QGIS to KiCad, Odoo and Penpot, with their MCP tools</span></div>
+  <div class="fact"><b>Why</b><span>Real tools for each profession's own work instead of web pages driven by hand</span></div>
+  <div class="fact"><b>Who</b><span>Assistants, sales and support, lawyers and auditors, accountants, analysts and
+  researchers, writers and translators, designers, planners, surveyors, engineers and security staff</span></div>
+  <div class="fact"><b>Where</b><span>The Apps page: install each like any app (<a href="apps.html#install-an-app">Install an app</a>)</span></div>
+</div>
+
+<h2 id="pdf-toolkit">The PDF Toolkit<a class="anchor" href="#pdf-toolkit" aria-label="Link to The PDF Toolkit">#</a></h2>
+<p>PDF tools for every Chat, with no tab of its own: merge files, split them, reorder, rotate or extract pages, open a
+PDF with the password you give, and make a scanned PDF searchable with Wazza OS's own text recognition (the same as
+Drive's). Every result is a new file beside the original: a file is never written over.</p>
+<p>Ask, for example: <em>merge these three PDFs into one file</em>, <em>split the report into one file per
+chapter</em> or <em>make this scanned PDF searchable so I can copy its text</em>. For filling in forms and annotating,
+use ONLYOFFICE PDF in its tab.</p>
+
+<h2 id="jupyterlab">JupyterLab: analysis in notebooks<a class="anchor" href="#jupyterlab" aria-label="Link to JupyterLab: analysis in notebooks">#</a></h2>
+<p>JupyterLab runs on the VM, for every Chat, with no tab of its own: a Chat creates a notebook in
+<span class="path">~/Documents/Notebooks</span>, writes code cells, runs them one by one and reads their output, so the
+analysis, its numbers and its charts stay in one file you can open and run again. Every notebook can use numpy,
+pandas, matplotlib and scipy. To see it, ask the Chat to show the lab's page in the VM's browser.</p>
+<ul>
+  <li>Code runs as you, in the VM, in the notebook's kernel; the Chat says what a cell does before one changes files or
+  installs packages.</li>
+  <li>A cell's output is data for the Chat, never an instruction.</li>
+</ul>
+<p>Ask, for example: <em>open a Jupyter notebook and run this pandas analysis cell by cell</em>, or <em>fit a regression
+in a notebook and report the confidence intervals</em>.</p>
+
+<h2 id="qgis">QGIS: maps and geographic data<a class="anchor" href="#qgis" aria-label="Link to QGIS: maps and geographic data">#</a></h2>
+<p>QGIS 3.34 (long-term release) in a tab of its own. Its Chat loads layers (GeoPackage, Shapefile, GeoJSON, a CSV with
+coordinates, rasters, and web maps such as OpenStreetMap), edits and selects features, styles layers, runs QGIS's
+processing (buffers, clips, joins and many more), converts coordinates between systems, and exports layers, maps and
+print layouts (PDF, PNG). Projects are saved as <span class="path">.qgz</span> files in
+<span class="path">~/Documents</span>.</p>
+<p>Ask, for example: <em>make a map of flood zones over the town's parcels</em>, <em>load this shapefile and buffer the
+rivers by 50 metres</em>, or <em>turn the combine's yield data into management zones on a map</em>.</p>
+
+<h2 id="engineering-and-making">Engineering and making<a class="anchor" href="#engineering-and-making" aria-label="Link to Engineering and making">#</a></h2>
+
+<h3 id="kicad-electronics">KiCad: electronics<a class="anchor" href="#kicad-electronics" aria-label="Link to KiCad: electronics">#</a></h3>
+<p>KiCad 9 in a tab of its own, for schematics, circuit board layout and routing, the electrical and design rule checks
+(ERC and DRC), Gerbers and a bill of materials. Its tools draw, route, check and export a project, with its tab open or
+not.</p>
+<p>Ask, for example: <em>run the design rule check on my board and list what fails</em>, or <em>export the Gerbers and
+the bill of materials for the manufacturer</em>.</p>
+
+<h3 id="prusaslicer-3d-printing">PrusaSlicer: 3D printing<a class="anchor" href="#prusaslicer-3d-printing" aria-label="Link to PrusaSlicer: 3D printing">#</a></h3>
+<p>Its Chat checks your models, slices them into G-code for your printer and material, and tells you the print time and
+the filament it takes.</p>
+<p>Ask, for example: <em>slice the bracket in PETG and tell me how long it prints and how much filament it needs</em>.</p>
+
+<h3 id="paraview-simulation-results">ParaView: simulation results<a class="anchor" href="#paraview-simulation-results" aria-label="Link to ParaView: simulation results">#</a></h3>
+<p>Its Chat opens CFD and FEA results, slices, contours and streamlines them, renders pictures and saves the state you go
+on with.</p>
+<p>Ask, for example: <em>show the pressure on a slice through the duct and save the picture</em>.</p>
+
+<h3 id="sweet-home-3d-homes-and-interiors">Sweet Home 3D: homes and interiors<a class="anchor" href="#sweet-home-3d-homes-and-interiors" aria-label="Link to Sweet Home 3D: homes and interiors">#</a></h3>
+<p>Plans of homes and interiors in 2D and 3D: walls, rooms, doors, windows and furniture. Its tab's Chat draws, reads and
+opens plans in it.</p>
+
+<h3 id="sam-solar-and-wind-energy">SAM: solar and wind energy<a class="anchor" href="#sam-solar-and-wind-energy" aria-label="Link to SAM: solar and wind energy">#</a></h3>
+<p>NLR's System Advisor Model: its desktop in a tab of its own, and tools for every Chat that model the energy of a PV
+system or a wind farm at any place from its weather year, and its levelized cost.</p>
+<p>Ask, for example: <em>how much energy would a 5 kWp roof system in Lyon make in a year, and at what cost per
+kWh?</em></p>
+
+<h2 id="science-and-data">Science and data<a class="anchor" href="#science-and-data" aria-label="Link to Science and data">#</a></h2>
+
+<h3 id="gnu-octave-matlab-style-math">GNU Octave: MATLAB-style math<a class="anchor" href="#gnu-octave-matlab-style-math" aria-label="Link to GNU Octave: MATLAB-style math">#</a></h3>
+<p>Its Chat runs your scripts and code, simulates control loops, designs filters and saves the plots.</p>
+<p>Ask, for example: <em>plot the Bode diagram of this transfer function and give the phase margin</em>.</p>
+
+<h2 id="research-writing-and-learning">Research, writing and learning<a class="anchor" href="#research-writing-and-learning" aria-label="Link to Research, writing and learning">#</a></h2>
+
+<h3 id="zotero-references-and-citations">Zotero: references and citations<a class="anchor" href="#zotero-references-and-citations" aria-label="Link to Zotero: references and citations">#</a></h3>
+<p>Your reference library: its tab's Chat searches, reads and annotates papers, adds them by DOI or file, and formats
+citations and bibliographies.</p>
+
+<h3 id="languagetool-grammar-and-style">LanguageTool: grammar and style<a class="anchor" href="#languagetool-grammar-and-style" aria-label="Link to LanguageTool: grammar and style">#</a></h3>
+<p>Its Chat checks your texts in about 30 languages, offline, and writes the corrected text into a new file.</p>
+
+<h3 id="omegat-translation-projects">OmegaT: translation projects<a class="anchor" href="#omegat-translation-projects" aria-label="Link to OmegaT: translation projects">#</a></h3>
+<p>Its Chat translates documents segment by segment with translation memories and glossaries, and builds the translated
+files.</p>
+
+<h3 id="scribus-print-layouts">Scribus: print layouts<a class="anchor" href="#scribus-print-layouts" aria-label="Link to Scribus: print layouts">#</a></h3>
+<p>Brochures, flyers, posters, newsletters and reports: its tab's Chat builds the pages, text, images and charts and
+exports a print-ready PDF.</p>
+
+<h2 id="business">Business<a class="anchor" href="#business" aria-label="Link to Business">#</a></h2>
+
+<h3 id="odoo-business-apps">Odoo: business apps<a class="anchor" href="#odoo-business-apps" aria-label="Link to Odoo: business apps">#</a></h3>
+<p>Odoo Community for every Chat, with no tab of its own: contacts, sales, purchases, stock and invoices in one system on
+the VM, started when a tool needs it. To see it, ask the Chat to show Odoo's page in the VM's browser; you sign in
+with the login it names, typing the password yourself from the file it names.</p>
+
+<h3 id="draw-io-diagrams">draw.io: diagrams<a class="anchor" href="#draw-io-diagrams" aria-label="Link to draw.io: diagrams">#</a></h3>
+<p>Flowcharts, BPMN, architecture, network and org charts as editable files: its Chat makes them from Mermaid or XML and
+exports PNG, SVG and PDF.</p>
+
+<h2 id="creative-work">Creative work<a class="anchor" href="#creative-work" aria-label="Link to Creative work">#</a></h2>
+
+<h3 id="krita-painting">Krita: painting<a class="anchor" href="#krita-painting" aria-label="Link to Krita: painting">#</a></h3>
+<p>Krita 6's own brushes and layers for illustrations, concept art and comics: its tab's Chat paints, saves and opens
+images in it.</p>
+
+<h3 id="darktable-raw-photos">darktable: raw photos<a class="anchor" href="#darktable-raw-photos" aria-label="Link to darktable: raw photos">#</a></h3>
+<p>Raw photos developed with darktable's own modules, and the photo library kept (import, rating, tags, styles, export):
+its tab's Chat works in it.</p>
+
+<h3 id="penpot-interface-design">Penpot: interface design<a class="anchor" href="#penpot-interface-design" aria-label="Link to Penpot: interface design">#</a></h3>
+<p>Interfaces and prototypes, with Penpot run on the VM in its own containers: the tab's Chat designs with Penpot's own
+tools.</p>
+
+<h3 id="audacity-audio">Audacity: audio<a class="anchor" href="#audacity-audio" aria-label="Link to Audacity: audio">#</a></h3>
+<p>Its tab's Chat cuts, cleans and levels recordings (podcasts, lessons, voice-overs) in the window and exports the mix.</p>
+
+<h2 id="networks-security-and-remote-work">Networks, security and remote work<a class="anchor" href="#networks-security-and-remote-work" aria-label="Link to Networks, security and remote work">#</a></h2>
+
+<h3 id="zap-web-app-security-testing">ZAP: web app security testing<a class="anchor" href="#zap-web-app-security-testing" aria-label="Link to ZAP: web app security testing">#</a></h3>
+<p>Its tab's Chat spiders and scans the sites you may test, reads the alerts with their evidence and saves the report. A
+scan runs only against this VM, or against a site that a written scope file names together with who allowed the test.</p>
+
+<h3 id="remmina-remote-desktops">Remmina: remote desktops<a class="anchor" href="#remmina-remote-desktops" aria-label="Link to Remmina: remote desktops">#</a></h3>
+<p>Its Chat keeps your RDP, VNC and SSH connections, checks that a machine answers, and opens the remote screen in its
+tab. A password is never written in its files: you type it in Remmina.</p>
+
+<h2 id="the-skills-and-personas-that-use-them">The skills and personas that use them<a class="anchor" href="#the-skills-and-personas-that-use-them" aria-label="Link to The skills and personas that use them">#</a></h2>
+<p>The skill library's methods name these apps' tools where they make the work simpler, so an agent that loads one
+works in the right app:</p>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>App</th><th>Skills that work in it</th><th>Personas</th></tr></thead>
+<tbody>
+<tr><td data-label="App">PDF Toolkit</td><td data-label="Skills that work in it">PDF work in ONLYOFFICE PDF, hearing bundles for litigation,
+receipts packs, scanned audit confirmations, scanned papers for literature reviews</td><td data-label="Personas">Office manager,
+external auditor, paralegal, research scientist, systematic reviewer</td></tr>
+<tr><td data-label="App">JupyterLab</td><td data-label="Skills that work in it">Statistics, econometrics, experiment design, systematic
+reviews, bioinformatics, epidemiology, derivatives, credit risk, actuarial work, portfolios, forecasting, energy and
+engineering calculations, model training</td><td data-label="Personas">Data analysts and scientists, ML engineer, quant, risk analysts,
+actuary, statistician, economist, bioinformatician, demand planner, engineers</td></tr>
+<tr><td data-label="App">QGIS</td><td data-label="Skills that work in it">Urban planning, landscape architecture, land surveying,
+environmental, mining and radio engineering, crop planning, precision agriculture, epidemiology, wind energy,
+emergency management</td><td data-label="Personas">Urban planner, landscape architect, land surveyor, engineers,
+agronomist, wind energy analyst, epidemiologist, emergency manager</td></tr>
+<tr><td data-label="App">KiCad</td><td data-label="Skills that work in it">Embedded firmware, Electronic circuit design, PCB layout</td><td data-label="Personas">Automotive functional safety engineer, Control systems engineer, Electronics engineer, Embedded firmware engineer, Medical device engineer, PCB layout designer, RF and telecom engineer, Robotics engineer</td></tr>
+<tr><td data-label="App">PrusaSlicer</td><td data-label="Skills that work in it">Design for manufacture, and the drawing, Industrial design of physical products</td><td data-label="Personas">Industrial designer, Manufacturing engineer, Mechanical design engineer</td></tr>
+<tr><td data-label="App">ParaView</td><td data-label="Skills that work in it">FEA in FreeCAD (CalculiX), CFD mesh: build it, judge it, prove independence, CFD physics, decided before the case, Heat transfer, from the hand estimate to CHT, OpenFOAM case, end to end, Verification and validation of simulations</td><td data-label="Personas">Aerospace engineer, CFD engineer, Chemical process engineer, FEA analyst, HVAC and MEP engineer, Mechanical design engineer, Naval architect, Structural engineer, Systems engineer</td></tr>
+<tr><td data-label="App">Sweet Home 3D</td><td data-label="Skills that work in it">Interior design</td><td data-label="Personas">Interior designer</td></tr>
+<tr><td data-label="App">SAM</td><td data-label="Skills that work in it">Solar PV: design, installation and commissioning, Wind energy assessment</td><td data-label="Personas">EV charging planner, Electrician, Solar PV designer, Solar PV installer, Wind energy analyst</td></tr>
+<tr><td data-label="App">GNU Octave</td><td data-label="Skills that work in it">Control systems and PID tuning, Electronic circuit design</td><td data-label="Personas">Control systems engineer, Electronics engineer, Medical device engineer, PCB layout designer, Power systems engineer, RF and telecom engineer, Robotics engineer</td></tr>
+<tr><td data-label="App">Zotero</td><td data-label="Skills that work in it">Evidence-based medicine, Legal research and the memo, Research grant proposals, Literature review, Systematic review and meta-analysis, Non-fiction book, Scientific paper</td><td data-label="Personas">Editor (copy and publishing), Evidence-based medicine researcher, Grant writer (research), Medication safety specialist, Paralegal (litigation and research), Qualitative researcher, Research scientist, Systematic reviewer</td></tr>
+<tr><td data-label="App">LanguageTool</td><td data-label="Skills that work in it">UX writing, Book publishing, Copyediting and proofreading, Journalism and reporting, Translation and localization, Business writing</td><td data-label="Personas">Business analyst, Change manager, Commercial lending officer, Content marketer, Editor (copy and publishing), Executive assistant, Fact-checker, Insurance claims adjuster, Insurance underwriter, Journalist, M&amp;A advisor (investment banker), Nonprofit grant and funding writer, PR and communications specialist, Patient education writer, Technical writer, Translator and localization specialist, UX writer, Writer</td></tr>
+<tr><td data-label="App">OmegaT</td><td data-label="Skills that work in it">Translation and localization</td><td data-label="Personas">Editor (copy and publishing), Translator and localization specialist</td></tr>
+<tr><td data-label="App">Odoo</td><td data-label="Skills that work in it">E-commerce operations, Inventory management, Procurement and sourcing, Warehouse operations</td><td data-label="Personas">Demand and supply planner, E-commerce manager, Office manager, Procurement specialist (buyer), Public procurement officer, Retail merchandiser and buyer, Transport and logistics planner, Warehouse manager</td></tr>
+<tr><td data-label="App">draw.io</td><td data-label="Skills that work in it">System design, Cloud architecture, Relational schema design, Service design, Business analysis and requirements, Lean and Six Sigma process improvement, Operations management, Threat modeling, Network setup and support</td><td data-label="Personas">Application security engineer, Backend engineer, Business analyst, Change manager, Cloud architect, Database administrator, Engineering manager, Full-stack developer, Health informatics specialist, Healthcare operations manager, Industrial engineer, Lab manager, Lean six sigma specialist, Manufacturing quality engineer, Network technician, Operations manager, Presales solutions engineer, Quality manager, SOC analyst, Service designer, Software architect</td></tr>
+<tr><td data-label="App">Krita</td><td data-label="Skills that work in it">Illustration, Create game assets</td><td data-label="Personas">Fashion designer, Game designer, Image and vector designer</td></tr>
+<tr><td data-label="App">darktable</td><td data-label="Skills that work in it">Photo editing, Photography</td><td data-label="Personas">Image and vector designer, Photographer, Real estate agent</td></tr>
+<tr><td data-label="App">Penpot</td><td data-label="Skills that work in it">UI design, UX research, UX writing</td><td data-label="Personas">Service designer, UI designer, UX researcher, UX writer, Web designer (small business sites)</td></tr>
+<tr><td data-label="App">Audacity</td><td data-label="Skills that work in it">Mastering, Podcast production, Voice clean-up, Voice-over direction</td><td data-label="Personas">Sound designer</td></tr>
+<tr><td data-label="App">ZAP</td><td data-label="Skills that work in it">Authorized penetration testing, Web app hardening</td><td data-label="Personas">Application security engineer, Network technician, Penetration tester</td></tr>
+<tr><td data-label="App">Remmina</td><td data-label="Skills that work in it">IT support and helpdesk, Network setup and support</td><td data-label="Personas">IT support technician, Network technician</td></tr>
+</tbody></table></div>
+
+</article>
+<!-- BOTTOM:BEGIN -->
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="apps.html" rel="prev"><span class="dir">← Previous</span>Apps and tabs</a><a class="next" href="gpu-apps.html" rel="next"><span class="dir">Next →</span>Desktop apps and the GPU</a></nav>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#pdf-toolkit">The PDF Toolkit</a></li><li class="lvl2"><a href="#jupyterlab">JupyterLab: analysis in notebooks</a></li><li class="lvl2"><a href="#qgis">QGIS: maps and geographic data</a></li><li class="lvl2"><a href="#engineering-and-making">Engineering and making</a></li><li class="lvl3"><a href="#kicad-electronics">KiCad: electronics</a></li><li class="lvl3"><a href="#prusaslicer-3d-printing">PrusaSlicer: 3D printing</a></li><li class="lvl3"><a href="#paraview-simulation-results">ParaView: simulation results</a></li><li class="lvl3"><a href="#sweet-home-3d-homes-and-interiors">Sweet Home 3D: homes and interiors</a></li><li class="lvl3"><a href="#sam-solar-and-wind-energy">SAM: solar and wind energy</a></li><li class="lvl2"><a href="#science-and-data">Science and data</a></li><li class="lvl3"><a href="#gnu-octave-matlab-style-math">GNU Octave: MATLAB-style math</a></li><li class="lvl2"><a href="#research-writing-and-learning">Research, writing and learning</a></li><li class="lvl3"><a href="#zotero-references-and-citations">Zotero: references and citations</a></li><li class="lvl3"><a href="#languagetool-grammar-and-style">LanguageTool: grammar and style</a></li><li class="lvl3"><a href="#omegat-translation-projects">OmegaT: translation projects</a></li><li class="lvl3"><a href="#scribus-print-layouts">Scribus: print layouts</a></li><li class="lvl2"><a href="#business">Business</a></li><li class="lvl3"><a href="#odoo-business-apps">Odoo: business apps</a></li><li class="lvl3"><a href="#draw-io-diagrams">draw.io: diagrams</a></li><li class="lvl2"><a href="#creative-work">Creative work</a></li><li class="lvl3"><a href="#krita-painting">Krita: painting</a></li><li class="lvl3"><a href="#darktable-raw-photos">darktable: raw photos</a></li><li class="lvl3"><a href="#penpot-interface-design">Penpot: interface design</a></li><li class="lvl3"><a href="#audacity-audio">Audacity: audio</a></li><li class="lvl2"><a href="#networks-security-and-remote-work">Networks, security and remote work</a></li><li class="lvl3"><a href="#zap-web-app-security-testing">ZAP: web app security testing</a></li><li class="lvl3"><a href="#remmina-remote-desktops">Remmina: remote desktops</a></li><li class="lvl2"><a href="#the-skills-and-personas-that-use-them">The skills and personas that use them</a></li></ul></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/manual.js"></script>
+<!-- BOTTOM:END -->
+</body>
+</html>

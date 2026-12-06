@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Several agents at once · Wazza OS manual</title>
-<meta name="description" content="How one Chat hands parts of a job to other agents, each in its own app tab (visible agents) or in the background (hidden agents), at the same time; what you see; the limits (no fixed number of agents, visible or hidden: the VM's memory is the bound); and why it beats one shared screen.">
-<meta name="keywords" content="parallel, several agents, multi agent, subagent, visible agent, hidden agent, app task, spawn tabs, background tab, tab group, crew, schedule, queue, chat peer">
+<meta name="description" content="How one Chat hands parts of a job to other agents, each in a tab you can see, at the same time; what you see; the limits (no fixed number of agents: the VM's memory is the bound); and why it beats one shared screen.">
+<meta name="keywords" content="parallel, several agents, multi agent, subagent, helper agent, app task, spawn tabs, background tab, tab group, crew, schedule, queue, chat peer">
 <!-- HEAD:BEGIN -->
 <link rel="canonical" href="https://os-guide.wazza.ai/parallel-tabs.html">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html" aria-current="page">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -88,37 +90,37 @@ that app and its own Chat: a browser for research, GIMP for an image, an editor 
 in the background, while you watch any of them or keep working in your own tab.</p>
 
 <div class="facts">
-  <div class="fact"><b>What</b><span>Visible agents, each in its own app tab; hidden agents for background work</span></div>
+  <div class="fact"><b>What</b><span>Agents that each work in a tab you can see: an app's tab, or a Chat tab</span></div>
   <div class="fact"><b>Why</b><span>Every agent has its own window, mouse and keyboard: no one waits for a shared screen</span></div>
   <div class="fact"><b>Who</b><span>Anyone with a job that spans several apps</span></div>
-  <div class="fact"><b>Limit</b><span>Visible and hidden agents: no fixed number; past a Chat's first agent of each kind at work, no new one starts while the VM is short of memory and cannot grow, and the Chat is told why</span></div>
+  <div class="fact"><b>Limit</b><span>No fixed number; past a Chat's first agent at work, no new one starts while the VM is short of memory and cannot grow, and the Chat is told why</span></div>
 </div>
 
 <h2 id="why-separate-tabs">Why each agent gets its own tab<a class="anchor" href="#why-separate-tabs" aria-label="Link to Why each agent gets its own tab">#</a></h2>
 <p>An agent that works an app by its window needs that window, a pointer and a keyboard. With one shared screen,
 agents would take turns: while one types in a form, another cannot click in its app. In Wazza OS every app tab has its
 own picture of its app and its own input, so each agent drives its own app at full speed, and you see each one in its
-tab exactly as it works. Your own tab stays yours: new tabs open in the background, and nothing an agent does changes
-what you are looking at.</p>
+tab exactly as it works. New tabs open in the background, so you can keep working in yours.</p>
 
 <h2 id="two-kinds-of-helper-agents">Two kinds of helper agents<a class="anchor" href="#two-kinds-of-helper-agents" aria-label="Link to Two kinds of helper agents">#</a></h2>
 <div class="table-wrap"><table class="stack">
-<thead><tr><th></th><th>Visible agent</th><th>Hidden agent</th></tr></thead>
+<thead><tr><th></th><th>In an app's tab</th><th>In a Chat tab</th></tr></thead>
 <tbody>
-<tr><td data-label="">For</td><td data-label="Visible agent">Work in an app's window you would want to watch: research in Chromium, an image in GIMP, a document in
-ONLYOFFICE, code in VSCodium, a scene in Blender</td><td data-label="Hidden agent">Background work with no window: a web search with its own tools,
-a calculation, a file conversion, a summary, a check</td></tr>
-<tr><td data-label="">Where</td><td data-label="Visible agent">A new tab of that app (or an idle tab of it you already have), with its own Chat</td><td data-label="Hidden agent">No tab: a Chat of its own behind the scenes</td></tr>
-<tr><td data-label="">What you see</td><td data-label="Visible agent">The tab in the strip, grouped with the Chat that started it, with a badge until you look</td><td data-label="Hidden agent">Its progress in the Chat that started it</td></tr>
-<tr><td data-label="">When it ends</td><td data-label="Visible agent">When it answered: its tab closes and its app ends (your Chat tells it to save its file
-first), unless it was asked to leave the result open</td><td data-label="Hidden agent">When it answered</td></tr>
+<tr><td data-label="">For</td><td data-label="In an app's tab">Work in an app's window you would want to watch: research in Chromium, an image in GIMP, a document in
+ONLYOFFICE, code in VSCodium, a scene in Blender</td><td data-label="In a Chat tab">Work with no window: code, scripts, writing, a calculation, a
+summary, a check</td></tr>
+<tr><td data-label="">Where</td><td data-label="In an app's tab">A new tab of that app (or an idle tab of it you already have), with its own Chat</td><td data-label="In a Chat tab">A new Chat tab</td></tr>
+<tr><td data-label="">What you see</td><td data-label="In an app's tab">The tab in the strip, grouped with the Chat that started it, with a badge until you look</td><td data-label="In a Chat tab">The same</td></tr>
+<tr><td data-label="">When it ends</td><td data-label="In an app's tab">When it answered: its tab closes and its app ends (your Chat tells it to save its file
+first), unless it was asked to leave the result open</td><td data-label="In a Chat tab">When it answered: its tab closes</td></tr>
 </tbody></table></div>
 <p>An app that is not installed is installed first, then its agent starts (about a minute more).</p>
-<p>Every subagent of a Chat shows there, on every harness. A harness's own subagent tools are switched off where the
-harness allows it (Claude Code, Codex, Hermes); where it does not, its instructions forbid them, and one used anyway
-still shows there: Antigravity's (<em>invoke_subagent</em>, <em>run_workflow</em>) and Prime Agent's (<em>rlm.spawn</em>).
-The icon under the send box counts them and is green while one works. Click one to see what it was given and its
-answer. An agent's own Chat shows the same icon for the agents it started.</p>
+<p>How a Chat decides how many helpers it needs, and how a crew is planned and followed:
+<a href="work-shapes.html">How agents split the work</a>.</p>
+<p>An AI tool's own helper agents are switched off, on every one of them (Claude Code, Codex, Hermes, Antigravity and Prime
+Agent), so every helper is a tab you can see. An icon by the message box counts this Chat's agents. Click it for the list:
+each agent, what it does, and a button to show its tab. An agent's own Chat shows the same icon for the agents it
+started.</p>
 
 <h2 id="ask-for-several-agents">Ask for several agents<a class="anchor" href="#ask-for-several-agents" aria-label="Link to Ask for several agents">#</a></h2>
 <ol class="steps">
@@ -153,15 +155,12 @@ answer. An agent's own Chat shows the same icon for the agents it started.</p>
 
 <h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to Limits">#</a></h2>
 <ul>
-  <li><strong>No fixed number of visible agents.</strong> A Chat starts as many agents in their own app tabs as its job
+  <li><strong>No fixed number of agents.</strong> A Chat starts as many agents, each in a tab of its own, as its job
   needs (they were limited to 4 at once).</li>
-  <li><strong>No fixed number of hidden agents either</strong> (agents without a window): the memory rule below holds
-  for them too (they were limited to 2 per Chat and 4 per VM).</li>
-  <li><strong>The Chat is told how much room is left.</strong> Each time it opens an agent, visible or hidden, it is
-  told which of its agents are running, how much memory the VM has free, and whether it can open more, should wait or
-  should close some (naming the ones to close first: idle hidden agents, then the oldest).</li>
-  <li><strong>Memory comes first.</strong> Past the first helper of each kind (visible, hidden), no new one starts while
-  the VM is short of memory and cannot grow. The Chat is told why, and starts the next helper when one ends. On the 8 GB test computer of these
+  <li><strong>The Chat is told how much room is left.</strong> Each time it opens an agent, it is told which of its agents
+  are running, how much memory the VM has free, and whether it can open more, should wait or should close some.</li>
+  <li><strong>Memory comes first.</strong> Past the first helper, no new one starts while the VM is short of memory and
+  cannot grow. The Chat is told why, and starts the next helper when one ends. On the 8 GB test computer of these
   screenshots, the GIMP helper therefore waited for the Chromium one:</li>
 </ul>
 <figure class="shot">
@@ -172,11 +171,11 @@ answer. An agent's own Chat shows the same icon for the agents it started.</p>
   <li>To run more agents at once: give the VM more room (<a href="settings-resources.html#memory">VM resources › Memory</a>),
   close tabs you no longer need, or use a computer with more memory (16 GB or more).</li>
   <li>A helper's tab is a normal tab: you can click in it, stop its Chat, or close it (which ends that helper).</li>
-  <li>A helper never closes the tab of the Chat that started it, and never changes the tab you look at.</li>
+  <li>A helper never closes the tab of the Chat that started it. It can close other tabs of the VM, the one you are looking
+  at too.</li>
   <li>A helper that closes a tab whose app has unsaved work does not end that work by itself: the tab stays with its
-  app asking you, and nothing is lost unless the helper closes it again by force. A helper inside the VM is warned and
-  must choose (save its result first, or close without saving). A helper on your computer (Claude Code, Codex or another harness that runs outside the VM) does not close the tab
-  either, but in this release it may not get that warning: its close can end with a time-out instead.
+  app asking you, and nothing is lost unless the helper closes it again by force. The helper is warned and must choose:
+  save its result first, or close without saving.
   When a helper's work is done and its app has nothing unsaved, its tab closes; when something is unsaved, the tab
   stays with the choice for you.</li>
   <li>If a window closes while agents are starting, one of them may not start: close its tab and ask the Chat again.</li>
@@ -196,8 +195,8 @@ answer. An agent's own Chat shows the same icon for the agents it started.</p>
 <code>wazza --gui tool-queue list</code> (<a href="cli.html#chats">The command line › Chats</a>).</p>
 </article>
 <!-- BOTTOM:BEGIN -->
-<nav class="pager" aria-label="Previous and next page"><a class="prev" href="chats.html" rel="prev"><span class="dir">← Previous</span>Chats, agents and models</a><a class="next" href="signin.html" rel="next"><span class="dir">Next →</span>Sign in, plans and API keys</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="chats.html" rel="prev"><span class="dir">← Previous</span>Chats, agents and models</a><a class="next" href="work-shapes.html" rel="next"><span class="dir">Next →</span>How agents split the work</a></nav>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
 <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#why-separate-tabs">Why each agent gets its own tab</a></li><li class="lvl2"><a href="#two-kinds-of-helper-agents">Two kinds of helper agents</a></li><li class="lvl2"><a href="#ask-for-several-agents">Ask for several agents</a></li><li class="lvl2"><a href="#limits">Limits</a></li><li class="lvl2"><a href="#more-ways-to-work-in-parallel">More ways to work in parallel</a></li></ul></aside>
 </div>

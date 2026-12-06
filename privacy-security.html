@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -84,17 +86,19 @@
 <article class="doc">
 <h1>Privacy and security</h1>
 <p class="lead">Wazza OS protects your computer by giving agents a computer of their own: the VM. Agents work there
-freely; what reaches your real computer (your files, your screen) goes through you.</p>
+freely. An agent can read your files. AI tools that run on your computer can't open the usual places for keys, saved passwords and the common browsers.
+Only you can let an agent change your files or use your screen.</p>
 
 <h2 id="what-runs-where">What runs where<a class="anchor" href="#what-runs-where" aria-label="Link to What runs where">#</a></h2>
 <div class="table-wrap"><table class="stack">
 <thead><tr><th>Where</th><th>What runs there</th><th>What it can reach</th></tr></thead>
 <tbody>
 <tr><td data-label="Where">The VM</td><td data-label="What runs there">The apps (GIMP, Chromium…), the Hermes agent, every agent's commands and file work</td><td data-label="What it can reach">The VM's own
-files and the Internet. Not your computer's files, not your screen.</td></tr>
+files and the Internet. An agent can also read your files, through Wazza OS. It can't see your screen.</td></tr>
 <tr><td data-label="Where">Your computer, inside Wazza OS's sandbox</td><td data-label="What runs there">The agent programs of some Chats (for example Claude Code
-and Codex), and the Computer Control Chat</td><td data-label="What it can reach">Their own folder (bubblewrap and Landlock), the Internet and Wazza OS.
-Not your other files; not services of your computer unless you turn on <a href="settings-chats.html#network-and-keys">Local services</a>.</td></tr>
+and Codex), and the Computer Control Chat</td><td data-label="What it can reach">The Internet and Wazza OS. They change files only in their own folder (bubblewrap and
+Landlock). They can read your files, but can't open the usual places for keys, saved passwords and the common browsers. They reach services of your
+computer only if you turn on <a href="settings-chats.html#network-and-keys">Local services</a>.</td></tr>
 <tr><td data-label="Where">Your computer</td><td data-label="What runs there">The Wazza OS window, the VM's engine, Wazza OS's own services</td><td data-label="What it can reach">Its own folders; it
 never changes your files (what it writes is always new files).</td></tr>
 <tr><td data-label="Where">The AI provider you chose</td><td data-label="What runs there">The model</td><td data-label="What it can reach">What the agent sends it: your messages, and the content the
@@ -103,7 +107,7 @@ agent reads or looks at to answer (files, pictures of an app). Its own policy ap
 
 <h2 id="agents-in-the-vm-work-without-asking">Agents in the VM work without asking<a class="anchor" href="#agents-in-the-vm-work-without-asking" aria-label="Link to Agents in the VM work without asking">#</a></h2>
 <p>A Chat's agent runs its commands and edits files in the VM without asking you each time: Wazza OS has no "ask
-mode". The VM is the protection: what an agent does there cannot touch your own computer's files. For mistakes inside
+mode". The VM is the protection: what an agent does there cannot change your own computer's files. For mistakes inside
 the VM, Wazza OS keeps the versions of files that get overwritten and a checkpoint of every file a Chat edits
 (<a href="files.html#versions-and-undo">Versions and undo</a>), and you can back up a whole VM
 (<a href="settings-vms.html#backups">Backups</a>).</p>
@@ -116,10 +120,11 @@ in your message ("show me the plan before you install anything"). What reaches y
 <thead><tr><th>When</th><th>What happens</th><th>Who decides</th></tr></thead>
 <tbody>
 <tr><td data-label="When">Files from your computer go into the VM (your paste, an agent's copy)</td><td data-label="What happens">By your rule in
-<a href="settings-files.html">Files &amp; sharing</a>: Allow (default), Ask, or Off. Attaching a file to a Chat is your
+<a href="settings-files.html">Files &amp; sharing</a>: Allow (default) or Off. Attaching a file to a Chat is your
 own pick in a file chooser.</td><td data-label="Who decides">You</td></tr>
-<tr><td data-label="When">Files from the VM go to your computer (your paste, an agent's upload)</td><td data-label="What happens">A question each time by default
-(Ask); they land in <code>Downloads/From the VM</code>, never over your files</td><td data-label="Who decides">You</td></tr>
+<tr><td data-label="When">Files from the VM go to your computer (your paste, an agent's upload)</td><td data-label="What happens">By your rule in
+<a href="settings-files.html">Files &amp; sharing</a>: Allow (default) or Off. An agent's copies also
+need <span class="ui">Let this chat edit my files</span>, a switch in its <a href="chats.html#chat-settings">Chat settings</a>. They land in <code>Downloads/From the VM</code>, never over your files</td><td data-label="Who decides">You</td></tr>
 <tr><td data-label="When">An agent wants to see or use your screen</td><td data-label="What happens">The <a href="computer-control.html">Computer Control</a> consent
 card, per tab, and again after every restart</td><td data-label="Who decides">Only your own click on Start</td></tr>
 <tr><td data-label="When">A sandboxed Chat on your computer wants to edit your files</td><td data-label="What happens"><span class="ui">Let this Chat edit my
@@ -157,7 +162,7 @@ learning › App journal</a>. To erase everything: <a href="settings-computer.ht
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="update.html" rel="prev"><span class="dir">← Previous</span>The Update page</a><a class="next" href="memory-cpu.html" rel="next"><span class="dir">Next →</span>Memory, CPU and disk</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
 <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#what-runs-where">What runs where</a></li><li class="lvl2"><a href="#agents-in-the-vm-work-without-asking">Agents in the VM work without asking</a></li><li class="lvl2"><a href="#where-wazza-os-asks-you">Where Wazza OS asks you</a></li><li class="lvl2"><a href="#keys-and-sign-ins">Keys and sign-ins</a></li><li class="lvl2"><a href="#what-leaves-your-computer">What leaves your computer</a></li></ul></aside>
 </div>

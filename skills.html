@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -79,7 +81,7 @@
 </nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">User guide</a></li><li>Work with agents</li><li aria-current="page">Skills, learning and personas</li></ol></nav>
-<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#where-skills-come-from">Where skills come from</a></li><li class="lvl2"><a href="#how-wazza-os-learns">How Wazza OS learns</a></li><li class="lvl2"><a href="#review-and-undo-what-was-learned">Review and undo what was learned</a></li><li class="lvl2"><a href="#edit-or-add-a-skill">Edit or add a skill</a></li><li class="lvl2"><a href="#personas">Personas</a></li><li class="lvl2"><a href="#from-the-command-line">From the command line</a></li></ul></details></div>
+<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#where-skills-come-from">Where skills come from</a></li><li class="lvl2"><a href="#how-wazza-os-learns">How Wazza OS learns</a></li><li class="lvl2"><a href="#review-and-undo-what-was-learned">Review and undo what was learned</a></li><li class="lvl2"><a href="#edit-or-add-a-skill">Edit or add a skill</a></li><li class="lvl2"><a href="#personas">Personas</a></li><li class="lvl2"><a href="#persona-and-skill-in-a-chat">/persona and /skill in a Chat</a></li><li class="lvl2"><a href="#from-the-command-line">From the command line</a></li></ul></details></div>
 <!-- TOP:END -->
 <article class="doc">
 <h1>Skills, learning and personas</h1>
@@ -102,9 +104,10 @@ improving them from what happens in your Chats.</p>
 Workspace, Word documents, architecture diagrams, arXiv papers, Airtable, Apple Notes)</td><td data-label="Where you see it"><a href="settings-skills.html#skills">Settings › Skills &amp; learning › Skills</a></td></tr>
 <tr><td data-label="Kind">App skills</td><td data-label="What it is">One per app: how its agent uses that app (its tools, its menus, its pitfalls)</td><td data-label="Where you see it">The app's
 <span class="ui">Edit app…</span> (right-click it in Apps)</td></tr>
-<tr><td data-label="Kind">The skill library</td><td data-label="What it is">310 specialist skills in 41 domains: 3D, film, video editing, motion, audio, design,
-game design and game engines, CAD and simulation, writing, office documents, spreadsheets, presentations, software
-(front end, back end, mobile, testing, security, DevOps, cloud), data and machine learning, growth…</td><td data-label="Where you see it">Agents search it when a task needs it; personas group them</td></tr>
+<tr><td data-label="Kind">The skill library</td><td data-label="What it is">566 specialist skills in 63 categories, each a method: its steps with their
+decisions, how to do it in Wazza OS, checks, pitfalls with their fixes, a worked example and its sources. From 3D, film,
+video, audio, design, games, CAD and software to accounting by country, finance, engineering, construction, law, health,
+education, research, sales, HR, logistics, agriculture, energy, the public sector and the trades</td><td data-label="Where you see it">Agents search it when a task needs it; personas group them</td></tr>
 <tr><td data-label="Kind">Learned skills and lessons</td><td data-label="What it is">What Wazza OS learned from your Chats: new skills, and lessons added to existing ones</td>
 <td data-label="Where you see it"><a href="settings-skills.html#learned-changes">Learned changes</a></td></tr>
 </tbody></table></div>
@@ -158,13 +161,41 @@ its notes in <a href="settings-skills.html#app-journal">App journal</a>.</p>
 <p>A persona is an agent role: a description of how it works and a group of skills it loads, for one kind of task. It
 learns from its own Chats: procedures and tool sequences that worked, pitfalls and their fixes, worked examples.</p>
 <ul>
-  <li><strong>Starter personas</strong>: 3D artist (Blender), video editor, image and vector designer, film director,
-  sound designer, motion designer, writer, game designer. They are yours to change.</li>
+  <li><strong>A persona for every profession</strong>: 259 shipped personas (creative work, software and
+  IT, data and AI, management, accounting and tax, finance and insurance, engineering, sales, support, HR, law and
+  marketing, health, education and research, buildings and design, logistics, agriculture, food and energy, media, the
+  public sector and commerce, security and the trades). Each says its specialty and its domain, what it asks first,
+  what it delivers, how it checks its work, when a licensed professional must sign, and its part in a crew.
+  They are yours to change.</li>
   <li><strong>Use one</strong>: in a Chat's model window › <span class="ui">Chat settings</span> ›
-  <span class="ui">Persona</span>; or ask a Chat to start an agent "as the film director".</li>
+  <span class="ui">Persona</span>, where a search field finds any of them; with
+  <code>/persona use</code> (below); or ask a Chat to start an agent "as the film director".</li>
+  <li><strong>Several at once</strong>: a Chat works as one persona and can load others beside it, within the limits of
+  Settings › Skills &amp; learning › <span class="ui">Personas</span> › <em>Loaded in a Chat at once</em> (by default 3
+  personas and 6 skills beyond theirs; 0: none). A persona or a skill is added or dropped at any point of a
+  conversation.</li>
   <li><strong>Make one</strong>: Settings › Skills &amp; learning › <span class="ui">Personas</span> › New persona: a
   name (its role), a description, when to use it, its skills (<a href="settings-skills.html#personas">every field</a>).</li>
 </ul>
+
+<h2 id="persona-and-skill-in-a-chat">/persona and /skill in a Chat<a class="anchor" href="#persona-and-skill-in-a-chat" aria-label="Link to /persona and /skill in a Chat">#</a></h2>
+<p>In every Chat, on every agent, Wazza OS adds its own commands to the list that <kbd>/</kbd> opens, marked
+<em>Wazza OS</em>. Wazza OS runs them itself: they are never sent to the agent as a message, and names complete as you
+type.</p>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td data-label="Command"><code>/persona</code>, <code>/persona list</code></td><td data-label="What it does">The personas this Chat has loaded, and the others</td></tr>
+<tr><td data-label="Command"><code>/persona use</code> <em>name</em></td><td data-label="What it does">This Chat works as that persona (its specialty, domain and skills)</td></tr>
+<tr><td data-label="Command"><code>/persona add</code> <em>name</em></td><td data-label="What it does">Loads another persona beside the one it works as</td></tr>
+<tr><td data-label="Command"><code>/persona drop</code> <em>name</em></td><td data-label="What it does">Unloads one of this Chat's personas</td></tr>
+<tr><td data-label="Command"><code>/skill</code></td><td data-label="What it does">The skills this Chat has loaded beyond its personas'</td></tr>
+<tr><td data-label="Command"><code>/skill add</code> <em>skill</em></td><td data-label="What it does">Loads a skill, by its id or words of its title</td></tr>
+<tr><td data-label="Command"><code>/skill remove</code> <em>skill</em></td><td data-label="What it does">Unloads one of this Chat's skills</td></tr>
+<tr><td data-label="Command"><code>/skill list</code> <em>words</em></td><td data-label="What it does">Finds skills by their words (with no words: what is loaded)</td></tr>
+</tbody></table></div>
+<p>Without a name, <code>/persona use</code>, <code>add</code> and <code>drop</code>, and <code>/skill add</code> and
+<code>remove</code>, show the list to pick from. A Chat's own MCP servers have the same kind of command: <a href="mcp.html#mcp-in-a-chat">/mcp</a>.</p>
 
 <h2 id="from-the-command-line">From the command line<a class="anchor" href="#from-the-command-line" aria-label="Link to From the command line">#</a></h2>
 <pre><code><span class="prompt">$ </span><span class="cmd">wazza --gui invoke modules_call packages skill_learned '{"action":"list"}'</span>
@@ -173,9 +204,9 @@ learns from its own Chats: procedures and tool sequences that worked, pitfalls a
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="voice.html" rel="prev"><span class="dir">← Previous</span>Voice: talk to your agents</a><a class="next" href="apps.html" rel="next"><span class="dir">Next →</span>Apps and tabs</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#where-skills-come-from">Where skills come from</a></li><li class="lvl2"><a href="#how-wazza-os-learns">How Wazza OS learns</a></li><li class="lvl2"><a href="#review-and-undo-what-was-learned">Review and undo what was learned</a></li><li class="lvl2"><a href="#edit-or-add-a-skill">Edit or add a skill</a></li><li class="lvl2"><a href="#personas">Personas</a></li><li class="lvl2"><a href="#from-the-command-line">From the command line</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#where-skills-come-from">Where skills come from</a></li><li class="lvl2"><a href="#how-wazza-os-learns">How Wazza OS learns</a></li><li class="lvl2"><a href="#review-and-undo-what-was-learned">Review and undo what was learned</a></li><li class="lvl2"><a href="#edit-or-add-a-skill">Edit or add a skill</a></li><li class="lvl2"><a href="#personas">Personas</a></li><li class="lvl2"><a href="#persona-and-skill-in-a-chat">/persona and /skill in a Chat</a></li><li class="lvl2"><a href="#from-the-command-line">From the command line</a></li></ul></aside>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/manual.js"></script>

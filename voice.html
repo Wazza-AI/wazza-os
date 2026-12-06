@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -79,13 +81,9 @@
 </nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">User guide</a></li><li>Work with agents</li><li aria-current="page">Voice: talk to your agents</li></ol></nav>
-<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#open-voice">Open Voice</a></li><li class="lvl2"><a href="#how-to-talk-to-wazza">How to talk to Wazza</a></li><li class="lvl2"><a href="#the-mic-button-in-a-chat">The mic button in a Chat</a></li><li class="lvl2"><a href="#ways-to-listen">Ways to listen</a></li><li class="lvl2"><a href="#when-it-heard-you">When it heard you</a></li><li class="lvl2"><a href="#interrupt-it-at-any-time">Interrupt it at any time</a></li><li class="lvl2"><a href="#read-aloud">Read aloud</a></li><li class="lvl2"><a href="#ask-wazza-to-do-things">Ask Wazza to do things</a></li><li class="lvl2"><a href="#the-audio-voice-settings">The Audio &amp; Voice settings</a></li><li class="lvl2"><a href="#your-microphone-and-your-privacy">Your microphone and your privacy</a></li><li class="lvl2"><a href="#the-first-time-the-voice-models">The first time: the voice models</a></li><li class="lvl2"><a href="#if-it-does-not-hear-you">If it does not hear you</a></li><li class="lvl2"><a href="#credits">Credits</a></li></ul></details></div>
+<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#open-voice">Open Voice</a></li><li class="lvl2"><a href="#how-to-talk-to-wazza">How to talk to Wazza</a></li><li class="lvl2"><a href="#the-mic-button-in-a-chat">The mic button in a Chat</a></li><li class="lvl2"><a href="#this-chats-voice">This Chat&#x27;s voice: the Voice tab of its model menu</a></li><li class="lvl2"><a href="#short-spoken-answers">Short spoken answers when you talk</a></li><li class="lvl2"><a href="#ways-to-listen">Ways to listen</a></li><li class="lvl2"><a href="#when-it-heard-you">When it heard you</a></li><li class="lvl2"><a href="#interrupt-it-at-any-time">Interrupt it at any time</a></li><li class="lvl2"><a href="#read-aloud">Read aloud</a></li><li class="lvl2"><a href="#ask-wazza-to-do-things">Ask Wazza to do things</a></li><li class="lvl2"><a href="#move-between-tabs-by-voice">Move between tabs by voice</a></li><li class="lvl2"><a href="#the-audio-voice-settings">The Audio &amp; Voice settings</a></li><li class="lvl2"><a href="#your-microphone-and-your-privacy">Your microphone and your privacy</a></li><li class="lvl2"><a href="#the-first-time-the-voice-models">The first time: the voice models</a></li><li class="lvl2"><a href="#if-it-does-not-hear-you">If it does not hear you</a></li><li class="lvl2"><a href="#credits">Credits</a></li></ul></details></div>
 <!-- TOP:END -->
 <article class="doc">
-<!-- PRE-STAGED by VOICE-DESIGN 2026-11-28 08:4x for AUDIT's one read (zk-a0 08:25), from AUDIT's draft of 01:2x
-     (audit/records/release-033/guide-voice-page-DRAFT.html), corrected against the code of the T4 and T4b trains.
-     A sentence under a ROW comment stays only if that row ships in the final build (checked against TF); a ROW marked
-     UNLANDED is not in any train yet. Every ROW comment is removed when the page lands (INT's mechanical check). -->
 <h1>Voice</h1>
 <p class="lead">Voice lets you talk to your agents and hear them answer. You speak, Wazza OS turns your words into text on
 this computer, the agent answers, and a voice reads the answer aloud. The conversation stays in the Chat, so you can read
@@ -100,9 +98,8 @@ it and type in it at any time. Voice understands and speaks English.</p>
 </div>
 
 <h2 id="open-voice">Open Voice<a class="anchor" href="#open-voice" aria-label="Link to Open Voice">#</a></h2>
-<!-- ROW: VOICE-M1 (the two apps), VOICE-M2 (the quick voice and the main Chat) -->
 <p>Open <span class="ui">Voice</span> from the Applications page, next to Chat. Its tab opens muted: tap the orb in
-the middle of the screen to start talking. Only your own tap or click starts it listening.</p>
+the middle of the screen to start talking.</p>
 <p>A quick voice answers you at once, and hands real work to the tab's main Chat, which keeps working while you talk.
 Pick the models with the <span class="ui">Model</span> button in the row at the bottom.</p>
 <p><span class="ui">Voice Computer Control</span>, next to Computer Control, is the same for an agent that uses your own
@@ -113,7 +110,6 @@ when I switch tabs</span> in its <span class="ui">Audio &amp; Voice</span> setti
 shows what the listening tab is doing.</p>
 
 <h2 id="how-to-talk-to-wazza">How to talk to Wazza<a class="anchor" href="#how-to-talk-to-wazza" aria-label="Link to How to talk to Wazza">#</a></h2>
-<!-- ROW: U138-U140, U143 (the owner's new screen, voice/orb-stage; its live record and its screenshot from RC2's deb) -->
 <ul>
 <li>Tap the orb in the middle of the screen to talk. The word under it says what Voice is doing:
 <span class="ui">Tap to talk</span>, <span class="ui">Listening</span>, <span class="ui">Thinking</span> or
@@ -124,21 +120,16 @@ or Space.</li>
 <li>The row at the bottom holds the rest: <span class="ui">Mute</span>, the listening mode, your microphone and speaker
 (tap them to pick others), the models, <span class="ui">Main</span> for the tab's main Chat and its agents,
 <span class="ui">Focus</span> and <span class="ui">Audio &amp; Voice</span>.</li>
-<!-- ROW: U144 (4) (the owner: a model change mid-session continues the session; HARNESS's retune + VOICE-DESIGN's trigger) -->
 <li>You can change a model while you talk: pick another one in the row's model choice, or ask your agent to use
 another. The next answer comes from the new model, and the conversation goes on.</li>
-<!-- ROW: U153 the acknowledgement (voice/ack-wired, RC3) -->
 <li>When an answer takes a moment, Wazza says a short word first, such as "One moment", so you know it heard you. It
 never says it over you, and never the same one twice in a row.</li>
-<!-- ROW: M17 the say-and-do timeline (voice/m17-timeline + HARNESS's voice.say actions, RC4-FINAL) -->
 <li>What Wazza says and what it shows happen together: when your agent says "here are your settings", the settings come
 up as it says it.</li>
-<!-- ROW: M21 (voice/m21-groups, RC4-FINAL) -->
 <li>The tabs your Voice tab's agents open sit beside it, in its tab group, as a Chat's agents do.</li>
 </ul>
 
 <h2 id="the-mic-button-in-a-chat">The mic button in a Chat<a class="anchor" href="#the-mic-button-in-a-chat" aria-label="Link to The mic button in a Chat">#</a></h2>
-<!-- ROW: VOICE-M1C (owner U130) -->
 <p>Every Chat has a mic button beside its message box.</p>
 <ul>
 <li>Click it once: it listens for one message, then sends it.</li>
@@ -147,85 +138,103 @@ up as it says it.</li>
 <li>Speak while it reads, and it stops reading.</li>
 </ul>
 
+<h2 id="this-chats-voice">This Chat's voice: the Voice tab of its model menu<a class="anchor" href="#this-chats-voice" aria-label="Link to This Chat&#x27;s voice: the Voice tab of its model menu">#</a></h2>
+<p>Every Chat's model window has a <span class="ui">Voice</span> tab, so a Chat's voice changes live, as a Voice tab's
+does:</p>
+<ul>
+<li><strong>This chat's voice</strong>: the voice, its speed and energy, the volume and the speaker's gain cap, and the
+mic's sensitivity. The volume changes at once, even in the middle of a reply; the voice and its speed take effect from
+the next reply.</li>
+<li><strong>Its mic</strong>: the mic button's gestures, and whether replies are read aloud.</li>
+</ul>
+<p>A Chat has no main Chat and no quick voice of its own, so those settings stay a Voice tab's.</p>
+
+<h2 id="short-spoken-answers">Short spoken answers when you talk<a class="anchor" href="#short-spoken-answers" aria-label="Link to Short spoken answers when you talk">#</a></h2>
+<p>While you talk to a Chat with its mic and hear its replies, the Chat loads a short speaking skill: brief answers,
+long ones only when you ask, and never Markdown or code read aloud. When you stop using the mic, the skill leaves the
+Chat's context.</p>
+
 <h2 id="ways-to-listen">Ways to listen<a class="anchor" href="#ways-to-listen" aria-label="Link to Ways to listen">#</a></h2>
-<!-- ROW: VOICE-M1 (the mode switch). Each mode's table row stays only with its own row's live record (AUDIT G5): if both
-     Push to talk and Hey Wazza leave, this section becomes the one sentence "Voice listens while its tab is shown and
-     unmuted: you just speak." -->
 <p>Choose how the tab listens with the switch on its voice bar:</p>
 <div class="table-wrap"><table class="stack">
 <thead><tr><th>Mode</th><th>The microphone</th><th>How you start talking</th></tr></thead>
 <tbody>
 <tr><td data-label="Mode"><span class="ui">Always listening</span></td><td data-label="The microphone">Open while the tab is shown and unmuted</td><td data-label="How you start talking">You speak</td></tr>
-<!-- ROW: VOICE-M15 (push to talk; no live record yet: this row leaves unless M15's row lands) -->
 <tr><td data-label="Mode"><span class="ui">Push to talk</span></td><td data-label="The microphone">Open only while you hold the key</td><td data-label="How you start talking">You hold the key while you speak</td></tr>
-<!-- ROW: VOICE-M13 {if the wake ships} (Hey Wazza; AUDIT 11:06: the app offers it only when voice status lists the wake
-     engine loaded; this row, and "hey wazza" in the keywords above, leave unless a wake model ships) -->
 <tr><td data-label="Mode"><span class="ui">Hey Wazza</span></td><td data-label="The microphone">Listening only for "Hey Wazza"</td><td data-label="How you start talking">You say "Hey Wazza"</td></tr>
 </tbody></table></div>
-<!-- ROW: VOICE-M13 {if the wake ships} (the owner's U136: an option the user turns on, off by default, with his note;
-     the app offers it only when voice status says wakeShipped) -->
 <p>Hey Wazza is off until you turn on <span class="ui">Wake word ("Hey Wazza")</span> in the tab's Audio &amp; Voice
 settings. It may not hear some voices in noisy rooms. The mic button and the talk key always work.</p>
-<!-- ROW: VOICE-M15 (the hold: voice/m15-hold b54ebd0f788b in RC3, its child half rc3-m15; the desktop key bdf0fa6163f8,
-     RC4-FINAL: the second paragraph leaves unless that line lands) -->
-<p>The talk key is <span class="ui">Ctrl+Alt+Space</span>. Hold it, or hold the mic button, and speak: Wazza listens
-while you hold it. A quick tap mutes or unmutes the tab. While Voice is listening, holding the talk key mutes it for as
-long as you hold it.</p>
-<p>To use the talk key while another app is in front, choose <span class="ui">Ctrl+Alt+Space</span> for
-<span class="ui">Talk key in every app</span> in Settings › Chats &amp; agents › Voice. It is off until you turn it on,
-and your desktop asks you once to allow it. If your desktop cannot offer it, the key works while Wazza OS is in
-front.</p>
+<p>The talk key is <span class="ui">Ctrl+Alt+Space</span> until you choose another. Hold it, or hold the mic button, and
+speak: Wazza listens while you hold it. A quick tap mutes or unmutes the tab. While Voice is listening, holding the talk
+key mutes it for as long as you hold it.</p>
+<p>To choose your own key, click <span class="ui">Talk key</span> in <span class="ui">Audio &amp; Voice</span>, or in
+Settings › Chats &amp; agents › Voice, and press the keys. It is one key for every Voice tab and every Chat. From then on
+it also works while another app is in front: your desktop asks you once to allow it. If your desktop cannot offer it, the
+key works while Wazza OS is in front.</p>
 
 <h2 id="when-it-heard-you">When it heard you<a class="anchor" href="#when-it-heard-you" aria-label="Link to When it heard you">#</a></h2>
-<!-- ROW: VOICE-M7 (the cue at the end of a turn); the merge window's wait only with VOICE-46A (T5) -->
 <p>When you finish speaking, a soft, short sound says that Voice heard you, and the orb pulses. It then waits a moment
 in case you go on: speak again within it and your words join the same message. Turn on <span class="ui">Wait for me
 (a longer pause before I answer)</span> if you often pause in the middle of a sentence.</p>
 
 <h2 id="interrupt-it-at-any-time">Interrupt it at any time<a class="anchor" href="#interrupt-it-at-any-time" aria-label="Link to Interrupt it at any time">#</a></h2>
-<!-- ROW: VOICE-M8 (pause first; owner U131, U132) + T5's listener. The owner's U136 (11-28 11:2x, option A): the barge-in
-     ships as it is, in his words; AUDIT records U132's gate (19/20) as shipped open by U136, still the target. -->
-<p>Talking over the voice stops it most of the time; the <span class="ui">Stop</span> button, a click on the orb and the
-talk key always stop it.</p>
-<!-- ROW: VOICE-M8 lock 2 (NoSelfVoice wired) AND U132's 30-min self-speech row (AUDIT G2): this paragraph stays only
-     with both -->
-<p>It does not take its own voice for yours: while it speaks, what the microphone hears can only stop it, never start a
-command.</p>
+<p>Start talking, and the voice pauses at once. If you say something, it stops; a short "stop", "wait" or "never
+mind" ends what it was saying. After a cough or an "mm-hmm", it goes on, on speakers or headphones. The
+<span class="ui">Stop</span> button, a click on the orb and the talk key always stop it.</p>
+<p>It does not take its own voice for yours, nor the sound of a video or music playing on your computer: Wazza OS takes
+both out of the microphone, on speakers too, so such a sound never starts a request and Voice still hears you over it.
+While it speaks, what the microphone hears can only pause or stop it; what you say next goes to your agent.</p>
 <p>A long answer stops after a short part with <em>There's more in the chat. Say 'keep reading'.</em> Read the rest in
 the Chat.</p>
 
-<!-- ROW: M18 read aloud (VOICE-BUILD voice/m18-read, IDLE-RAM idle-ram/m18-reader, HARNESS's voice.read, VOICE-DESIGN's
-     follow-along voice/m18-follow; RC4-FINAL): the section leaves unless the reader lands; its last sentence only with the
-     follow-along -->
 <h2 id="read-aloud">Read aloud<a class="anchor" href="#read-aloud" aria-label="Link to Read aloud">#</a></h2>
 <p>Ask Wazza to read a text to you, such as "Read me this page", and it reads it paragraph by paragraph, with a pause
 between paragraphs. Steer it by voice while it reads:</p>
 <ul>
-<li>"Wait" pauses, and "go on" goes on from where it stopped.</li>
+<li>"Wait" pauses, and "go on" goes on from where it stopped. So do "carry on", "continue", "keep reading" and "resume",
+also after you stopped it by talking over it.</li>
 <li>"Go back" or "repeat the last part" says the sentence before again.</li>
 <li>"Skip" goes to the next sentence, "skip this part" to the next paragraph, and "skip to the end" stops.</li>
 <li>"Say that again" reads it again from the start.</li>
 </ul>
 <p>The paragraph it reads shows in the Voice tab, with the sentence it says marked.</p>
 
-<!-- ROW: M19, M20, M23 (the Voice skill's lines over M17 and what exists, RC4-FINAL) and U162 (HARNESS's view rights,
-     VOICE-BUILD's u162-follow): each item leaves unless its row lands -->
 <h2 id="ask-wazza-to-do-things">Ask Wazza to do things<a class="anchor" href="#ask-wazza-to-do-things" aria-label="Link to Ask Wazza to do things">#</a></h2>
 <ul>
 <li>Give it a task by voice, such as "Build me a one-page website about cats". It does the work in the background and
 tells you how it goes.</li>
 <li>Say "Show me the website" and its tab comes up. The conversation goes on in the tab it shows you, and Voice listens
 there the way you chose.</li>
+<li>Talk to one of your agents by its name: say "Talk to Scout", and what you say next goes to that agent, even while
+it works (your words join what it is doing). "How is Scout going?" asks how it is doing, and "Back to Wazza" brings
+you back to Voice's main Chat.</li>
+<li>Change your mind as you speak, such as "Save it as walnut.txt, no wait, falcon.txt": only what you settle on is
+done.</li>
+<li>When Voice is not sure what it heard, it asks you again instead of guessing.</li>
 <li>Fix it by speaking: "Make the title blue".</li>
 <li>In Voice Computer Control, it says each step as it does it.</li>
 <li>Ask for a lesson with slides, such as "Teach me Pythagoras with slides": each slide comes up as Wazza starts to
 talk about it.</li>
 </ul>
 
+<h2 id="move-between-tabs-by-voice">Move between tabs by voice<a class="anchor" href="#move-between-tabs-by-voice" aria-label="Link to Move between tabs by voice">#</a></h2>
+<p>Say where you want to look, and Wazza shows it at once, with no wait for a model:</p>
+<ul>
+<li><em>Show me the Gmail tab</em>, or any tab by words of its title or its app.</li>
+<li><em>Show me the subagent working on the report</em>: the tab of the agent doing that piece.</li>
+<li><em>Go back</em>: the tab you looked at before.</li>
+<li><em>Show me the main</em>: the Voice tab you talk to, with its main Chat's conversation open.</li>
+</ul>
+<p>When several tabs fit your words, Wazza asks which one. After a spoken switch, the Voice tab keeps listening, so
+<em>go back</em> is heard, until you come back, say stop, or stay quiet for a while.</p>
+
 <h2 id="the-audio-voice-settings">The Audio &amp; Voice settings<a class="anchor" href="#the-audio-voice-settings" aria-label="Link to The Audio &amp; Voice settings">#</a></h2>
-<!-- ROW: VOICE-M12 (the sub-tab), VOICE-M5 (the voices and the speed) -->
 <p>Open <span class="ui">Audio &amp; Voice</span> on the voice bar. Each Voice tab keeps its own settings:</p>
 <ul>
+<li><span class="ui">Talk key</span>: the key you hold to talk, the same for every Voice tab and Chat.</li>
+<li><span class="ui">Speech accuracy</span>: Standard, or High, which hears more of what you say. High uses more processor
+and memory, and downloads 199 MB the first time.</li>
 <li><span class="ui">Voice</span>: Spencer or Fairy Godmother. <span class="ui">Speed</span>: from 0.75x to 2x.
 <span class="ui">Energy</span>: Calm, Normal or Lively. <span class="ui">Voice volume (dB)</span>.</li>
 <li><span class="ui">Register</span> (Polite, Formal, Casual) and <span class="ui">Answers</span> (Short, Normal,
@@ -234,12 +243,14 @@ Detailed): how the voice speaks to you.</li>
 (dB)</span>, <span class="ui">Automatic mic gain</span>, <span class="ui">Speaker gain cap (dB)</span>, and the two
 protections: <span class="ui">Protect the mic from clipping</span> and <span class="ui">Protect the speaker from
 distortion</span>.</li>
+<li><span class="ui">Your voice</span>: choose <span class="ui">Add a voice</span> and read five sentences aloud. Wazza then
+acts only on what recorded voices say, until you tick <span class="ui">Guest</span>.
+<span class="ui">Delete my voice data</span> removes every recorded voice.</li>
 <li>Live meters while the settings are shown: <span class="ui">Microphone level</span>, <span class="ui">Noise
 floor</span>, <span class="ui">Echo cancellation</span> and <span class="ui">Output level</span>.</li>
 </ul>
 
 <h2 id="your-microphone-and-your-privacy">Your microphone and your privacy<a class="anchor" href="#your-microphone-and-your-privacy" aria-label="Link to Your microphone and your privacy">#</a></h2>
-<!-- ROW: VOICE-M3 (the sealed program, the mute, the device rule) -->
 <ul>
 <li>Your voice is turned into text on this computer. Only that text goes to the Chat's model, the same as a message you
 type.</li>
@@ -249,27 +260,17 @@ program.</li>
 <li>The microphone you choose is the one it uses. With the system's default, it does not take a Bluetooth headset's
 microphone, so the headset keeps its sound quality; choose the headset's microphone to use it.</li>
 <li>It never changes your computer's sound settings.</li>
-<!-- ROW: U144 (3) (an agent tightens, never loosens; its delete of the voice data waits for the user's click) -->
-<li>Your agents can use Voice for you. They can read what it is doing, mute it, stop it speaking, say a line and change
-its settings, but only to make it listen less. Only you turn the microphone or listening on, use the talk key, record
-your voice for the speaker check, or let it listen more.</li>
-<!-- ROW: U162 (the owner 14:4x: HARNESS's view rights + VOICE-BUILD's u162-follow, RC4-FINAL) -->
-<li>Your agents work freely in the background, in their VM and through Wazza OS. They change what is on your screen
-(switch a tab, show a page) only when you ask them to by voice, for that request. How Voice listens (push to talk, always
-listening, Hey Wazza) stays the way you set it.</li>
-<li>If an agent asks to delete your voice data, the Voice app shows <span class="ui">An agent asks to delete your voice
-data</span> with <span class="ui">Delete</span> and <span class="ui">Keep</span>. Nothing is deleted until you click
-<span class="ui">Delete</span>.</li>
+<li>Your agents can use Voice for you. They can see what it is doing (never the words you said), mute or unmute it, stop
+it speaking, say a line, and change its settings and how it listens. They can't record your voice for the speaker
+check or delete your voice data: you do both in <span class="ui">Audio &amp; Voice</span>, under
+<span class="ui">Your voice</span>. You can also delete it in Settings › Chats &amp; agents › Voice.</li>
+<li>Your agents can also change what is on your screen, such as showing a tab or a page.</li>
 </ul>
 
 <h2 id="the-first-time-the-voice-models">The first time: the voice models<a class="anchor" href="#the-first-time-the-voice-models" aria-label="Link to The first time: the voice models">#</a></h2>
-<!-- ROW: VOICE-M16 / RS-22/23 (the downloader): ships only with BENCH's FETCH fix (T5) and TF's release row for both an
-     in-app update from 0.3.1 and a fresh install (AUDIT C4); a size only from the release's measured download -->
 <p>The first time you open Voice, it downloads its speech models from their own official sources and checks each file
 before use. Nothing is downloaded from Wazza, and Voice needs no account. If the disk is too full, Voice says so before
 it starts, with the room it needs.</p>
-<!-- ROW: RS-22/23 (VOICE-DESIGN's, in TF: the administrator's folder first, file by file; the resume; the Cancel; a crash
-     while the listening models load, named with its Check and download again) -->
 <p>An administrator can give every user of the computer the voice models: place them in
 <code>/var/lib/wazza/voice-models</code>, or in the folder the voice policy, <code>/etc/wazza/policy.d/voice.json</code>,
 names as <code>modelFolder</code>. Voice takes each file there that belongs to root alone and matches its expected
@@ -280,37 +281,32 @@ a download and leaves nothing behind. If Voice stops while it loads its listenin
 <span class="ui">Check and download again</span>: every file is checked again, and what differs is downloaded again.</p>
 
 <h2 id="if-it-does-not-hear-you">If it does not hear you<a class="anchor" href="#if-it-does-not-hear-you" aria-label="Link to If it does not hear you">#</a></h2>
-<!-- ROW: VOICE-M3 (the supervisor's notices), VOICE-M4 (the front end) -->
 <ul>
 <li><b>"No sound from the microphone"</b>: the microphone is open but sends nothing. Check that it is not muted on the
 device or in your desktop's sound settings, and that the right microphone is chosen in
 <span class="ui">Audio &amp; Voice</span>.</li>
 <li><b>"Voice restarted"</b>: the voice program stopped and started again; your conversation is still in the Chat.</li>
-<!-- ROW: VOICE-M4 (the profiles). AUDIT G4: a profile chosen while the microphone is open reaches the gate only when
-     it opens again (child/service.rs front_config at open_mic): "then mute and unmute" stays until VOICE-BUILD's fix is
-     in TF; with it, cut those four words -->
 <li><b>A noisy room</b>: set <span class="ui">Mic sensitivity</span> to Strict, then mute and unmute, so only speech
 close to the microphone is taken.</li>
 </ul>
 
 <h2 id="credits">Credits<a class="anchor" href="#credits" aria-label="Link to Credits">#</a></h2>
-<!-- ROW: VOICE-M14 (the speaker check; zk-a0 10:2x; AUDIT 10:25, ONE DEFINITION: WeSpeaker's docs/pretrained.md: "The
-     pretrained model in WeNet follows the license of it's corresponding dataset ... the pretrained model on VoxCeleb follows
-     Creative Commons Attribution 4.0 International License": the weights are CC BY 4.0, the Hugging Face card's apache-2.0
-     tag does not hold for them; the pin's licence field and speaker.rs say the same). This section stays only with M14's
-     row in the final build, its pin in voice_model_pins.json -->
 <p>The speaker check uses the CAM++ speaker model by WeSpeaker
 (<a href="https://huggingface.co/Wespeaker/wespeaker-voxceleb-campplus">wespeaker-voxceleb-campplus</a>), trained on the
 <a href="https://www.robots.ox.ac.uk/~vgg/data/voxceleb/">VoxCeleb</a> dataset. As WeSpeaker's
 <a href="https://github.com/wenet-e2e/wespeaker/blob/master/docs/pretrained.md">notes on its pretrained models</a> say, the
 model follows its dataset's licence: <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0
 (CC BY 4.0)</a>.</p>
+<p>The echo canceller is <a href="https://github.com/localai-org/LocalVQE">LocalVQE</a> by the LocalAI team, under the
+<a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. Its model was trained on the openly licensed
+recordings of Microsoft's <a href="https://github.com/microsoft/DNS-Challenge">DNS Challenge</a> and
+<a href="https://github.com/microsoft/AEC-Challenge">AEC Challenge</a>.</p>
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="computer-control.html" rel="prev"><span class="dir">← Previous</span>Computer Control</a><a class="next" href="skills.html" rel="next"><span class="dir">Next →</span>Skills, learning and personas</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#open-voice">Open Voice</a></li><li class="lvl2"><a href="#how-to-talk-to-wazza">How to talk to Wazza</a></li><li class="lvl2"><a href="#the-mic-button-in-a-chat">The mic button in a Chat</a></li><li class="lvl2"><a href="#ways-to-listen">Ways to listen</a></li><li class="lvl2"><a href="#when-it-heard-you">When it heard you</a></li><li class="lvl2"><a href="#interrupt-it-at-any-time">Interrupt it at any time</a></li><li class="lvl2"><a href="#read-aloud">Read aloud</a></li><li class="lvl2"><a href="#ask-wazza-to-do-things">Ask Wazza to do things</a></li><li class="lvl2"><a href="#the-audio-voice-settings">The Audio &amp; Voice settings</a></li><li class="lvl2"><a href="#your-microphone-and-your-privacy">Your microphone and your privacy</a></li><li class="lvl2"><a href="#the-first-time-the-voice-models">The first time: the voice models</a></li><li class="lvl2"><a href="#if-it-does-not-hear-you">If it does not hear you</a></li><li class="lvl2"><a href="#credits">Credits</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#open-voice">Open Voice</a></li><li class="lvl2"><a href="#how-to-talk-to-wazza">How to talk to Wazza</a></li><li class="lvl2"><a href="#the-mic-button-in-a-chat">The mic button in a Chat</a></li><li class="lvl2"><a href="#this-chats-voice">This Chat&#x27;s voice: the Voice tab of its model menu</a></li><li class="lvl2"><a href="#short-spoken-answers">Short spoken answers when you talk</a></li><li class="lvl2"><a href="#ways-to-listen">Ways to listen</a></li><li class="lvl2"><a href="#when-it-heard-you">When it heard you</a></li><li class="lvl2"><a href="#interrupt-it-at-any-time">Interrupt it at any time</a></li><li class="lvl2"><a href="#read-aloud">Read aloud</a></li><li class="lvl2"><a href="#ask-wazza-to-do-things">Ask Wazza to do things</a></li><li class="lvl2"><a href="#move-between-tabs-by-voice">Move between tabs by voice</a></li><li class="lvl2"><a href="#the-audio-voice-settings">The Audio &amp; Voice settings</a></li><li class="lvl2"><a href="#your-microphone-and-your-privacy">Your microphone and your privacy</a></li><li class="lvl2"><a href="#the-first-time-the-voice-models">The first time: the voice models</a></li><li class="lvl2"><a href="#if-it-does-not-hear-you">If it does not hear you</a></li><li class="lvl2"><a href="#credits">Credits</a></li></ul></aside>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/manual.js"></script>

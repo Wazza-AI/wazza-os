@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -163,7 +165,7 @@ in those apps.</td></tr>
 <tr><td>Delete notes</td><td><span class="ui">Delete today</span> deletes today's notes; <span class="ui">Delete all…</span>
 deletes every note (it asks you to confirm).</td></tr>
 </tbody></table></div>
-<p>The journal is yours alone: no Chat reads it or can pause it.</p>
+<p>An agent on your computer can read these notes, pause them or delete them.</p>
 
 <h2 id="skills">Skills<a class="anchor" href="#skills" aria-label="Link to Skills">#</a></h2>
 <figure class="shot">
@@ -187,10 +189,14 @@ app's skill</a>).</p>
 </figure>
 <p>A persona is an agent role: a description of how it works and a group of skills it loads. A Chat picks one in its
 model window (<span class="ui">Chat settings</span> › <span class="ui">Persona</span>), or an agent works as one; each
-persona learns from the Chats that work as it.</p>
+persona learns from the Chats that work as it. Wazza OS ships 259 of them.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Control</th><th>What it does</th></tr></thead>
 <tbody>
+<tr><td>Loaded in a Chat at once</td><td>How many personas a Chat holds loaded (by default 3, at most 6) and how many skills
+beyond theirs (by default 6, at most 16); 0: none. A Chat's agent and the <code>/persona</code> and <code>/skill</code>
+commands load and drop them within these numbers (<a href="skills.html#persona-and-skill-in-a-chat">/persona and /skill
+in a Chat</a>); a load past a limit is refused, in words, until one is dropped.</td></tr>
 <tr><td>New persona</td><td>Name (its role, for example "Release notes writer"), Description (who it is and how it
 works), When to use it (optional), skills (search the skill library or type a skill id, then
 <span class="ui">Add skill</span>), then <span class="ui">Create persona</span>.</td></tr>
@@ -202,7 +208,7 @@ version, which <span class="ui">Undo</span> in Learned changes can take back).</
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="settings-chats.html" rel="prev"><span class="dir">← Previous</span>Chats &amp; agents</a><a class="next" href="settings-files.html" rel="next"><span class="dir">Next →</span>Files &amp; sharing</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
 <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#learning">Learning</a></li><li class="lvl2"><a href="#how-often">How often</a></li><li class="lvl2"><a href="#learned-changes">Learned changes</a></li><li class="lvl2"><a href="#app-journal">App journal</a></li><li class="lvl2"><a href="#skills">Skills</a></li><li class="lvl2"><a href="#personas">Personas</a></li></ul></aside>
 </div>

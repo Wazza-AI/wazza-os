@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html" aria-current="page">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -79,7 +81,7 @@
 </nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">User guide</a></li><li>Work with agents</li><li aria-current="page">Chats, agents and models</li></ol></nav>
-<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#open-a-chat">Open a Chat</a></li><li class="lvl2"><a href="#write-to-the-agent">Write to the agent</a></li><li class="lvl3"><a href="#add-files">Add files</a></li><li class="lvl3"><a href="#mention-a-file-or-an-app">Mention a file or an app</a></li><li class="lvl3"><a href="#slash-commands">Slash commands</a></li><li class="lvl2"><a href="#follow-the-agents-work">Follow the agent&#x27;s work</a></li><li class="lvl2"><a href="#choose-the-agent-and-the-model">Choose the agent and the model</a></li><li class="lvl3"><a href="#the-agents">The agents</a></li><li class="lvl2"><a href="#compact-a-long-chat">Compact a long Chat</a></li><li class="lvl2"><a href="#chat-settings">Chat settings</a></li><li class="lvl2"><a href="#what-an-agent-can-do">What an agent can do</a></li><li class="lvl2"><a href="#from-the-command-line">From the command line</a></li></ul></details></div>
+<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#open-a-chat">Open a Chat</a></li><li class="lvl2"><a href="#write-to-the-agent">Write to the agent</a></li><li class="lvl3"><a href="#add-files">Add files</a></li><li class="lvl3"><a href="#mention-a-file-or-an-app">Mention a file or an app</a></li><li class="lvl3"><a href="#slash-commands">Slash commands</a></li><li class="lvl2"><a href="#follow-the-agents-work">Follow the agent&#x27;s work</a></li><li class="lvl2"><a href="#long-goals">Long goals</a></li><li class="lvl2"><a href="#choose-the-agent-and-the-model">Choose the agent and the model</a></li><li class="lvl3"><a href="#the-agents">The agents</a></li><li class="lvl2"><a href="#compact-a-long-chat">Compact a long Chat</a></li><li class="lvl2"><a href="#chat-settings">Chat settings</a></li><li class="lvl2"><a href="#what-an-agent-can-do">What an agent can do</a></li><li class="lvl2"><a href="#from-the-command-line">From the command line</a></li></ul></details></div>
 <!-- TOP:END -->
 <article class="doc">
 <h1>Chats, agents and models</h1>
@@ -149,6 +151,10 @@ VM shares with Wazza OS (<a href="files.html">Files and sharing</a>).</p>
 <code>/help</code> (list the commands), <code>/model</code> (show or switch the model), <code>/tools</code> (list its tools),
 <code>/context</code> (message counts), <code>/reset</code> (clear the conversation), <code>/compress</code> (sum up the
 conversation to save room), and more down the list.</p>
+<p>Wazza OS adds its own commands to every agent's list, marked <em>Wazza OS</em>: <code>/persona</code> and
+<code>/skill</code> load and drop personas and skills (<a href="skills.html#persona-and-skill-in-a-chat">/persona and
+/skill in a Chat</a>), and <code>/mcp</code> adds or removes this Chat's own MCP servers
+(<a href="mcp.html#mcp-in-a-chat">/mcp</a>).</p>
 
 <h2 id="follow-the-agents-work">Follow the agent's work<a class="anchor" href="#follow-the-agents-work" aria-label="Link to Follow the agent&#x27;s work">#</a></h2>
 <figure class="shot half">
@@ -180,10 +186,20 @@ conversation to save room), and more down the list.</p>
 </ol>
 <ul>
   <li><strong>Stop</strong>: the send button while the agent works. It stops the turn; the Chat says <em>Stopped.</em></li>
-  <li><strong>Write while it works</strong>: what you send then waits in a queue and goes when the turn ends.</li>
+  <li><strong>Write while it works</strong>: with Hermes and Claude Code, what you send joins the work at its next step. With
+  the other agents it waits in a queue and goes when the turn ends.</li>
   <li><strong>The tab name</strong> becomes your first message, so you find the Chat again in the tab strip and in History.</li>
   <li><strong>The context meter</strong> (<em>2% context</em>, bottom right) shows how full the model's memory of
   this Chat is (<a href="#compact-a-long-chat">Compact a long Chat</a>).</li>
+</ul>
+
+<h2 id="long-goals">Long goals<a class="anchor" href="#long-goals" aria-label="Link to Long goals">#</a></h2>
+<p>A long request becomes a goal: the agent keeps working, turn after turn, until it is done, until the time or money
+you named is used up, or until you stop it.</p>
+<ul>
+<li>A goal starts with its plan and goes through its parts one after another. Between turns you read <em>Go on.</em></li>
+<li>What you write or say into a running turn reaches its goal, on every AI tool.</li>
+<li>Say or type "stop working", "cancel" or "stop everything" to end a goal and its agents.</li>
 </ul>
 
 <h2 id="choose-the-agent-and-the-model">Choose the agent and the model<a class="anchor" href="#choose-the-agent-and-the-model" aria-label="Link to Choose the agent and the model">#</a></h2>
@@ -229,7 +245,7 @@ conversation to save room), and more down the list.</p>
 <tbody>
 <tr><td data-label="Agent">Hermes</td><td data-label="What it is">Nous Research's open agent, Wazza OS's default. Runs in the VM, works with any model.</td>
 <td data-label="What it needs">A model: an API key, a plan login that reaches it, a custom API, or a Wazza OS account.</td></tr>
-<tr><td data-label="Agent">Prime Agent</td><td data-label="What it is">Wazza OS's own agent, built in; works with any model.</td><td data-label="What it needs">The same.</td></tr>
+<tr><td data-label="Agent">Prime Agent</td><td data-label="What it is">Prime Intellect's agent, built in; works with any model.</td><td data-label="What it needs">The same.</td></tr>
 <tr><td data-label="Agent">Claude Code</td><td data-label="What it is">Anthropic's coding agent.</td><td data-label="What it needs">Your Claude plan (Log in with Claude), or any model through Wazza OS's gateway.</td></tr>
 <tr><td data-label="Agent">Codex</td><td data-label="What it is">OpenAI's coding agent.</td><td data-label="What it needs">Your ChatGPT plan (Log in with ChatGPT), or any model through the gateway.</td></tr>
 <tr><td data-label="Agent">Antigravity</td><td data-label="What it is">Google's agent. Installed the first time you pick it (<em>not installed</em> until then).</td><td data-label="What it needs">Your Google account plan (Log in with Google).</td></tr>
@@ -249,8 +265,8 @@ Chat uses (<em>25.7k of 1.1M tokens</em>), and:</p>
   <li><span class="ui">New chat from a summary</span>: a new Chat that starts from a summary of this one.</li>
   <li><span class="ui">Compact at … tokens</span> › <span class="ui">Set</span>: compact by itself at that size. Without
   it: Hermes at 50 % of the window, Claude Code by its own rule, about 23k under the window it runs its model in (the
-  model's own, which Wazza OS tells it), Codex and Prime Agent at 80k tokens at most, and an agent on its own plan by its
-  own rule.</li>
+  model's own, which Wazza OS tells it), Codex and Prime Agent at 80k tokens at most (higher when what they always carry
+  needs the room), and an agent on its own plan by its own rule.</li>
   <li><strong>Use in this chat</strong>: tokens in and out, cache hits, speed, answers, and who pays. Claude Code and
   Codex do not report tokens: for them the numbers are Wazza OS's estimate, marked <em>estimated</em>.</li>
 </ul>
@@ -264,6 +280,8 @@ Chat uses (<em>25.7k of 1.1M tokens</em>), and:</p>
 <tbody>
 <tr><td>Learning in this chat (default: on)</td><td>What this Chat teaches can become a skill (<a href="skills.html#how-wazza-os-learns">How Wazza OS learns</a>). Turn it off for a private or throwaway Chat.</td></tr>
 <tr><td>Learn from this chat now</td><td><span class="ui">Learn</span> reviews this Chat now instead of waiting.</td></tr>
+<tr><td>Let this chat edit my files (default: off)</td><td>Lets the agent put files on your computer. An agent that runs on your computer, not
+in a VM, can then change any of your files. You confirm it first, and it is off again when Wazza OS restarts.</td></tr>
 <tr><td>Persona</td><td>None, or a persona (3D artist (Blender), Film director…): its skills load in this Chat, and the
 persona learns from it (<a href="skills.html#personas">Personas</a>).</td></tr>
 </tbody></table></div>
@@ -301,8 +319,8 @@ persona learns from it (<a href="skills.html#personas">Personas</a>).</td></tr>
   <li>Reach your own computer only as you allow: it can find and read your files (below your home folder), copy
   them into its VM and put its results on your computer (<a href="files-move.html#a-chat-in-a-vm-tab">its file
   tools</a>). These copies follow your rules in
-  <a href="settings-files.html#between-this-computer-and-vms">Settings › Files &amp; sharing</a> (into the VM: allowed
-  by default; out of it: Wazza OS asks you), and seeing or using your screen needs
+  <a href="settings-files.html#between-this-computer-and-vms">Settings › Files &amp; sharing</a> (allowed by
+  default; to your computer only with <span class="ui">Let this chat edit my files</span> on in its <a href="#chat-settings">Chat settings</a>), and seeing or using your screen needs
   <a href="computer-control.html">Computer Control</a>.</li>
 </ul>
 
@@ -313,10 +331,10 @@ persona learns from it (<a href="skills.html#personas">Personas</a>).</td></tr>
 <p>Reading a Chat, setting the default model, the queued messages: <a href="cli.html#chats">The command line › Chats</a>.</p>
 </article>
 <!-- BOTTOM:BEGIN -->
-<nav class="pager" aria-label="Previous and next page"><a class="prev" href="whats-new.html" rel="prev"><span class="dir">← Previous</span>What&#x27;s new in 0.3.3</a><a class="next" href="parallel-tabs.html" rel="next"><span class="dir">Next →</span>Several agents at once</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="whats-new.html" rel="prev"><span class="dir">← Previous</span>What&#x27;s new</a><a class="next" href="parallel-tabs.html" rel="next"><span class="dir">Next →</span>Several agents at once</a></nav>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#open-a-chat">Open a Chat</a></li><li class="lvl2"><a href="#write-to-the-agent">Write to the agent</a></li><li class="lvl3"><a href="#add-files">Add files</a></li><li class="lvl3"><a href="#mention-a-file-or-an-app">Mention a file or an app</a></li><li class="lvl3"><a href="#slash-commands">Slash commands</a></li><li class="lvl2"><a href="#follow-the-agents-work">Follow the agent&#x27;s work</a></li><li class="lvl2"><a href="#choose-the-agent-and-the-model">Choose the agent and the model</a></li><li class="lvl3"><a href="#the-agents">The agents</a></li><li class="lvl2"><a href="#compact-a-long-chat">Compact a long Chat</a></li><li class="lvl2"><a href="#chat-settings">Chat settings</a></li><li class="lvl2"><a href="#what-an-agent-can-do">What an agent can do</a></li><li class="lvl2"><a href="#from-the-command-line">From the command line</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#open-a-chat">Open a Chat</a></li><li class="lvl2"><a href="#write-to-the-agent">Write to the agent</a></li><li class="lvl3"><a href="#add-files">Add files</a></li><li class="lvl3"><a href="#mention-a-file-or-an-app">Mention a file or an app</a></li><li class="lvl3"><a href="#slash-commands">Slash commands</a></li><li class="lvl2"><a href="#follow-the-agents-work">Follow the agent&#x27;s work</a></li><li class="lvl2"><a href="#long-goals">Long goals</a></li><li class="lvl2"><a href="#choose-the-agent-and-the-model">Choose the agent and the model</a></li><li class="lvl3"><a href="#the-agents">The agents</a></li><li class="lvl2"><a href="#compact-a-long-chat">Compact a long Chat</a></li><li class="lvl2"><a href="#chat-settings">Chat settings</a></li><li class="lvl2"><a href="#what-an-agent-can-do">What an agent can do</a></li><li class="lvl2"><a href="#from-the-command-line">From the command line</a></li></ul></aside>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/manual.js"></script>

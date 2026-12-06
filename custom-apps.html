@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html" aria-current="page">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -165,7 +167,7 @@ otherwise only the Chat of a tab where the app is open gets them.</p>
 <tr><td data-label="Field">Executable name (in the guest)</td><td data-label="Rules">Required; a plain program name: letters, digits, <code>_</code> and <code>-</code>, up to 64</td>
 <td data-label="What it is">The program Wazza OS looks for to know the app is installed, for example <code>krita</code>.</td></tr>
 <tr><td data-label="Field">Install script</td><td data-label="Rules">Required; up to 8192 characters</td><td data-label="What it is">Shell commands that install the app. They run
-as the administrator (root) inside the VM, never on your computer, and only after your approval.</td></tr>
+as the administrator (root) inside the VM, never on your computer.</td></tr>
 <tr><td data-label="Field">Launch script</td><td data-label="Rules">Required; up to 4096 characters</td><td data-label="What it is">Starts the app, as the VM's user. Keep the app
 in the foreground: start it with <code>exec</code>, do not send it to the background. It gets the variables
 <code>WAZZA_APP_OWNER</code> and <code>WAZZA_APP_ID</code>.</td></tr>
@@ -186,7 +188,7 @@ the agent of this app's tabs reads first (its menus, its shortcuts, what to avoi
 later in Edit app.</td></tr>
 <tr><td data-label="Field">Optional MCP stdio server</td><td data-label="Rules">Off by default</td><td data-label="What it is">Turns on the three fields below: the app's own tools
 for agents (see <a href="#give-your-app-tools">below</a>).</td></tr>
-<tr><td data-label="Field">MCP install script</td><td data-label="Rules">Optional; up to 8192 bytes</td><td data-label="What it is">Installs the tools' server (root, in the VM, after approval).</td></tr>
+<tr><td data-label="Field">MCP install script</td><td data-label="Rules">Optional; up to 8192 bytes</td><td data-label="What it is">Installs the tools' server (root, in the VM).</td></tr>
 <tr><td data-label="Field">MCP executable</td><td data-label="Rules">Required with MCP; a full path in the VM starting with <code>/</code>, up to 512 bytes</td><td data-label="What it is">The server's program.</td></tr>
 <tr><td data-label="Field">MCP arguments</td><td data-label="Rules">A JSON list of up to 32 strings; default <code>[]</code></td><td data-label="What it is">The words given to the server.</td></tr>
 </tbody></table></div>
@@ -331,7 +333,7 @@ changes</a> lists every change with its Undo.</p>
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="gpu-apps.html" rel="prev"><span class="dir">← Previous</span>Desktop apps and the GPU</a><a class="next" href="files.html" rel="next"><span class="dir">Next →</span>Files and sharing</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
 <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#two-ways-to-add-an-app">Two ways to add an app</a></li><li class="lvl2"><a href="#apps-you-install-with-apt-yourself">Apps you install with apt yourself</a></li><li class="lvl2"><a href="#ask-a-chat-to-add-an-app">Ask a Chat to add an app</a></li><li class="lvl2"><a href="#fill-the-form">Fill the form</a></li><li class="lvl3"><a href="#example-xterm">Example: XTerm</a></li><li class="lvl2"><a href="#apps-that-keep-one-copy">Apps that keep one copy of themselves</a></li><li class="lvl3"><a href="#a-second-copy-on-a-bus-of-its-own">A second copy on a bus of its own</a></li><li class="lvl2"><a href="#give-your-app-tools">Give your app tools</a></li><li class="lvl2"><a href="#edit-an-app">Edit an app</a></li><li class="lvl2"><a href="#edit-an-apps-skill">Edit an app&#x27;s skill</a></li><li class="lvl2"><a href="#remove-an-app-you-added">Remove an app you added</a></li><li class="lvl2"><a href="#from-the-command-line">From the command line</a></li></ul></aside>
 </div>

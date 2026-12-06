@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -79,7 +81,7 @@
 </nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">User guide</a></li><li>Connect and automate</li><li aria-current="page">The Wazza OS MCP</li></ol></nav>
-<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#how-it-works">How it works</a></li><li class="lvl2"><a href="#the-tools-a-chat-gets">The tools a Chat gets</a></li><li class="lvl2"><a href="#the-rules-the-tools-follow">The rules the tools follow</a></li><li class="lvl2"><a href="#connect-an-agent-from-outside">Connect an agent from outside Wazza OS</a></li><li class="lvl3"><a href="#good-to-know">Good to know</a></li><li class="lvl3"><a href="#hermes-and-prime-agent">Hermes and Prime Agent</a></li><li class="lvl3"><a href="#what-the-agent-does">What the agent does</a></li><li class="lvl3"><a href="#what-stays-yours">What stays yours</a></li></ul></details></div>
+<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#how-it-works">How it works</a></li><li class="lvl2"><a href="#the-tools-a-chat-gets">The tools a Chat gets</a></li><li class="lvl2"><a href="#the-rules-the-tools-follow">The rules the tools follow</a></li><li class="lvl2"><a href="#mcp-in-a-chat">/mcp: a Chat&#x27;s own MCP servers</a></li><li class="lvl2"><a href="#connect-an-agent-from-outside">Connect an agent from outside Wazza OS</a></li><li class="lvl3"><a href="#good-to-know">Good to know</a></li><li class="lvl3"><a href="#hermes-and-prime-agent">Hermes and Prime Agent</a></li><li class="lvl3"><a href="#what-the-agent-does">What the agent does</a></li><li class="lvl3"><a href="#what-stays-yours">What stays yours</a></li></ul></details></div>
 <!-- TOP:END -->
 <article class="doc">
 <h1>The Wazza OS MCP</h1>
@@ -106,7 +108,7 @@ its agent is Hermes, Prime Agent, Claude Code, Codex or Antigravity, is connecte
 <div class="table-wrap"><table class="stack">
 <thead><tr><th>Family</th><th>What the agent can do</th><th>Ask, for example</th></tr></thead>
 <tbody>
-<tr><td data-label="Family">Tabs and apps</td><td data-label="What the agent can do">Open apps in new tabs, read the tabs, close the tabs it opened; install and uninstall
+<tr><td data-label="Family">Tabs and apps</td><td data-label="What the agent can do">Open apps in new tabs, read the tabs, close tabs; install and uninstall
 apps; add apps with a recipe (<a href="custom-apps.html">Add your own apps</a>)</td><td data-label="Ask, for example">"Open Inkscape and draw a logo"</td></tr>
 <tr><td data-label="Family">The app's own tools</td><td data-label="What the agent can do">In a tab where an app is open, that app's tools: GIMP has 40 (new image, layers,
 filters, text, export…), and Blender, ONLYOFFICE, Chromium and others have theirs</td><td data-label="Ask, for example">"Make the image 1920 pixels wide"</td></tr>
@@ -117,15 +119,14 @@ folder (search, read, copy into the VM, upload results to <code>Downloads/From t
 <a href="settings-files.html">Files &amp; sharing</a> rules: <a href="files-move.html#agents">Move files › Agents</a>);
 company folders (read only)</td>
 <td data-label="Ask, for example">"Find my latest invoice PDF and copy it into the VM"</td></tr>
-<tr><td data-label="Family">Other agents</td><td data-label="What the agent can do">Start helper agents, visible in their own tabs or hidden; write to the Chat of another
+<tr><td data-label="Family">Other agents</td><td data-label="What the agent can do">Start helper agents, each in a tab you can see; write to the Chat of another
 tab you opened and read its answer (<a href="parallel-tabs.html">Several agents at once</a>)</td>
 <td data-label="Ask, for example">"Have a Chromium agent collect the prices while you write the table"</td></tr>
 <tr><td data-label="Family">Skills</td><td data-label="What the agent can do">Search and read skills, learn from this Chat, list and undo what was learned, use personas
 (<a href="skills.html">Skills</a>)</td><td data-label="Ask, for example">"Learn from this chat now"</td></tr>
 <tr><td data-label="Family">VMs and backups</td><td data-label="What the agent can do">Read the VMs and their backups, look inside a backup
-file, and make a new VM from a backup (started if you ask); replacing a VM's disk with a backup needs your
-<span class="ui">Allow</span> each time, and its card says what goes: the VM's disk, apps and files, and its data disk
-too when the backup holds one (<a href="settings-vms.html#backups">Backups</a>)</td>
+file, make a new VM from a backup (started if you ask), or, when you ask for it, replace a VM's disk with a backup for good:
+its apps and files go too, and its data disk when the backup holds one (<a href="settings-vms.html#backups">Backups</a>)</td>
 <td data-label="Ask, for example">"Make a new VM from yesterday's backup of vm-2 and start it"</td></tr>
 <tr><td data-label="Family">Wazza OS itself</td><td data-label="What the agent can do">Notifications, the VM's memory and what it has for heavy work, the computer check, the
 setup state, Wazza OS account tools</td><td data-label="Ask, for example">"How much memory can the VM use now?"</td></tr>
@@ -134,8 +135,8 @@ setup state, Wazza OS account tools</td><td data-label="Ask, for example">"How m
 
 <h2 id="the-rules-the-tools-follow">The rules the tools follow<a class="anchor" href="#the-rules-the-tools-follow" aria-label="Link to The rules the tools follow">#</a></h2>
 <ul>
-  <li><strong>Your view never changes.</strong> A tab an agent opens opens in the background, with a badge; the tab you
-  are looking at is never closed or moved.</li>
+  <li><strong>New tabs open in the background</strong>, with a badge. An agent can also show you a tab or a page, and it
+  can close tabs, the one you are looking at too. It never closes the tab of the Chat that started it.</li>
   <li><strong>Inside the VM, agents do not ask.</strong> Commands, installs and steps in apps run at once
   (<a href="privacy-security.html#where-wazza-os-asks-you">Where Wazza OS asks you</a>).</li>
   <li><strong>Some things only you can do.</strong> Starting <a href="computer-control.html">Computer Control</a>,
@@ -143,6 +144,21 @@ setup state, Wazza OS account tools</td><td data-label="Ask, for example">"How m
   loosening the file-copy rules need your own click: an agent asking for them is refused, and tells you.</li>
   <li><strong>Each Chat works in its VM.</strong> A Chat acts on the tabs of its own VM (it opens an app in another
   VM only when asked to); only the Computer Control Chat can look at your computer's screen.</li>
+</ul>
+
+<h2 id="mcp-in-a-chat">/mcp: a Chat's own MCP servers<a class="anchor" href="#mcp-in-a-chat" aria-label="Link to /mcp: a Chat&#x27;s own MCP servers">#</a></h2>
+<p>Besides Wazza OS's own tools, one Chat can get an MCP server of its own, in the middle of a conversation: the Chat
+takes it with your next message. If Wazza OS says that nothing was sent, send the message again.</p>
+<ul>
+  <li><code>/mcp add</code> <em>id</em> <em>[NAME=value …]</em> <em>command</em> <em>[args …]</em>: a program the VM runs,
+  with its environment variables first. For example <code>/mcp add notes npx -y @modelcontextprotocol/server-memory</code>.
+  <code>/mcp add {…}</code> takes a whole definition (id, command, args).</li>
+  <li>An HTTP server runs through a bridge in the VM: <code>/mcp add</code> <em>id</em> <code>npx -y mcp-remote</code>
+  <em>its address</em>.</li>
+  <li><code>/mcp remove</code> <em>id</em> takes one away; <code>/mcp</code> or <code>/mcp list</code> shows this Chat's
+  servers. In Claude Code, its own bare <code>/mcp</code> stays Claude Code's: use <code>/mcp list</code>.</li>
+  <li><strong>Always in the VM.</strong> A Chat's servers run in the VM, as every Chat's do: a program or a path of your
+  computer is refused, in words (checked live).</li>
 </ul>
 
 <h2 id="connect-an-agent-from-outside">Connect an agent from outside Wazza OS<a class="anchor" href="#connect-an-agent-from-outside" aria-label="Link to Connect an agent from outside Wazza OS">#</a></h2>
@@ -258,9 +274,9 @@ under <code>env</code> too.</p>
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="files-move.html" rel="prev"><span class="dir">← Previous</span>Move files</a><a class="next" href="mcp-tools.html" rel="next"><span class="dir">Next →</span>Every MCP tool</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#how-it-works">How it works</a></li><li class="lvl2"><a href="#the-tools-a-chat-gets">The tools a Chat gets</a></li><li class="lvl2"><a href="#the-rules-the-tools-follow">The rules the tools follow</a></li><li class="lvl2"><a href="#connect-an-agent-from-outside">Connect an agent from outside Wazza OS</a></li><li class="lvl3"><a href="#good-to-know">Good to know</a></li><li class="lvl3"><a href="#hermes-and-prime-agent">Hermes and Prime Agent</a></li><li class="lvl3"><a href="#what-the-agent-does">What the agent does</a></li><li class="lvl3"><a href="#what-stays-yours">What stays yours</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#how-it-works">How it works</a></li><li class="lvl2"><a href="#the-tools-a-chat-gets">The tools a Chat gets</a></li><li class="lvl2"><a href="#the-rules-the-tools-follow">The rules the tools follow</a></li><li class="lvl2"><a href="#mcp-in-a-chat">/mcp: a Chat&#x27;s own MCP servers</a></li><li class="lvl2"><a href="#connect-an-agent-from-outside">Connect an agent from outside Wazza OS</a></li><li class="lvl3"><a href="#good-to-know">Good to know</a></li><li class="lvl3"><a href="#hermes-and-prime-agent">Hermes and Prime Agent</a></li><li class="lvl3"><a href="#what-the-agent-does">What the agent does</a></li><li class="lvl3"><a href="#what-stays-yours">What stays yours</a></li></ul></aside>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/manual.js"></script>

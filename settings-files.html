@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settings › Files &amp; sharing · Wazza OS manual</title>
-<meta name="description" content="Every option of Settings › Files & sharing in Wazza OS: copying files between your computer and a VM (Ask, Allow, Off) and company folders (SFTP, FTPS, SMB).">
-<meta name="keywords" content="settings, files, sharing, copy paste files, clipboard, from the vm, downloads, ask allow off, company folders, sftp, ftps, smb, nas, file server">
+<meta name="description" content="Every option of Settings › Files & sharing in Wazza OS: copying files between your computer and a VM (Allow or Off) and company folders (SFTP, FTPS, SMB).">
+<meta name="keywords" content="settings, files, sharing, copy paste files, clipboard, from the vm, downloads, allow, off, stop copying files, company folders, sftp, ftps, smb, nas, file server">
 <!-- HEAD:BEGIN -->
 <link rel="canonical" href="https://os-guide.wazza.ai/settings-files.html">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -33,11 +33,12 @@
 <li><a href="install.html">Install, update, remove</a></li>
 <li><a href="first-start.html">The first start</a></li>
 <li><a href="window.html">Getting around</a></li>
-<li><a href="whats-new.html">What&#x27;s new in 0.3.3</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
 <li><a href="chats.html">Chats, agents and models</a></li>
 <li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
 <li><a href="signin.html">Sign in, plans and API keys</a></li>
 <li><a href="drive.html">Drive: agents on screen</a></li>
 <li><a href="computer-control.html">Computer Control</a></li>
@@ -46,6 +47,7 @@
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
 <li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
 <li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
 <li><a href="custom-apps.html">Add your own apps</a></li>
 <li><a href="files.html">Files and sharing</a></li>
@@ -79,7 +81,7 @@
 </nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">User guide</a></li><li>Settings</li><li aria-current="page">Files &amp; sharing</li></ol></nav>
-<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#between-this-computer-and-vms">Between this computer and VMs</a></li><li class="lvl2"><a href="#company-folders">Company folders</a></li><li class="lvl3"><a href="#add-a-company-folder">Add a company folder</a></li></ul></details></div>
+<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#between-this-computer-and-vms">Between this computer and VMs</a></li><li class="lvl3"><a href="#switch-file-copying-off">Switch file copying off</a></li><li class="lvl2"><a href="#company-folders">Company folders</a></li><li class="lvl3"><a href="#add-a-company-folder">Add a company folder</a></li></ul></details></div>
 <!-- TOP:END -->
 <article class="doc">
 <h1>Settings › Files &amp; sharing</h1>
@@ -88,35 +90,42 @@ servers your Chats may read.</p>
 <p>How to move files in practice (drag and drop, copy and paste, the Explorer, agents): <a href="files-move.html">Move files</a>.</p>
 
 <h2 id="between-this-computer-and-vms">Between this computer and VMs<a class="anchor" href="#between-this-computer-and-vms" aria-label="Link to Between this computer and VMs">#</a></h2>
-<figure class="shot">
-  <div class="shot-frame"><img src="img/settings-files-1.webp" width="1215" height="370" alt="Between this computer and VMs tab: From this computer to a VM Ask Allow Off with Allow selected; From a VM to this computer Ask Allow Off with Ask selected"></div>
-  <figcaption>Settings › Files &amp; sharing › Between this computer and VMs, with the defaults.</figcaption>
-</figure>
+<p>Files are copied both ways without a question. You can <a href="#switch-file-copying-off">switch either way off</a>.</p>
+<p>If you had set copying files to "Ask", it now works as "Allow". You can turn it off in Settings.</p>
 <div class="table-wrap"><table class="stack">
 <thead><tr><th>Option</th><th>Values</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td data-label="Option">From this computer to a VM</td><td data-label="Values">Ask, <strong>Allow</strong> (default), Off</td><td data-label="What it does">Files you copy on your
+<tr><td data-label="Option">From this computer to a VM</td><td data-label="Values"><strong>Allow</strong> (default), Off</td><td data-label="What it does">Files you copy on your
 computer (in your file manager) and paste in an app of a VM (its Files, for instance), and an agent's copies into a
-VM. Allow: they are copied when you paste, or at once for an agent. Ask: Wazza OS asks you each time (a notice with
-<span class="ui">Allow</span>). Off: no files are copied this way (text still is).</td></tr>
-<tr><td data-label="Option">From a VM to this computer</td><td data-label="Values">Ask (default), Allow, Off</td><td data-label="What it does">An agent's copies to your computer
-(into <code>Downloads/From the VM</code> by default, as new files, never over one of yours). Ask: Wazza OS asks you
-each time (default). Allow: without asking. Off: nothing leaves a VM, your own copies in its apps and your drags out of
-it included. Your own copy in a VM's app (<kbd>Ctrl</kbd>+<kbd>C</kbd>) never asks.</td></tr>
+VM. Allow: they are copied when you paste, or at once for an agent. Off: no files are copied this way (text still
+is).</td></tr>
+<tr><td data-label="Option">From a VM to this computer</td><td data-label="Values"><strong>Allow</strong> (default), Off</td><td data-label="What it does">Files you copy in an
+app of a VM (<kbd>Ctrl</kbd>+<kbd>C</kbd>) and paste on your computer, and an agent's copies to your computer (into
+<code>Downloads/From the VM</code> by default, as new files, never over one of yours). Allow: they are copied. An agent's
+copies also need <span class="ui">Let this chat edit my files</span>, a switch in its <a href="chats.html#chat-settings">Chat settings</a>. Off: nothing leaves a VM, your own copies in
+its apps and your drags out of it included.</td></tr>
 <tr><td data-label="Option">Chats in VMs you are not viewing can copy files</td><td data-label="Values">A switch, <strong>on</strong> (default)</td><td data-label="What it does">The
 Chats of a VM Wazza OS does not show now (a tab's Chat in vm-2 while you look at vm-1) may copy
-files too: into their VM, out of it, from it into another VM. Each copy still follows the two rules above: Off refuses
-it, Ask shows a notice that names the Chat's VM (<em>vm-2's Chat asks to copy 1 item from this computer into
-vm-2?</em>) with <span class="ui">Allow</span>, Allow copies. Off: only the Chats of the VM you are viewing copy files;
-the others answer that the setting is off. Searching and reading your computer's files always stays with the Chats of
+files too: into their VM, out of it, from it into another VM. Each copy still follows the two rules above. Off: only
+the Chats of the VM you are viewing copy files; the others answer that the setting is off. Searching and reading your computer's files always stays with the Chats of
 the VM you are viewing.</td></tr>
 </tbody></table></div>
-<p>Only you turn these rules looser (here, or with your own <code>wazza --gui clipboard files</code>: <code>--to-vm</code>,
-<code>--to-computer</code> and <code>--background-chats on|off</code>); an agent can only make them
-stricter. These rules are about files. Copied <em>text</em> goes both ways between your computer and the VM in every
+<p>These rules are about files. Copied <em>text</em> goes both ways between your computer and the VM in every
 case. Your own drag and drop and the Explorer's Copy, Paste and Download need no allowing: your gesture is the
 consent. Every way to move files, and what each rule covers: <a href="files-move.html#what-the-file-copy-settings-cover">Move
 files</a>.</p>
+
+<h3 id="switch-file-copying-off">Switch file copying off<a class="anchor" href="#switch-file-copying-off" aria-label="Link to Switch file copying off">#</a></h3>
+<ol class="steps">
+  <li><p>Open <span class="ui">Settings</span> › <span class="ui">Files &amp; sharing</span> ›
+  <span class="ui">Between this computer and VMs</span>.</p></li>
+  <li><p>Choose <span class="ui">Off</span> for <span class="ui">From this computer to a VM</span>, for
+  <span class="ui">From a VM to this computer</span>, or for both.</p></li>
+</ol>
+<p>Or on the command line: <code>wazza --gui clipboard files --to-vm off --to-computer off</code>.</p>
+<p>This stops copying only: agents can still read your files.</p>
+<p>To switch it on again, choose <span class="ui">Allow</span> in the same place. Only you can do that: an agent can only
+switch copying off.</p>
 
 <h2 id="company-folders">Company folders<a class="anchor" href="#company-folders" aria-label="Link to Company folders">#</a></h2>
 <figure class="shot">
@@ -155,9 +164,9 @@ their own login); without a team, the folders you add are your own.</p>
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="settings-skills.html" rel="prev"><span class="dir">← Previous</span>Skills &amp; learning</a><a class="next" href="settings-sync.html" rel="next"><span class="dir">Next →</span>Sync &amp; team</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.3 (build 9bdcac0e0650) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#between-this-computer-and-vms">Between this computer and VMs</a></li><li class="lvl2"><a href="#company-folders">Company folders</a></li><li class="lvl3"><a href="#add-a-company-folder">Add a company folder</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#between-this-computer-and-vms">Between this computer and VMs</a></li><li class="lvl3"><a href="#switch-file-copying-off">Switch file copying off</a></li><li class="lvl2"><a href="#company-folders">Company folders</a></li><li class="lvl3"><a href="#add-a-company-folder">Add a company folder</a></li></ul></aside>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/manual.js"></script>

@@ -287,6 +287,9 @@ td .def { display: inline-block; margin-top: 2px; color: var(--faint); font-size
 .danger::before { content: "!"; background: var(--bad); color: #fff; }
 .note > :last-child, .tip > :last-child, .warn > :last-child, .danger > :last-child { margin-bottom: 0; }
 .callout-title { display: block; font-weight: 600; margin-bottom: 2px; }
+/* A claim of the next release's draft that waits for its live check (the program item that proves it). */
+.pending { display: inline-block; margin: 0 2px; padding: 0 6px; border-radius: 999px; font-size: 12px;
+  line-height: 18px; white-space: nowrap; background: var(--amber-bg); color: var(--amber-ink); }
 
 /* ---------- steps with numbered callouts on screenshots ---------- */
 ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 var(--space-5); }
