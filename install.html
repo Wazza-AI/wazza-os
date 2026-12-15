@@ -164,7 +164,7 @@ line beside it, in a terminal, in the folder you downloaded it to.</p>
 <tr><td data-label="Your system">Windows 11 (x64)</td><td data-label="Download"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-0.3.5+git.z1797325001.6606381269b4-setup.exe">wazza-os-0.3.5+git.z1797325001.6606381269b4-setup.exe</a> (1.9 GB)<br>SHA-256 <code>e4a7643ce8f73606935ad6688a482e017237e4f6f319e75235a49ec2db16204f</code></td><td data-label="Install">run it (<a href="#windows-11">On Windows 11</a>)</td></tr>
 </tbody></table></div>
 <p>To check a download, run <code>sha256sum</code> on the file (on Windows, <code>Get-FileHash</code> in PowerShell): it prints the SHA-256 shown here.</p>
-<p>Wazza OS in Docker comes as 12 images, one file each: all 12 run on Linux, and the two processor container images
+<p>Wazza OS in Docker comes as 12 images, on Docker Hub (<code>docker pull</code>) and as one file each (<code>docker load</code>): all 12 run on Linux, and the two processor container images
 also on Windows 11 and a Mac (<a href="docker.html">In Docker</a>). To use Wazza OS from your phone, your tablet, another computer or a browser, every install carries the web
 Remote Control app, and the Wazza OS Remote Control app is there for Windows, macOS, Linux, Android, iPhone and iPad:
 <a href="remote-control.html">Remote Control</a>.</p>
@@ -490,7 +490,7 @@ backup</a>).</p>
 Linux</a>): an AppImage, by downloading the new file and replacing the old one; a Snap, by installing the new
 <code>.snap</code> file with the same command; a Flatpak, by building the new version's manifest the same way; Nix and
 Homebrew, as their sections say. On Windows, run the new version's setup program
-(<a href="#windows-11">On Windows 11</a>). A Docker image updates by the new image file (<a href="docker.html">In
+(<a href="#windows-11">On Windows 11</a>). A Docker image updates by pulling it again from Docker Hub, or by the new image file (<a href="docker.html#stop-update-remove">In
 Docker</a>).</p>
 <div class="danger"><span class="callout-title">Never uninstall to update</span>
 <p>Never uninstall to update: removing the package deletes your Wazza OS data. To update, or to go back to an older

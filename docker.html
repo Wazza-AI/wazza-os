@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wazza OS in Docker · Wazza OS manual</title>
-<meta name="description" content="Run Wazza OS in Docker: the 12 images and their downloads (CPU, AMD or NVIDIA graphics; your screen or its own virtual screen; a classic container or a microVM), loading and starting them on Linux, Windows 11 and macOS, the Mac and Windows setup, sound and microphone, pairing with Remote Control, the MCP, stopping, updating and removing.">
-<meta name="keywords" content="docker, container, image, docker load, download, tar, docker desktop, wsl, wslg, windows, mac, macos, xquartz, pulseaudio, microvm, wazza-krun, headless, gui, gpu, amd, intel, nvidia, nvidia container toolkit, kvm, start line, run line, sound, microphone, volume, wazza-home, WazzaOS-Docker, remote control, pair, mcp, update, remove">
+<meta name="description" content="Run Wazza OS in Docker: the 12 images on Docker Hub and as downloads (CPU, AMD or NVIDIA graphics; your screen or its own virtual screen; a classic container or a microVM), pulling or loading and starting them on Linux, Windows 11 and macOS, the Mac and Windows setup, sound and microphone, pairing with Remote Control, the MCP, stopping, updating and removing.">
+<meta name="keywords" content="docker, container, image, docker hub, docker pull, daniel0wazza/wazza-os, tag, docker load, download, tar, docker desktop, wsl, wslg, windows, mac, macos, xquartz, pulseaudio, microvm, wazza-krun, headless, gui, gpu, amd, intel, nvidia, nvidia container toolkit, kvm, start line, run line, sound, microphone, volume, wazza-home, WazzaOS-Docker, remote control, pair, mcp, update, remove">
 <!-- HEAD:BEGIN -->
 <link rel="canonical" href="https://os-guide.wazza.ai/docker.html">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -83,7 +83,7 @@
 </nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">User guide</a></li><li>Connect and automate</li><li aria-current="page">In Docker</li></ol></nav>
-<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#choose-an-image">Choose an image</a></li><li class="lvl2"><a href="#what-the-computer-needs">What the computer needs</a></li><li class="lvl2"><a href="#run-it">Load and start it</a></li><li class="lvl3"><a href="#start-on-linux">Linux (any image)</a></li><li class="lvl3"><a href="#start-on-windows-11">Windows 11 (cpu-container-gui or cpu-container-headless)</a></li><li class="lvl3"><a href="#start-on-a-mac">Mac (cpu-container-gui or cpu-container-headless)</a></li><li class="lvl3"><a href="#what-the-start-line-does">What the start line does, and why</a></li><li class="lvl2"><a href="#on-a-mac">On a Mac</a></li><li class="lvl2"><a href="#on-windows">On Windows</a></li><li class="lvl2"><a href="#sound-and-microphone">Sound and microphone</a></li><li class="lvl2"><a href="#use-it">Use it</a></li><li class="lvl2"><a href="#stop-update-remove">Stop, update, remove</a></li><li class="lvl2"><a href="#when-something-is-wrong">When something is wrong</a></li></ul></details></div>
+<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#choose-an-image">Choose an image</a></li><li class="lvl2"><a href="#what-the-computer-needs">What the computer needs</a></li><li class="lvl2"><a href="#run-it">Pull or load it, then start it</a></li><li class="lvl3"><a href="#start-on-linux">Linux (any image)</a></li><li class="lvl3"><a href="#start-on-windows-11">Windows 11 (cpu-container-gui or cpu-container-headless)</a></li><li class="lvl3"><a href="#start-on-a-mac">Mac (cpu-container-gui or cpu-container-headless)</a></li><li class="lvl3"><a href="#what-the-start-line-does">What the start line does, and why</a></li><li class="lvl2"><a href="#on-a-mac">On a Mac</a></li><li class="lvl2"><a href="#on-windows">On Windows</a></li><li class="lvl2"><a href="#sound-and-microphone">Sound and microphone</a></li><li class="lvl2"><a href="#use-it">Use it</a></li><li class="lvl2"><a href="#stop-update-remove">Stop, update, remove</a></li><li class="lvl2"><a href="#when-something-is-wrong">When something is wrong</a></li></ul></details></div>
 <!-- TOP:END -->
 <article class="doc">
 <h1>Wazza OS in Docker</h1>
@@ -91,18 +91,21 @@
 container, for 64-bit Intel or AMD computers. A <em>gui</em> image shows Wazza OS's window on your screen (Linux, Windows 11
 with Docker Desktop, a Mac with Docker Desktop); a <em>headless</em> image brings its own <a href="cli-server.html">virtual
 screen</a> for a server, and you open it with <a href="remote-control.html">Wazza OS Remote Control</a> or drive it with
-<a href="cli.html">the command line</a>.</p>
+<a href="cli.html">the command line</a>. Take an image from Docker Hub with <code>docker pull</code>, or download it as one
+file and load it with <code>docker load</code>; then run the start line the image carries.</p>
 
 <div class="facts">
   <div class="fact"><b>What</b><span>Wazza OS in a container image, one per graphics and screen</span></div>
   <div class="fact"><b>Why</b><span>One command on any computer with Docker; a server or a cloud machine</span></div>
   <div class="fact"><b>Who</b><span>Admins, developers, teams</span></div>
-  <div class="fact"><b>Where</b><span>One file per image: <code>docker load</code>, then the start line it carries</span></div>
+  <div class="fact"><b>Where</b><span>Docker Hub (<code>docker pull</code>) or one file per image (<code>docker load</code>), then the start line it carries</span></div>
 </div>
 
 <h2 id="choose-an-image">Choose an image<a class="anchor" href="#choose-an-image" aria-label="Link to Choose an image">#</a></h2>
-<p>Each image is one file of about 1.9 GB that holds that image alone, so you download only the one you need. Click an
-image's name below to download its file,
+<p>Each image is on <a href="https://hub.docker.com/r/daniel0wazza/wazza-os">Docker Hub</a> as
+<code>daniel0wazza/wazza-os:&lt;image&gt;</code>, with the image's name from the table below (for example
+<code>daniel0wazza/wazza-os:cpu-container-gui</code>). Each image is also one file of about 1.9 GB that holds that image
+alone, so you download only the one you need: click an image's name below to download its file,
 <code>wazza-os-docker-&lt;image&gt;_0.3.5+git.z1797325001.6606381269b4_amd64.tar</code>. The name says what the image is:</p>
 <ul>
   <li>the graphics: <code>cpu</code> (the processor, no graphics card needed), <code>amd</code> (the computer's AMD or Intel
@@ -151,29 +154,42 @@ Wazza OS Remote Control app, driving Wazza OS on a Linux or cloud computer.</td>
   <li><strong>Graphics cards:</strong> the NVIDIA images need the NVIDIA driver and the NVIDIA Container Toolkit; the AMD
   images need AMD or Intel graphics (<code>/dev/dri</code>).</li>
   <li><strong>Memory:</strong> the start line lets the container use up to 10 GB (8 GB on a Mac).</li>
-  <li><strong>Disk:</strong> each file is about 1.9 GB to download.</li>
+  <li><strong>Disk:</strong> each image is about 1.8 to 1.9 GB to download, from Docker Hub or as a file.</li>
 </ul>
 <p>Inside the container, the check tells what is there and what is missing, in the words of the place it runs:</p>
 <pre><code><span class="prompt">$ </span><span class="cmd">docker exec -u wazza wazza wazza-os --check</span></code></pre>
 
-<h2 id="run-it">Load and start it<a class="anchor" href="#run-it" aria-label="Link to Load and start it">#</a></h2>
+<h2 id="run-it">Pull or load it, then start it<a class="anchor" href="#run-it" aria-label="Link to Pull or load it, then start it">#</a></h2>
 <p>Every image carries its own start line for Linux. Only <code>cpu-container-gui</code> and
 <code>cpu-container-headless</code> also carry the start lines for Windows and Mac. The other 10 images have no Windows
-line, and their Mac line only says why the image cannot run on a Mac and which image to take instead. Download the image's
-file, then run these two lines
-in the folder that holds it, with the image's name (for example <code>cpu-container-gui</code>) in place of
-<code>&lt;image&gt;</code>.</p>
+line, and their Mac line only says why the image cannot run on a Mac and which image to take instead.</p>
+<p>Take the image from Docker Hub or from its downloaded file, then run its start line: two lines either way, with the
+image's name (for example <code>cpu-container-gui</code>) in place of <code>&lt;image&gt;</code>. On Docker Hub,
+<code>daniel0wazza/wazza-os:&lt;image&gt;</code> is always the newest Wazza OS of that image, and
+<code>daniel0wazza/wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt;</code> is exactly Wazza OS 0.3.5.</p>
 <h3 id="start-on-linux">Linux (any image)<a class="anchor" href="#start-on-linux" aria-label="Link to Linux (any image)">#</a></h3>
+<p>From Docker Hub:</p>
+<pre><code><span class="prompt">$ </span><span class="cmd">docker pull daniel0wazza/wazza-os:&lt;image&gt;</span>
+<span class="prompt">$ </span><span class="cmd">sh -c "$(docker inspect --format '{{index .Config.Labels "app.wazza.run.linux"}}' daniel0wazza/wazza-os:&lt;image&gt;)"</span></code></pre>
+<p>From the downloaded file, in the folder that holds it:</p>
 <pre><code><span class="prompt">$ </span><span class="cmd">docker load -i wazza-os-docker-&lt;image&gt;_0.3.5+git.z1797325001.6606381269b4_amd64.tar</span>
 <span class="prompt">$ </span><span class="cmd">sh -c "$(docker inspect --format '{{index .Config.Labels "app.wazza.run.linux"}}' wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt;)"</span></code></pre>
 <p>On Linux, every image needs <code>/dev/kvm</code> (virtualization turned on). The NVIDIA images also need the NVIDIA
 Container Toolkit.</p>
 <h3 id="start-on-windows-11">Windows 11 (cpu-container-gui or cpu-container-headless)<a class="anchor" href="#start-on-windows-11" aria-label="Link to Windows 11 (cpu-container-gui or cpu-container-headless)">#</a></h3>
-<p>With Docker Desktop and WSL 2, in PowerShell:</p>
+<p>In PowerShell, with Docker Desktop (WSL 2) running. From Docker Hub:</p>
+<pre><code><span class="prompt">PS&gt; </span><span class="cmd">docker pull daniel0wazza/wazza-os:&lt;image&gt;</span>
+<span class="prompt">PS&gt; </span><span class="cmd">(docker inspect daniel0wazza/wazza-os:&lt;image&gt; | ConvertFrom-Json).Config.Labels.'app.wazza.run.windows' | Invoke-Expression</span></code></pre>
+<p>From the downloaded file, in the folder that holds it:</p>
 <pre><code><span class="prompt">PS&gt; </span><span class="cmd">docker load -i wazza-os-docker-&lt;image&gt;_0.3.5+git.z1797325001.6606381269b4_amd64.tar</span>
 <span class="prompt">PS&gt; </span><span class="cmd">(docker inspect wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt; | ConvertFrom-Json).Config.Labels.'app.wazza.run.windows' | Invoke-Expression</span></code></pre>
 <h3 id="start-on-a-mac">Mac (cpu-container-gui or cpu-container-headless)<a class="anchor" href="#start-on-a-mac" aria-label="Link to Mac (cpu-container-gui or cpu-container-headless)">#</a></h3>
-<p>With Docker Desktop, in Terminal. For the <code>gui</code> window, open XQuartz first (see <a href="#on-a-mac">On a Mac</a>).</p>
+<p>In Terminal, with Docker Desktop running. For the <code>gui</code> window, open XQuartz first (see
+<a href="#on-a-mac">On a Mac</a>). From Docker Hub (<code>--platform linux/amd64</code> takes the amd64 image, which Docker
+Desktop runs on Apple silicon too):</p>
+<pre><code><span class="prompt">$ </span><span class="cmd">docker pull --platform linux/amd64 daniel0wazza/wazza-os:&lt;image&gt;</span>
+<span class="prompt">$ </span><span class="cmd">sh -c "$(docker inspect --format '{{index .Config.Labels "app.wazza.run.macos"}}' daniel0wazza/wazza-os:&lt;image&gt;)"</span></code></pre>
+<p>From the downloaded file, in the folder that holds it:</p>
 <pre><code><span class="prompt">$ </span><span class="cmd">docker load -i wazza-os-docker-&lt;image&gt;_0.3.5+git.z1797325001.6606381269b4_amd64.tar</span>
 <span class="prompt">$ </span><span class="cmd">sh -c "$(docker inspect --format '{{index .Config.Labels "app.wazza.run.macos"}}' wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt;)"</span></code></pre>
 <p>A <code>gui</code> image's window opens on the screen when the start line runs. The <code>headless</code> images have no
@@ -181,8 +197,8 @@ window of their own: open them with Wazza OS Remote Control (see <a href="#use-i
 
 <h3 id="what-the-start-line-does">What the start line does, and why<a class="anchor" href="#what-the-start-line-does" aria-label="Link to What the start line does, and why">#</a></h3>
 <ul>
-<li>Wazza OS runs as <b>you</b> (<code>WAZZA_UID</code>, <code>WAZZA_GID</code>): its files in the container's home are
-yours, in the folder <code>WazzaOS-Docker</code> of your home. A headless image keeps its home in the Docker volume
+<li>A <code>gui</code> line on Linux runs Wazza OS as <b>you</b> (<code>WAZZA_UID</code>, <code>WAZZA_GID</code>): its files in the container's home are
+yours, in the folder <code>WazzaOS-Docker</code> of your home. A headless image runs it as the image's own user (uid 1000), keeps its home in the Docker volume
 <code>wazza-home</code> instead, and starts again with Docker (<code>--restart unless-stopped</code>).</li>
 <li>Your display (<code>DISPLAY</code>, the X socket folder read-only, your X authority file) and your sound server's
 folder, for the window, the sound and the microphone.</li>
@@ -190,9 +206,13 @@ folder, for the window, the sound and the microphone.</li>
 (<code>/dev/dri/renderD*</code>), an NVIDIA image the NVIDIA device: CDI <code>nvidia.com/gpu=all</code> where the engine resolves it (Docker 28.2 or later, Podman), else <code>--gpus all</code>, which every Docker since 19.03 takes from the NVIDIA Container Toolkit. The CDI way brings the driver's whole graphics part (EGL with its GBM platform, Vulkan). To give it that way to Docker 25 to 28.1, turn CDI on (<code>"features": {"cdi": true}</code> in <code>/etc/docker/daemon.json</code>, then restart Docker); where the toolkit wrote no CDI spec, run <code>sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml</code> once. A driver installed without its graphics part (a server install such as Lambda Stack's <code>nvidia-headless-&lt;series&gt;</code>) gives a container no NVIDIA EGL or Vulkan: install <code>libnvidia-gl-&lt;series&gt;</code> (the <code>-server</code> one for a <code>-server</code> driver); the container says so when it starts.</li>
 <li>A memory limit for the container: up to 10 GB (8 GB on a Mac).</li>
 <li><code>--stop-timeout 120</code>: <code>docker stop</code> gives Wazza OS the time to save and stop its VMs.</li>
-<li>No <code>--privileged</code>, no <code>--user</code>: the image drops to your user itself.</li>
+<li>No <code>--privileged</code>, no <code>--user</code>: the image drops to that user itself (uid 1000 when the line passes none).</li>
 <li><code>--ipc host</code> on a GUI line on Linux: your desktop's X shared memory (MIT-SHM), so Wazza OS Remote Control
 takes the window at the rate the device asks (120 frames a second at 1080p measured; 20 to 39 without it).</li>
+<li>It runs the image by its exact 0.3.5 name,
+<code>daniel0wazza/wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt;</code>. After a pull of
+<code>daniel0wazza/wazza-os:&lt;image&gt;</code>, Docker only adds that name and downloads nothing more: it is the same
+image.</li>
 </ul>
 <p>Optional parts, each on only when you set its variable before the line:</p>
 <div class="table-wrap"><table class="stack">
@@ -278,9 +298,11 @@ does.</td></tr>
 <tbody>
 <tr><td data-label="To">Stop it</td><td data-label="Do this"><code>docker stop wazza</code>. Wazza OS saves and stops its VMs first.</td></tr>
 <tr><td data-label="To">Start it again</td><td data-label="Do this"><code>docker start wazza</code>. The <code>headless</code> images also start again by themselves whenever Docker starts, unless you stopped them.</td></tr>
-<tr><td data-label="To">Update to a new version</td><td data-label="Do this"><code>docker stop wazza</code>, then <code>docker rm wazza</code>, then <code>docker load -i</code> the new file and run its start line. Your files, VMs and settings stay.</td></tr>
-<tr><td data-label="To">Switch to another image</td><td data-label="Do this"><code>docker stop wazza</code>, then <code>docker rm wazza</code>, then load and start the other image.</td></tr>
-<tr><td data-label="To">Remove it</td><td data-label="Do this"><code>docker stop wazza</code>, then <code>docker rm wazza</code>, then <code>docker image rm wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt; docker.io/daniel0wazza/wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt;</code></td></tr>
+<tr><td data-label="To">Update to a new version, from Docker Hub</td><td data-label="Do this"><code>docker stop wazza</code>, then <code>docker rm wazza</code>, then <code>docker pull daniel0wazza/wazza-os:&lt;image&gt;</code> again (on a Mac, with <code>--platform linux/amd64</code>) and run its start line. Your files, VMs and settings stay.</td></tr>
+<tr><td data-label="To">Update to a new version, from a downloaded file</td><td data-label="Do this"><code>docker stop wazza</code>, then <code>docker rm wazza</code>, then <code>docker load -i</code> the new file and run its start line. Your files, VMs and settings stay.</td></tr>
+<tr><td data-label="To">Switch to another image</td><td data-label="Do this"><code>docker stop wazza</code>, then <code>docker rm wazza</code>, then pull or load the other image and run its start line.</td></tr>
+<tr><td data-label="To">Remove it, pulled from Docker Hub</td><td data-label="Do this"><code>docker stop wazza</code>, then <code>docker rm wazza</code>, then <code>docker image rm daniel0wazza/wazza-os:&lt;image&gt; daniel0wazza/wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt;</code></td></tr>
+<tr><td data-label="To">Remove it, loaded from a downloaded file</td><td data-label="Do this"><code>docker stop wazza</code>, then <code>docker rm wazza</code>, then <code>docker image rm wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt; docker.io/daniel0wazza/wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt;</code></td></tr>
 <tr><td data-label="To">Find your files</td><td data-label="Do this"><code>gui</code> images: the <code>WazzaOS-Docker</code> folder in your home folder (Windows: <code>%USERPROFILE%\WazzaOS-Docker</code>). <code>headless</code> images: the Docker volume <code>wazza-home</code>.</td></tr>
 <tr><td data-label="To">Delete your files too</td><td data-label="Do this">Delete the <code>WazzaOS-Docker</code> folder (<code>gui</code>), or run <code>docker volume rm wazza-home</code> (<code>headless</code>).</td></tr>
 </tbody>
@@ -307,7 +329,7 @@ that has <code>/dev/kvm</code>.</td></tr>
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="cli-server.html" rel="prev"><span class="dir">← Previous</span>On a server (virtual screen)</a><a class="next" href="settings-general.html" rel="next"><span class="dir">Next →</span>General</a></nav>
 <p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.5 · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#choose-an-image">Choose an image</a></li><li class="lvl2"><a href="#what-the-computer-needs">What the computer needs</a></li><li class="lvl2"><a href="#run-it">Load and start it</a></li><li class="lvl3"><a href="#start-on-linux">Linux (any image)</a></li><li class="lvl3"><a href="#start-on-windows-11">Windows 11 (cpu-container-gui or cpu-container-headless)</a></li><li class="lvl3"><a href="#start-on-a-mac">Mac (cpu-container-gui or cpu-container-headless)</a></li><li class="lvl3"><a href="#what-the-start-line-does">What the start line does, and why</a></li><li class="lvl2"><a href="#on-a-mac">On a Mac</a></li><li class="lvl2"><a href="#on-windows">On Windows</a></li><li class="lvl2"><a href="#sound-and-microphone">Sound and microphone</a></li><li class="lvl2"><a href="#use-it">Use it</a></li><li class="lvl2"><a href="#stop-update-remove">Stop, update, remove</a></li><li class="lvl2"><a href="#when-something-is-wrong">When something is wrong</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#choose-an-image">Choose an image</a></li><li class="lvl2"><a href="#what-the-computer-needs">What the computer needs</a></li><li class="lvl2"><a href="#run-it">Pull or load it, then start it</a></li><li class="lvl3"><a href="#start-on-linux">Linux (any image)</a></li><li class="lvl3"><a href="#start-on-windows-11">Windows 11 (cpu-container-gui or cpu-container-headless)</a></li><li class="lvl3"><a href="#start-on-a-mac">Mac (cpu-container-gui or cpu-container-headless)</a></li><li class="lvl3"><a href="#what-the-start-line-does">What the start line does, and why</a></li><li class="lvl2"><a href="#on-a-mac">On a Mac</a></li><li class="lvl2"><a href="#on-windows">On Windows</a></li><li class="lvl2"><a href="#sound-and-microphone">Sound and microphone</a></li><li class="lvl2"><a href="#use-it">Use it</a></li><li class="lvl2"><a href="#stop-update-remove">Stop, update, remove</a></li><li class="lvl2"><a href="#when-something-is-wrong">When something is wrong</a></li></ul></aside>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/manual.js"></script>

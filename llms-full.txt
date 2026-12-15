@@ -228,7 +228,7 @@ Remote Control → ](https://os-guide.wazza.ai/remote-control.html) [
 
 ### Wazza OS in Docker
 
-What12 images, one file each, each the whole Wazza OS: in a container or a microVM, on the processor or an AMD, Intel or NVIDIA graphics card, with a window on your screen or its own virtual screen.
+What12 images, on Docker Hub and as one file each, each the whole Wazza OS: in a container or a microVM, on the processor or an AMD, Intel or NVIDIA graphics card, with a window on your screen or its own virtual screen.
 
 WhyRun Wazza OS with Docker on Linux or a server, and with the two processor container images also on Windows 11 or a Mac, without installing it on the system.
 
@@ -444,7 +444,7 @@ Every file of Wazza OS 0.3.5 is on os-downloads.wazza.ai. Download the one for y
 
 To check a download, run `sha256sum` on the file (on Windows, `Get-FileHash` in PowerShell): it prints the SHA-256 shown here.
 
-Wazza OS in Docker comes as 12 images, one file each: all 12 run on Linux, and the two processor container images also on Windows 11 and a Mac ([In Docker](https://os-guide.wazza.ai/docker.html)). To use Wazza OS from your phone, your tablet, another computer or a browser, every install carries the web Remote Control app, and the Wazza OS Remote Control app is there for Windows, macOS, Linux, Android, iPhone and iPad: [Remote Control](https://os-guide.wazza.ai/remote-control.html).
+Wazza OS in Docker comes as 12 images, on Docker Hub (`docker pull`) and as one file each (`docker load`): all 12 run on Linux, and the two processor container images also on Windows 11 and a Mac ([In Docker](https://os-guide.wazza.ai/docker.html)). To use Wazza OS from your phone, your tablet, another computer or a browser, every install carries the web Remote Control app, and the Wazza OS Remote Control app is there for Windows, macOS, Linux, Android, iPhone and iPad: [Remote Control](https://os-guide.wazza.ai/remote-control.html).
 
 ## Install a downloaded package
 
@@ -721,7 +721,7 @@ The deb, rpm, Arch and tar installs update in three ways, all keep your VMs, Cha
 - **With your package manager**: install a new package file (the install command leaves the one it downloads in `/var/tmp/wazza-install`) exactly as above, over the installed one (`sudo apt install ./new.deb`, `sudo dnf install ./new.rpm`, `sudo pacman -U ./new.pkg.tar.zst`, or the new tarball's `sudo ./install.sh`). Then quit and start Wazza OS.
 - **With the install command**: run it again ([Install with one command](https://os-guide.wazza.ai/install.html#install-with-one-command)): it installs the newest version over yours. Then quit and start Wazza OS.
 
-The other formats update the way they were installed ([More ways to install on Linux](https://os-guide.wazza.ai/install.html#more-ways-to-install)): an AppImage, by downloading the new file and replacing the old one; a Snap, by installing the new `.snap` file with the same command; a Flatpak, by building the new version's manifest the same way; Nix and Homebrew, as their sections say. On Windows, run the new version's setup program ([On Windows 11](https://os-guide.wazza.ai/install.html#windows-11)). A Docker image updates by the new image file ([In Docker](https://os-guide.wazza.ai/docker.html)).
+The other formats update the way they were installed ([More ways to install on Linux](https://os-guide.wazza.ai/install.html#more-ways-to-install)): an AppImage, by downloading the new file and replacing the old one; a Snap, by installing the new `.snap` file with the same command; a Flatpak, by building the new version's manifest the same way; Nix and Homebrew, as their sections say. On Windows, run the new version's setup program ([On Windows 11](https://os-guide.wazza.ai/install.html#windows-11)). A Docker image updates by pulling it again from Docker Hub, or by the new image file ([In Docker](https://os-guide.wazza.ai/docker.html#stop-update-remove)).
 
 > **Never uninstall to update**
 >
@@ -1152,7 +1152,7 @@ Everything between your device and your computer is end-to-end encrypted with po
 - Remote Control pairs a phone or another computer on the PC's own network directly: WSL runs with mirrored networking, and the setup lets Remote Control's UDP ports 47230 to 47237 in through Windows' Hyper-V firewall, asking for an administrator once, even with WSL there. More: [Remote Control and Windows' firewall](https://os-guide.wazza.ai/install.html#windows-firewall).
 - Wazza OS reaches a model server on Windows at `localhost`, and model APIs on the internet work as on Linux. Without mirrored networking, Remote Control goes through the relay, and a model server on Windows must listen on the network, not only on `127.0.0.1`.
 - Run Wazza OS in Docker: 12 images, each the whole Wazza OS for x86_64, in a container or in a microVM with its own kernel, drawing on the processor, an AMD or Intel graphics card, or an NVIDIA graphics card. Each one comes with a window on your screen (`gui`) or with its own virtual screen (`headless`), watched with Remote Control. All 12 run on Linux. The two processor container images, `cpu-container-gui` and `cpu-container-headless`, also run on Windows 11 (Docker Desktop with WSL 2) and on a Mac (Docker Desktop, with XQuartz for the window).
-- Each image is one file of about 1.9 GB on os-downloads.wazza.ai: download only the one you need and load it with `docker load`. Every image carries its own start line for Linux; `cpu-container-gui` and `cpu-container-headless` also carry the start lines for Windows and a Mac. More: [In Docker](https://os-guide.wazza.ai/docker.html).
+- Each image is on [Docker Hub](https://hub.docker.com/r/daniel0wazza/wazza-os) as `daniel0wazza/wazza-os:<image>` (for example `daniel0wazza/wazza-os:cpu-container-gui`), to get with `docker pull`, and also one file of about 1.9 GB on os-downloads.wazza.ai, to load with `docker load`: take only the one you need. Every image carries its own start line for Linux; `cpu-container-gui` and `cpu-container-headless` also carry the start lines for Windows and a Mac. More: [In Docker](https://os-guide.wazza.ai/docker.html).
 
 ### Install and update
 
@@ -6873,7 +6873,7 @@ Address: https://os-guide.wazza.ai/docker.html
 
 # Wazza OS in Docker
 
-Wazza OS also comes as 12 Docker images: the whole Wazza OS (Studio, its VM, its apps and its agents) in a container, for 64-bit Intel or AMD computers. A *gui* image shows Wazza OS's window on your screen (Linux, Windows 11 with Docker Desktop, a Mac with Docker Desktop); a *headless* image brings its own [virtual screen](https://os-guide.wazza.ai/cli-server.html) for a server, and you open it with [Wazza OS Remote Control](https://os-guide.wazza.ai/remote-control.html) or drive it with [the command line](https://os-guide.wazza.ai/cli.html).
+Wazza OS also comes as 12 Docker images: the whole Wazza OS (Studio, its VM, its apps and its agents) in a container, for 64-bit Intel or AMD computers. A *gui* image shows Wazza OS's window on your screen (Linux, Windows 11 with Docker Desktop, a Mac with Docker Desktop); a *headless* image brings its own [virtual screen](https://os-guide.wazza.ai/cli-server.html) for a server, and you open it with [Wazza OS Remote Control](https://os-guide.wazza.ai/remote-control.html) or drive it with [the command line](https://os-guide.wazza.ai/cli.html). Take an image from Docker Hub with `docker pull`, or download it as one file and load it with `docker load`; then run the start line the image carries.
 
 - **What**: Wazza OS in a container image, one per graphics and screen
 
@@ -6881,11 +6881,11 @@ Wazza OS also comes as 12 Docker images: the whole Wazza OS (Studio, its VM, its
 
 - **Who**: Admins, developers, teams
 
-- **Where**: One file per image: `docker load`, then the start line it carries
+- **Where**: Docker Hub (`docker pull`) or one file per image (`docker load`), then the start line it carries
 
 ## Choose an image
 
-Each image is one file of about 1.9 GB that holds that image alone, so you download only the one you need. Click an image's name below to download its file, `wazza-os-docker-<image>_0.3.5+git.z1797325001.6606381269b4_amd64.tar`. The name says what the image is:
+Each image is on [Docker Hub](https://hub.docker.com/r/daniel0wazza/wazza-os) as `daniel0wazza/wazza-os:<image>`, with the image's name from the table below (for example `daniel0wazza/wazza-os:cpu-container-gui`). Each image is also one file of about 1.9 GB that holds that image alone, so you download only the one you need: click an image's name below to download its file, `wazza-os-docker-<image>_0.3.5+git.z1797325001.6606381269b4_amd64.tar`. The name says what the image is:
 
 - the graphics: `cpu` (the processor, no graphics card needed), `amd` (the computer's AMD or Intel graphics card) or `nvidia` (an NVIDIA graphics card);
 - `container`: Wazza OS runs in the container itself. `microvm`: Wazza OS runs in a microVM with its own kernel inside the container; the AMD and NVIDIA microVM images draw on the graphics card through Vulkan;
@@ -6920,7 +6920,7 @@ None of the images asks for an administrator step on the computer for the VM's s
 
 - **Graphics cards:** the NVIDIA images need the NVIDIA driver and the NVIDIA Container Toolkit; the AMD images need AMD or Intel graphics (`/dev/dri`).
 - **Memory:** the start line lets the container use up to 10 GB (8 GB on a Mac).
-- **Disk:** each file is about 1.9 GB to download.
+- **Disk:** each image is about 1.8 to 1.9 GB to download, from Docker Hub or as a file.
 
 Inside the container, the check tells what is there and what is missing, in the words of the place it runs:
 
@@ -6928,11 +6928,22 @@ Inside the container, the check tells what is there and what is missing, in the 
 $ docker exec -u wazza wazza wazza-os --check
 ```
 
-## Load and start it
+## Pull or load it, then start it
 
-Every image carries its own start line for Linux. Only `cpu-container-gui` and `cpu-container-headless` also carry the start lines for Windows and Mac. The other 10 images have no Windows line, and their Mac line only says why the image cannot run on a Mac and which image to take instead. Download the image's file, then run these two lines in the folder that holds it, with the image's name (for example `cpu-container-gui`) in place of `<image>`.
+Every image carries its own start line for Linux. Only `cpu-container-gui` and `cpu-container-headless` also carry the start lines for Windows and Mac. The other 10 images have no Windows line, and their Mac line only says why the image cannot run on a Mac and which image to take instead.
+
+Take the image from Docker Hub or from its downloaded file, then run its start line: two lines either way, with the image's name (for example `cpu-container-gui`) in place of `<image>`. On Docker Hub, `daniel0wazza/wazza-os:<image>` is always the newest Wazza OS of that image, and `daniel0wazza/wazza-os:0.3.5-git.z1797325001.6606381269b4-<image>` is exactly Wazza OS 0.3.5.
 
 ### Linux (any image)
+
+From Docker Hub:
+
+```
+$ docker pull daniel0wazza/wazza-os:<image>
+$ sh -c "$(docker inspect --format '{{index .Config.Labels "app.wazza.run.linux"}}' daniel0wazza/wazza-os:<image>)"
+```
+
+From the downloaded file, in the folder that holds it:
 
 ```
 $ docker load -i wazza-os-docker-<image>_0.3.5+git.z1797325001.6606381269b4_amd64.tar
@@ -6943,7 +6954,14 @@ On Linux, every image needs `/dev/kvm` (virtualization turned on). The NVIDIA im
 
 ### Windows 11 (cpu-container-gui or cpu-container-headless)
 
-With Docker Desktop and WSL 2, in PowerShell:
+In PowerShell, with Docker Desktop (WSL 2) running. From Docker Hub:
+
+```
+PS> docker pull daniel0wazza/wazza-os:<image>
+PS> (docker inspect daniel0wazza/wazza-os:<image> | ConvertFrom-Json).Config.Labels.'app.wazza.run.windows' | Invoke-Expression
+```
+
+From the downloaded file, in the folder that holds it:
 
 ```
 PS> docker load -i wazza-os-docker-<image>_0.3.5+git.z1797325001.6606381269b4_amd64.tar
@@ -6952,7 +6970,14 @@ PS> (docker inspect wazza-os:0.3.5-git.z1797325001.6606381269b4-<image> | Conver
 
 ### Mac (cpu-container-gui or cpu-container-headless)
 
-With Docker Desktop, in Terminal. For the `gui` window, open XQuartz first (see [On a Mac](https://os-guide.wazza.ai/docker.html#on-a-mac)).
+In Terminal, with Docker Desktop running. For the `gui` window, open XQuartz first (see [On a Mac](https://os-guide.wazza.ai/docker.html#on-a-mac)). From Docker Hub (`--platform linux/amd64` takes the amd64 image, which Docker Desktop runs on Apple silicon too):
+
+```
+$ docker pull --platform linux/amd64 daniel0wazza/wazza-os:<image>
+$ sh -c "$(docker inspect --format '{{index .Config.Labels "app.wazza.run.macos"}}' daniel0wazza/wazza-os:<image>)"
+```
+
+From the downloaded file, in the folder that holds it:
 
 ```
 $ docker load -i wazza-os-docker-<image>_0.3.5+git.z1797325001.6606381269b4_amd64.tar
@@ -6963,13 +6988,14 @@ A `gui` image's window opens on the screen when the start line runs. The `headle
 
 ### What the start line does, and why
 
-- Wazza OS runs as **you** (`WAZZA_UID`, `WAZZA_GID`): its files in the container's home are yours, in the folder `WazzaOS-Docker` of your home. A headless image keeps its home in the Docker volume `wazza-home` instead, and starts again with Docker (`--restart unless-stopped`).
+- A `gui` line on Linux runs Wazza OS as **you** (`WAZZA_UID`, `WAZZA_GID`): its files in the container's home are yours, in the folder `WazzaOS-Docker` of your home. A headless image runs it as the image's own user (uid 1000), keeps its home in the Docker volume `wazza-home` instead, and starts again with Docker (`--restart unless-stopped`).
 - Your display (`DISPLAY`, the X socket folder read-only, your X authority file) and your sound server's folder, for the window, the sound and the microphone.
 - `--device /dev/kvm` for the VM; an AMD image also passes every render node of the computer (`/dev/dri/renderD*`), an NVIDIA image the NVIDIA device: CDI `nvidia.com/gpu=all` where the engine resolves it (Docker 28.2 or later, Podman), else `--gpus all`, which every Docker since 19.03 takes from the NVIDIA Container Toolkit. The CDI way brings the driver's whole graphics part (EGL with its GBM platform, Vulkan). To give it that way to Docker 25 to 28.1, turn CDI on (`"features": {"cdi": true}` in `/etc/docker/daemon.json`, then restart Docker); where the toolkit wrote no CDI spec, run `sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml` once. A driver installed without its graphics part (a server install such as Lambda Stack's `nvidia-headless-<series>`) gives a container no NVIDIA EGL or Vulkan: install `libnvidia-gl-<series>` (the `-server` one for a `-server` driver); the container says so when it starts.
 - A memory limit for the container: up to 10 GB (8 GB on a Mac).
 - `--stop-timeout 120`: `docker stop` gives Wazza OS the time to save and stop its VMs.
-- No `--privileged`, no `--user`: the image drops to your user itself.
+- No `--privileged`, no `--user`: the image drops to that user itself (uid 1000 when the line passes none).
 - `--ipc host` on a GUI line on Linux: your desktop's X shared memory (MIT-SHM), so Wazza OS Remote Control takes the window at the rate the device asks (120 frames a second at 1080p measured; 20 to 39 without it).
+- It runs the image by its exact 0.3.5 name, `daniel0wazza/wazza-os:0.3.5-git.z1797325001.6606381269b4-<image>`. After a pull of `daniel0wazza/wazza-os:<image>`, Docker only adds that name and downloads nothing more: it is the same image.
 
 Optional parts, each on only when you set its variable before the line:
 
@@ -7054,9 +7080,11 @@ Set it up without clicks with [the setup file](https://os-guide.wazza.ai/cli.htm
 |---|---|
 | Stop it | `docker stop wazza`. Wazza OS saves and stops its VMs first. |
 | Start it again | `docker start wazza`. The `headless` images also start again by themselves whenever Docker starts, unless you stopped them. |
-| Update to a new version | `docker stop wazza`, then `docker rm wazza`, then `docker load -i` the new file and run its start line. Your files, VMs and settings stay. |
-| Switch to another image | `docker stop wazza`, then `docker rm wazza`, then load and start the other image. |
-| Remove it | `docker stop wazza`, then `docker rm wazza`, then `docker image rm wazza-os:0.3.5-git.z1797325001.6606381269b4-<image> docker.io/daniel0wazza/wazza-os:0.3.5-git.z1797325001.6606381269b4-<image>` |
+| Update to a new version, from Docker Hub | `docker stop wazza`, then `docker rm wazza`, then `docker pull daniel0wazza/wazza-os:<image>` again (on a Mac, with `--platform linux/amd64`) and run its start line. Your files, VMs and settings stay. |
+| Update to a new version, from a downloaded file | `docker stop wazza`, then `docker rm wazza`, then `docker load -i` the new file and run its start line. Your files, VMs and settings stay. |
+| Switch to another image | `docker stop wazza`, then `docker rm wazza`, then pull or load the other image and run its start line. |
+| Remove it, pulled from Docker Hub | `docker stop wazza`, then `docker rm wazza`, then `docker image rm daniel0wazza/wazza-os:<image> daniel0wazza/wazza-os:0.3.5-git.z1797325001.6606381269b4-<image>` |
+| Remove it, loaded from a downloaded file | `docker stop wazza`, then `docker rm wazza`, then `docker image rm wazza-os:0.3.5-git.z1797325001.6606381269b4-<image> docker.io/daniel0wazza/wazza-os:0.3.5-git.z1797325001.6606381269b4-<image>` |
 | Find your files | `gui` images: the `WazzaOS-Docker` folder in your home folder (Windows: `%USERPROFILE%\WazzaOS-Docker`). `headless` images: the Docker volume `wazza-home`. |
 | Delete your files too | Delete the `WazzaOS-Docker` folder (`gui`), or run `docker volume rm wazza-home` (`headless`). |
 
@@ -7738,7 +7766,7 @@ Wazza OS checks for a new signed version when it starts and every hour. An updat
 | Nix | Unpack the new version's file in the same place, then run `nix profile upgrade wazza-os` ([Nix and NixOS](https://os-guide.wazza.ai/install.html#nix)). |
 | Homebrew | Copy the new version's `homebrew-tap` folder over your tap and commit it there, then run `brew update` and `brew upgrade --cask wazza-os` ([Homebrew](https://os-guide.wazza.ai/install.html#homebrew)). |
 | Windows 11 | Run the new version's setup program. It updates the installed Wazza OS in place and keeps your VMs, Chats, settings, models and keys ([On Windows 11](https://os-guide.wazza.ai/install.html#windows-11)). |
-| Docker | Load the new image file and run its start line; your files stay ([In Docker](https://os-guide.wazza.ai/docker.html)). |
+| Docker | Pull the image again from Docker Hub, or load the new image file, and run its start line; your files stay ([In Docker](https://os-guide.wazza.ai/docker.html#stop-update-remove)). |
 
 Never uninstall to update: removing the package deletes your Wazza OS data.
 
