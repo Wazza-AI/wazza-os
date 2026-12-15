@@ -35,10 +35,12 @@ The full text of every page, in menu order: https://os-guide.wazza.ai/llms-full.
 
 ## Connect and automate
 
+- [Remote Control: phone, tablet, browser](https://os-guide.wazza.ai/remote-control.html): Wazza OS Remote Control: see and use Wazza OS from your phone, your tablet, another computer or a browser. Download and install the app on Linux, Windows, macOS, Android, iPhone or iPad, or use the web app every Wazza OS carries; pair a device with a QR code, the connection and its post-quantum encryption, the app's settings, remove the app, and what to do when it does not connect.
 - [The Wazza OS MCP](https://os-guide.wazza.ai/mcp.html): The tools Wazza OS gives every Chat's agent through its MCP server (tabs and apps, each app's own tools, Drive, files, other agents, skills, Wazza OS itself), the rules they follow, and how to connect an agent that runs outside Wazza OS.
 - [Every MCP tool](https://os-guide.wazza.ai/mcp-tools.html): Every tool of wazza-os mcp, the MCP server for agents outside Wazza OS: the typical flow, the rules, and each of the 40 tools with what it does, its arguments and an example (VMs, apps, files into a VM, Chats, screenshots, API keys, settings, updates).
 - [The command line](https://os-guide.wazza.ai/cli.html): Control a running Wazza OS from a terminal with wazza --gui: check the computer, set it up without clicks, VMs and their memory, disk and graphics, keys and sign-ins, Chats, apps, files, the window's actions; exit codes and the rules for scripts and agents.
 - [On a server (virtual screen)](https://os-guide.wazza.ai/cli-server.html): Run Wazza OS on a server or any computer without a screen, with its own virtual screen: what the server needs, how to start, set up, use and stop it from a terminal or over SSH, screenshots and recordings, and the same on your own desktop.
+- [In Docker](https://os-guide.wazza.ai/docker.html): Run Wazza OS in Docker: the 12 images and their downloads (CPU, AMD or NVIDIA graphics; your screen or its own virtual screen; a classic container or a microVM), loading and starting them on Linux, Windows 11 and macOS, the Mac and Windows setup, sound and microphone, pairing with Remote Control, the MCP, stopping, updating and removing.
 
 ## Settings
 

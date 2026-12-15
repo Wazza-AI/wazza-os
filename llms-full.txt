@@ -14,7 +14,7 @@ The Wazza OS website: [https://os.wazza.ai/](https://os.wazza.ai/)
 
 [Install Wazza OS](https://os-guide.wazza.ai/install.html#install-with-one-command) [Sign in to your Wazza account (Wazza OS, Wazza Pro)](https://app.wazza.ai/auth/login)
 
-Wazza OS is for Linux. Install it with one command in a terminal: `curl -fsSL https://os.wazza.ai/install.sh | sh`
+Wazza OS is for Linux and Windows 11, and runs in Docker. On Linux, install it with one command in a terminal: `curl -fsSL https://os.wazza.ai/install.sh | sh`
 
 [
 
@@ -38,9 +38,9 @@ AI that works with you, in the tools you already use. Wazza OS runs a computer o
 - **Drive.** Agents see the app's screen and use the mouse and keyboard, in any app.
 - **Any AI.** A plan you already pay for, an API key from one of more than 60 providers, a company gateway, or a model on your own computer.
 
-- **Runs on**: Linux: Ubuntu, Debian, Fedora, openSUSE, Arch (x86-64, with KVM)
+- **Runs on**: Linux: Ubuntu, Debian, Fedora, openSUSE, Arch (x86-64, with KVM); Windows 11; Docker
 
-- **Install**: One command (or one package); the VM is created and managed for you
+- **Install**: One command or one package (also AppImage, Snap, Flatpak, Nix, Homebrew); the VM is created and managed for you
 
 - **Agents**: Hermes, Prime Agent, Claude Code, Codex, Antigravity
 
@@ -72,7 +72,7 @@ Nothing installs unless the release manifest carries Wazza's Ed25519 signature a
 
 The package is large. If the download stops, run the command again: it continues where it stopped.
 
-What your computer needs, other ways to install, updates and removal: [Install, update, remove](https://os-guide.wazza.ai/install.html). Your first start, step by step: [The first start](https://os-guide.wazza.ai/first-start.html).
+Every file of Wazza OS 0.3.5, from the packages to the Windows 11 setup program: [Download Wazza OS 0.3.5](https://os-guide.wazza.ai/install.html#download-files). What your computer needs, other ways to install, updates and removal: [Install, update, remove](https://os-guide.wazza.ai/install.html). Your first start, step by step: [The first start](https://os-guide.wazza.ai/first-start.html). Wazza OS in 12 Docker images: [In Docker](https://os-guide.wazza.ai/docker.html).
 
 ## Connect your AI agent
 
@@ -88,6 +88,7 @@ The line for each agent: [The Wazza OS MCP](https://os-guide.wazza.ai/mcp.html#c
 
 - **From a terminal**, on your desktop or on a server: [The command line](https://os-guide.wazza.ai/cli.html), and [Wazza OS on a server](https://os-guide.wazza.ai/cli-server.html) (with its own virtual screen).
 - **From an agent**: [The Wazza OS MCP](https://os-guide.wazza.ai/mcp.html) and [Every Wazza OS MCP tool](https://os-guide.wazza.ai/mcp-tools.html).
+- **From your phone, your tablet or another computer**: the Wazza OS Remote Control app for Windows, macOS, Linux, Android, iPhone and iPad, or any browser with nothing to install ([Remote Control](https://os-guide.wazza.ai/remote-control.html)).
 
 ## How it fits together
 
@@ -215,6 +216,26 @@ WhoEveryone; laptop users who want to set limits.
 
 Memory, CPU and disk → ](https://os-guide.wazza.ai/memory-cpu.html) [
 
+### Remote Control: Wazza OS on any device
+
+WhatThe Wazza OS Remote Control app shows Wazza OS on your phone, tablet or another computer, and you use it there with touch, the mouse or the keyboard: apps for Windows, macOS, Linux, Android, iPhone and iPad, or any browser, since every Wazza OS carries the web Remote Control app.
+
+WhyKeep working, or watch your agents, away from your computer, end-to-end encrypted with post-quantum methods.
+
+WhoAnyone who wants Wazza OS on the go, and servers or Docker images with no screen.
+
+Remote Control → ](https://os-guide.wazza.ai/remote-control.html) [
+
+### Wazza OS in Docker
+
+What12 images, one file each, each the whole Wazza OS: in a container or a microVM, on the processor or an AMD, Intel or NVIDIA graphics card, with a window on your screen or its own virtual screen.
+
+WhyRun Wazza OS with Docker on Linux or a server, and with the two processor container images also on Windows 11 or a Mac, without installing it on the system.
+
+WhoDevelopers, admins, and anyone who already works with Docker.
+
+In Docker → ](https://os-guide.wazza.ai/docker.html) [
+
 ### The command line and servers
 
 What`wazza --gui …` controls the running Wazza OS: open apps, read Chats, manage VMs, take screenshots and recordings. On a server with no display, Wazza OS makes its own virtual screen.
@@ -255,12 +276,7 @@ Troubleshooting →](https://os-guide.wazza.ai/troubleshooting.html)
 
 ## What's new in this release
 
-**Wazza OS 0.3.4**: 259 personas, 566 skills, helpers you can watch working in their own tabs, and a voice that stops when you talk over it. Everything new, and the known issues, are on [What's new](https://os-guide.wazza.ai/whats-new.html).
-
-### Known limits in this release
-
-- Memory: with one Chat open, Wazza OS and its VM still use more of your computer's memory at rest than we aim for; making it smaller continues in the next updates ([Memory, CPU and disk](https://os-guide.wazza.ai/memory-cpu.html)).
-- For the apps whose own installer replaces the program in place: an app you start yourself inside the VM (from a Desktop tab's dock, or as a command in a terminal) while that same app's update is installing does not wait for the update yet, so it can start while its program is being replaced. An app tab waits for it ([When an app updates](https://os-guide.wazza.ai/apps.html#when-an-app-updates)); if such a start misbehaves during an update, close it and start it again.
+**Wazza OS 0.3.5**: the Wazza OS Remote Control apps for Windows, macOS, Linux, Android, iPhone and iPad, end-to-end encrypted with post-quantum methods; 12 Docker images; new ways to install (AppImage, Snap, Flatpak and the Windows 11 setup program); and packages less than half the size. Everything new is on [What's new](https://os-guide.wazza.ai/whats-new.html).
 
 ## About this manual
 
@@ -366,7 +382,7 @@ Address: https://os-guide.wazza.ai/install.html
 
 # Install, update, remove
 
-Wazza OS installs with one command on any recent Linux, or as a package of your distribution. Start it from your app menu, and it sets up the rest (its VM, its apps, its agents) on its first start.
+Wazza OS 0.3.5 installs with one command on any recent Linux, as a package of your distribution, or as an AppImage, Snap, Flatpak, Nix flake or Homebrew cask. On Windows 11 it installs with one setup program, and it also runs in [Docker](https://os-guide.wazza.ai/docker.html). Start it from your app menu, and it sets up the rest (its VM, its apps, its agents) on its first start.
 
 ## What your computer needs
 
@@ -379,6 +395,8 @@ Wazza OS installs with one command on any recent Linux, or as a package of your 
 | Disk: about 8 GB for Wazza OS itself, plus room for the VM's disk (it grows as you use it, by default up to half of your free space) | The package holds the VM's system image. |
 | A graphics card with its driver (Intel, AMD, or NVIDIA 495 or newer) | Apps in the VM draw on it. Without one the VM still works, with slower software graphics. |
 | An Internet connection | For agents' models, installing apps in the VM, updates. |
+
+The tar package also needs systemd: its `./install.sh --check` lists anything missing. On Windows, Wazza OS needs Windows 11 on a 64-bit Intel or AMD computer, with virtualization (Intel VT-x or AMD-V) turned on in the firmware settings, for WSL 2 ([On Windows 11](https://os-guide.wazza.ai/install.html#windows-11)).
 
 After installing, `wazza --check` says exactly what your computer has and what is missing ([What is checked](https://os-guide.wazza.ai/first-start.html#what-is-checked)).
 
@@ -400,15 +418,37 @@ $ curl -fsSL https://os.wazza.ai/install.sh | sh -s -- --check
 |---|---|
 | finds your package type | Debian, Ubuntu and their family get the `.deb`. Fedora and openSUSE get the `.rpm`. Arch and its family get the Arch package. Any other distribution gets the tarball. |
 | verifies the release | Nothing installs unless the release manifest carries Wazza's Ed25519 signature and the package matches its signed SHA-256 and size. |
-| resumes if cut | The package is large (about 6 GB). If the download stops, run the command again: it continues where it stopped. |
+| resumes if cut | The package is large (about 1.6 GB). If the download stops, run the command again: it continues where it stopped. |
 
 It needs free disk for the package plus about 1 GB, and checks before it starts. It downloads into `/var/tmp/wazza-install` and leaves the package there (delete it to free the space); to use another folder, put `WAZZA_INSTALL_DIR=/some/big/folder` before `sh`. To choose the package type yourself, add it after `--`: `sh -s -- tar` (or `deb`, `rpm`, `arch`). When it is done, start Wazza OS from your applications menu.
 
 > You install Wazza OS only once. After the first install, it updates itself from the [Update page](https://os-guide.wazza.ai/update.html): it checks for a new signed version every hour, and installing it is two clicks and your administrator password.
 
+## Download Wazza OS 0.3.5
+
+Every file of Wazza OS 0.3.5 is on os-downloads.wazza.ai. Download the one for your system, then install it with the line beside it, in a terminal, in the folder you downloaded it to.
+
+| Your system | Download | Install |
+|---|---|---|
+| Debian, Ubuntu and their derivatives (deb) | [wazza-20261215T085641Z-0067ef3f3e96f275.deb](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-20261215T085641Z-0067ef3f3e96f275.deb) (1.6 GB); SHA-256 `0067ef3f3e96f2759e3a058a3a13b2f39783e6646e51b4c2981a8171d6d6f1c9` | `sudo apt install ./wazza-20261215T085641Z-0067ef3f3e96f275.deb` |
+| Fedora (rpm) | [wazza-20261215T085641Z-2400a388ef9b2527.rpm](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-20261215T085641Z-2400a388ef9b2527.rpm) (1.6 GB); SHA-256 `2400a388ef9b2527587b85df59fc41ed43432479feb0e7a9b65d6573c61bb8b7` | `sudo dnf install ./wazza-20261215T085641Z-2400a388ef9b2527.rpm` |
+| openSUSE (the same rpm) | [wazza-20261215T085641Z-2400a388ef9b2527.rpm](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-20261215T085641Z-2400a388ef9b2527.rpm) (1.6 GB); SHA-256 `2400a388ef9b2527587b85df59fc41ed43432479feb0e7a9b65d6573c61bb8b7` | `sudo zypper install --allow-unsigned-rpm ./wazza-20261215T085641Z-2400a388ef9b2527.rpm` |
+| Arch Linux and its derivatives | [wazza-20261215T085641Z-64c20bc24dc93195.pkg.tar.zst](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-20261215T085641Z-64c20bc24dc93195.pkg.tar.zst) (1.6 GB); SHA-256 `64c20bc24dc931950f0376dcbcfed1d0f51d286ebd06148327fcbc72a2cca1b5` | `sudo pacman -U ./wazza-20261215T085641Z-64c20bc24dc93195.pkg.tar.zst` |
+| Any Linux distribution with glibc 2.39 or newer and systemd (tar) | [wazza-20261215T085641Z-c6e44016c35f22e1.tar.zst](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-20261215T085641Z-c6e44016c35f22e1.tar.zst) (1.6 GB); SHA-256 `c6e44016c35f22e1383627fcebb2a6d383dff8f46305724a138922944d96e71b` | `tar --zstd -xf wazza-20261215T085641Z-c6e44016c35f22e1.tar.zst && cd wazza-os-0.3.5+git.z1797325001.6606381269b4 && sudo ./install.sh` ([Any other Linux](https://os-guide.wazza.ai/install.html#any-other-linux-tarball)) |
+| Any Linux distribution, as an AppImage | [Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage) (1.7 GB); SHA-256 `ea7d601e580d7d9c4983beb546a3b3b82de89acf4c23251e77deeda9faf7d16b` | `chmod +x Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage && ./Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage` ([AppImage](https://os-guide.wazza.ai/install.html#appimage)) |
+| Snap | [wazza-os_0.3.5-git.z1797325001.6606381269b4-8ce9644188dcbdc7_amd64.snap](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os_0.3.5-git.z1797325001.6606381269b4-8ce9644188dcbdc7_amd64.snap) (1.7 GB); SHA-256 `8ce9644188dcbdc78a25b3c3e15ed2c0ee15d23c085bea65b4b1bc04f2ca291f` | `sudo snap install --classic --dangerous ./wazza-os_0.3.5-git.z1797325001.6606381269b4-8ce9644188dcbdc7_amd64.snap` ([Snap](https://os-guide.wazza.ai/install.html#snap)) |
+| Flatpak (its manifest) | [wazza-os-flatpak_0.3.5+git.z1797325001.6606381269b4.tar.gz](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-flatpak_0.3.5+git.z1797325001.6606381269b4.tar.gz) (2 KB) | [Flatpak](https://os-guide.wazza.ai/install.html#flatpak) |
+| Nix and NixOS (the flake) | [wazza-os-nix-flake_0.3.5+git.z1797325001.6606381269b4.tar.gz](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-nix-flake_0.3.5+git.z1797325001.6606381269b4.tar.gz) (5 KB) | [Nix and NixOS](https://os-guide.wazza.ai/install.html#nix) |
+| Homebrew on Linux (the cask) | [wazza-os-homebrew-tap_0.3.5+git.z1797325001.6606381269b4.tar.gz](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-homebrew-tap_0.3.5+git.z1797325001.6606381269b4.tar.gz) (1 KB) | [Homebrew](https://os-guide.wazza.ai/install.html#homebrew) |
+| Windows 11 (x64) | [wazza-os-0.3.5+git.z1797325001.6606381269b4-setup.exe](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-0.3.5+git.z1797325001.6606381269b4-setup.exe) (1.9 GB); SHA-256 `e4a7643ce8f73606935ad6688a482e017237e4f6f319e75235a49ec2db16204f` | run it ([On Windows 11](https://os-guide.wazza.ai/install.html#windows-11)) |
+
+To check a download, run `sha256sum` on the file (on Windows, `Get-FileHash` in PowerShell): it prints the SHA-256 shown here.
+
+Wazza OS in Docker comes as 12 images, one file each: all 12 run on Linux, and the two processor container images also on Windows 11 and a Mac ([In Docker](https://os-guide.wazza.ai/docker.html)). To use Wazza OS from your phone, your tablet, another computer or a browser, every install carries the web Remote Control app, and the Wazza OS Remote Control app is there for Windows, macOS, Linux, Android, iPhone and iPad: [Remote Control](https://os-guide.wazza.ai/remote-control.html).
+
 ## Install a downloaded package
 
-The install command leaves the package it downloaded in `/var/tmp/wazza-install` (or the folder you gave it). To install that package yourself, or one copied from another computer, use your system's package manager:
+Install the package you downloaded ([Download Wazza OS 0.3.5](https://os-guide.wazza.ai/install.html#download-files)), the one the install command left in `/var/tmp/wazza-install` (or the folder you gave it), or one copied from another computer, with your system's package manager, in the folder the file is in:
 
 ### Ubuntu and Debian
 
@@ -427,7 +467,7 @@ $ sudo dnf install ./wazza-*.rpm
 ### openSUSE
 
 ```
-$ sudo zypper install ./wazza-*.rpm
+$ sudo zypper install --allow-unsigned-rpm ./wazza-*.rpm
 ```
 
 ### Arch and Arch-based systems
@@ -460,31 +500,232 @@ Each package installs what Wazza OS needs with it. One more piece is GStreamer's
 
 With the tarball installed by hand (`sudo ./install.sh`), install it yourself to use Computer Control on KDE Plasma; Computer Control names the command when it is missing. Its next update from Wazza OS's Update page installs it too.
 
+## More ways to install on Linux
+
+Besides the packages above, Wazza OS comes as an AppImage, a Snap, a Flatpak, a Nix flake (with a NixOS module) and a Homebrew cask. Each one is the same Wazza OS and the same VM. None of them asks for an administrator step for the VM's screen: it works with your system's own network settings. After any of them, `wazza --check` says what your computer has and what is missing.
+
+| Format | Install | Update | Remove |
+|---|---|---|---|
+| [AppImage](https://os-guide.wazza.ai/install.html#appimage) | download one file, make it executable, run it | download the new file and replace the old one | delete the file |
+| [Snap](https://os-guide.wazza.ai/install.html#snap) | `sudo snap install --classic --dangerous ./`*file* | install the new `.snap` file with the same command | `sudo snap remove wazza-os` |
+| [Flatpak](https://os-guide.wazza.ai/install.html#flatpak) | built from its manifest with `flatpak-builder` | build the new version's manifest the same way | `flatpak uninstall --user app.wazza.vm` |
+| [Nix and NixOS](https://os-guide.wazza.ai/install.html#nix) | `nix profile install "path:$PWD/nix-flake#wazza-os"`, or the NixOS module | unpack the new file in the same place, then `nix profile upgrade wazza-os` | `nix profile remove wazza-os` |
+| [Homebrew](https://os-guide.wazza.ai/install.html#homebrew) | its folder made a tap, then `brew install --cask wazza-ai/tap/wazza-os` | copy the new file's `homebrew-tap` folder over the tap, commit it, then `brew upgrade --cask wazza-os` | `brew uninstall --cask wazza-os` |
+
+A Wazza OS that was not installed as a system package answers `wazza-os --uninstall` with the line that removes it the way it was installed. To erase Wazza OS's data (VMs, Chats, settings) and keep the program, use [Settings › This computer › Remove all data](https://os-guide.wazza.ai/settings-computer.html#remove-all-data).
+
+### AppImage
+
+One file for any distribution, [Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage) (1.7 GB, signed with Wazza's key). It carries Wazza OS itself and uses your computer's own GTK 3, WebKitGTK 4.1 and libsoup 3: if one is missing, the AppImage names it and the line that installs it. It needs FUSE 3 to mount itself (most desktops have it).
+
+```
+$ curl -fsSLO https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage
+$ chmod +x Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage
+$ ./Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage
+```
+
+Keep the file where you want it to stay (for example `~/Applications`) and start it from there; the first start is the usual [six setup steps](https://os-guide.wazza.ai/first-start.html). To update, download the new version's file and replace the old one.
+
+### Snap
+
+Wazza OS is a classic snap: it needs to reach your computer's KVM and graphics card, which a confined snap cannot. Download the snap file, [wazza-os_0.3.5-git.z1797325001.6606381269b4-8ce9644188dcbdc7_amd64.snap](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os_0.3.5-git.z1797325001.6606381269b4-8ce9644188dcbdc7_amd64.snap) (1.7 GB), and install it:
+
+```
+$ curl -fsSLO https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os_0.3.5-git.z1797325001.6606381269b4-8ce9644188dcbdc7_amd64.snap
+$ sudo snap install --classic --dangerous ./wazza-os_0.3.5-git.z1797325001.6606381269b4-8ce9644188dcbdc7_amd64.snap
+```
+
+`--dangerous` is how snap installs a snap file you downloaded yourself. Start Wazza OS from your app menu, or with `wazza-os` in a terminal. A snap installed from a file does not update by itself: to update, install the new version's `.snap` file with the same command.
+
+### Flatpak
+
+Wazza OS's Flatpak is built on your computer from its manifest, [wazza-os-flatpak_0.3.5+git.z1797325001.6606381269b4.tar.gz](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-flatpak_0.3.5+git.z1797325001.6606381269b4.tar.gz), with `flatpak-builder` (install your distribution's `flatpak-builder` package first). The GNOME runtime it builds on comes from Flathub, so add Flathub first if your system does not have it:
+
+```
+$ flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+$ curl -fsSLO https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-flatpak_0.3.5+git.z1797325001.6606381269b4.tar.gz
+$ tar xzf wazza-os-flatpak_0.3.5+git.z1797325001.6606381269b4.tar.gz
+$ flatpak-builder --user --install --force-clean --install-deps-from=flathub build flatpak/app.wazza.vm.yml
+$ flatpak run app.wazza.vm
+```
+
+`flatpak-builder` downloads Wazza OS's tar package from os-downloads.wazza.ai and checks it against the SHA-256 in the manifest, builds the few libraries the runtime lacks from their makers' own release files, and installs Wazza OS for your user. Wazza OS then appears in your app menu as Wazza OS. In a terminal, run its commands through Flatpak, for example `flatpak run app.wazza.vm --check`. To update, download the new version's manifest file and run the same `tar` and `flatpak-builder` lines again.
+
+> **The VM's memory limit inside the sandbox**
+>
+> A Flatpak's sandbox cannot start a memory-limited service of your system, which is how Wazza OS keeps each VM inside its memory limit. Inside Flatpak, Wazza OS watches the VM's real memory itself, many times a second, and holds it to the same limit: a VM that reaches it is stopped cleanly (its disk is saved) and Wazza OS says the VM ran out of memory, with **Start again**. Your other apps are protected the same way as in the other formats.
+
+### Nix and NixOS
+
+On any distribution that has Nix with flakes turned on (`experimental-features = nix-command flakes`), download the flake, [wazza-os-nix-flake_0.3.5+git.z1797325001.6606381269b4.tar.gz](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-nix-flake_0.3.5+git.z1797325001.6606381269b4.tar.gz), and install it:
+
+```
+$ curl -fsSLO https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-nix-flake_0.3.5+git.z1797325001.6606381269b4.tar.gz
+$ tar xzf wazza-os-nix-flake_0.3.5+git.z1797325001.6606381269b4.tar.gz
+$ nix profile install "path:$PWD/nix-flake#wazza-os"
+```
+
+Write the line as shown: `path:` takes the folder as it is, and `#wazza-os` names the profile entry that `nix profile upgrade wazza-os` and `nix profile remove wazza-os` use. Keep the `nix-flake` folder: to update, unpack the new version's file in the same place, then run `nix profile upgrade wazza-os`. Wazza OS is not free software, so Nix is told to allow it (`allowUnfree` is set inside the flake). Off NixOS, Wazza OS runs on your distribution's own GTK, WebKitGTK and graphics driver, not on Nix's, so it opens windows and reaches the GPU as any program of your distribution does.
+
+**Fedora**: Nix's own installer is refused by SELinux there. Install Nix with the Determinate installer, then the lines above:
+
+```
+$ curl --proto '=https' --tlsv1.2 -sSfL https://install.determinate.systems/nix | sh -s -- install
+```
+
+**NixOS**: unpack the file where it stays (for example in `/etc/nixos`, with `sudo tar xzf` *file* `-C /etc/nixos`), then add the flake and turn the module on. NixOS has no standard library folders, so the module turns on `nix-ld` with the libraries Wazza OS needs and `envfs`, and installs Wazza OS's udev rules (your account reaches `/dev/kvm`). Wazza OS then runs as it does on any other distribution, on the graphics driver NixOS offers in `/run/opengl-driver`. The module also changes two things for the whole system: it sets `net.core.wmem_max` to 4194304 (4 MB, the most a program may ask for a network socket's send buffer, which the VM's screen uses), and `envfs` serves `/usr/bin` and `/bin` for every program, not only for Wazza OS.
+
+```
+inputs.wazza-os.url = "path:/etc/nixos/nix-flake";
+# in your configuration:
+imports = [ wazza-os.nixosModules.default ];
+programs.wazza-os.enable = true;
+```
+
+Then `sudo nixos-rebuild switch`. To update, unpack the new version's file in the same place (with `sudo`: `/etc/nixos` belongs to root), then run `sudo nix flake update wazza-os --flake /etc/nixos` and `sudo nixos-rebuild switch`.
+
+### Homebrew (Linux)
+
+Wazza OS's Homebrew tap, [wazza-os-homebrew-tap_0.3.5+git.z1797325001.6606381269b4.tar.gz](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-homebrew-tap_0.3.5+git.z1797325001.6606381269b4.tar.gz) (1 KB), holds the cask that installs the AppImage above. Homebrew installs a cask from a tap, so these lines make the unpacked folder a tap of its own, in `~/.local/share/wazza-os-tap`. Keep that folder: updates go through it.
+
+```
+$ curl -fsSLO https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-homebrew-tap_0.3.5+git.z1797325001.6606381269b4.tar.gz
+$ tar xzf wazza-os-homebrew-tap_0.3.5+git.z1797325001.6606381269b4.tar.gz
+$ mkdir -p ~/.local/share/wazza-os-tap && cp -r homebrew-tap/. ~/.local/share/wazza-os-tap/
+$ cd ~/.local/share/wazza-os-tap && git init -q -b main && git add -A && git -c user.name=wazza -c user.email=wazza@localhost commit -qm tap && cd -
+$ brew tap wazza-ai/tap ~/.local/share/wazza-os-tap
+$ brew trust --tap wazza-ai/tap
+$ brew install --cask wazza-ai/tap/wazza-os
+```
+
+Homebrew 7 and later loads a cask only from a tap you trust, so trust it once with `brew trust`; an older Homebrew has no `brew trust`: leave that line out. The cask downloads this version's AppImage from os-downloads.wazza.ai and checks it against its SHA-256. Like the AppImage, Wazza OS then uses your computer's own GTK 3, WebKitGTK 4.1 and libsoup 3, and the programs its VMs need: install them with your distribution's package manager. Wazza OS names the missing ones when it starts, and `wazza-os --check` names the rest.
+
+To update, download and unpack the new version's file as above, copy its `homebrew-tap` folder over the tap, commit it there, then upgrade:
+
+```
+$ cp -r homebrew-tap/. ~/.local/share/wazza-os-tap/
+$ cd ~/.local/share/wazza-os-tap && git add -A && git -c user.name=wazza -c user.email=wazza@localhost commit -qm tap && cd -
+$ brew update
+$ brew upgrade --cask wazza-os
+```
+
+### Build the package yourself: AUR and OBS
+
+The files of the Arch User Repository (AUR) and of the openSUSE Build Service (OBS) build Wazza OS's package on your computer from its tar package:
+
+| System | Download | Build and install |
+|---|---|---|
+| Arch Linux (`PKGBUILD` and `.SRCINFO`) | [wazza-os-aur_0.3.5+git.z1797325001.6606381269b4.tar.gz](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-aur_0.3.5+git.z1797325001.6606381269b4.tar.gz) | `tar xzf wazza-os-aur_0.3.5+git.z1797325001.6606381269b4.tar.gz && cd aur && makepkg -si` |
+| openSUSE (`wazza-os.spec` and `_service`) | [wazza-os-obs_0.3.5+git.z1797325001.6606381269b4.tar.gz](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-obs_0.3.5+git.z1797325001.6606381269b4.tar.gz) | install `rpm-build` first (`sudo zypper install rpm-build`, or `sudo dnf install rpm-build`), then `tar xzf wazza-os-obs_0.3.5+git.z1797325001.6606381269b4.tar.gz && rpmbuild -bb --define "_topdir $HOME/rpmbuild" --undefine=_disable_source_fetch obs/wazza-os.spec`, then install the package it writes in `~/rpmbuild/RPMS` with `sudo zypper install --allow-unsigned-rpm`, as above |
+
+The package they build is removed like the Arch package or the rpm. To update, build the new version's file the same way.
+
+## On Windows 11
+
+Wazza OS for Windows is one setup program, [wazza-os-0.3.5+git.z1797325001.6606381269b4-setup.exe](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-0.3.5+git.z1797325001.6606381269b4-setup.exe) (1.9 GB), for Windows 11 on a 64-bit Intel or AMD PC (x64). It runs Wazza OS in its own WSL 2 distribution, `WazzaOS`, draws through the computer's graphics card with WSL's GPU support, and starts its VMs with KVM inside WSL.
+
+### What Windows needs
+
+- Windows 11, with the processor's virtualization on. Most PCs have it on; if Windows gives WSL none, see [When Windows gives WSL no virtualization](https://os-guide.wazza.ai/install.html#windows-no-virtualization).
+- Enough memory. By default WSL gets half of the PC's memory (you can choose another amount: see [Choose the CPUs, the memory and the graphics card](https://os-guide.wazza.ai/install.html#windows-resources)), and Wazza OS and its VMs live in it. About 12 GB of RAM is the minimum, 16 GB or more is comfortable. On a PC with 8 GB the VM cannot start: Wazza OS says the computer cannot back a VM. If your `.wslconfig` sets `memory=` for WSL, give WSL at least 6 GB. On a 32 GB PC, WSL gets about 15.6 GB and Wazza OS's VMs up to about 9.2 GB of it.
+
+1. Open the setup program. If Windows SmartScreen shows *Windows protected your PC*, click **More info**, then **Run anyway**. Wazza OS installs for your user: its files in `%LOCALAPPDATA%\Programs\Wazza OS`, a desktop and a Start menu icon, and an entry in **Settings › Apps**.
+2. If WSL 2 is missing, the setup downloads Microsoft's own signed WSL package from Microsoft (about 370 MB) and installs it (it checks the package's SHA-256 and signature first) and turns on the Windows features WSL needs. For this part only, Windows asks once for an administrator. Then Windows restarts, and after you sign in the setup goes on by itself in one Wazza OS window until Wazza OS starts. If WSL is already there, nothing restarts; Windows asks for an administrator once only for Remote Control's firewall rule (see [Remote Control and Windows' firewall](https://os-guide.wazza.ai/install.html#windows-firewall)).
+3. On a standard account, Windows asks an administrator of the PC to type their password in that prompt. If the prompt is refused, or the processor's virtualization is off in the firmware (BIOS or UEFI: Intel VT-x or AMD-V/SVM), the setup says so in plain words; turn it on, then open the setup program again.
+4. Every step is written to `%LOCALAPPDATA%\Wazza OS\setup.log`. If a step fails, its message names this file and says what Windows answered.
+5. Start Wazza OS from its icon. The `wazza-os` command and its MCP work in a terminal too. The first start sets up the VM in a few minutes.
+
+### What the setup adds to .wslconfig
+
+WSL keeps the kernel modules the VMs need out of its kernel and loads them only when asked: KVM for your processor (`kvm_intel` or `kvm_amd`), `vhost_vsock` and `vhost_net`. The setup asks WSL to load them in the `[wsl2]` section of your `.wslconfig` (`%USERPROFILE%\.wslconfig`), for example on an Intel PC:
+
+```
+[wsl2]
+networkingMode=mirrored
+loadKernelModules=kvm_intel,vhost_vsock,vhost_net
+nestedVirtualization=true
+```
+
+`networkingMode=mirrored` gives WSL the PC's own network addresses: phones and other computers on your network reach Remote Control directly, and Wazza OS reaches a model server running on Windows at `localhost`. The setup adds it only on Windows 11 22H2 or later with WSL 2.0 or later, and never when your `.wslconfig` already names a `networkingMode` of your own: that one is kept. Without mirrored networking (an older Windows or WSL, or a mode of your own), Remote Control goes through its relay, and a model server on Windows must listen on the network, not only on `127.0.0.1`: Wazza OS then reaches it at Windows' own address.
+
+When you choose fewer CPUs or another amount of memory than WSL 2's default, the same section gets `processors=`*n* and `memory=`*n*`GB`; choosing the default again takes the line out.
+
+This file is WSL's own: its settings apply to every WSL distribution on the PC, not only to Wazza OS. The setup keeps every other line as it was, and the modules you listed yourself on that line. Before its first change it keeps your file as it was beside it, as `.wslconfig.wazza-backup`. When it changes the file, it restarts WSL once so the setting applies: your other WSL distributions and Docker Desktop's engine stop then, so save your work in them first. A WSL older than 2.5.1 has these modules built in, and the setup adds no `loadKernelModules` line there.
+
+### The graphics card on Windows
+
+Wazza OS draws its VMs' screens on the PC's graphics card through WSL's GPU support (`/dev/dxg` and Mesa's d3d12 driver, on your card maker's Windows driver), and apps in the VMs are set to use the card through OpenGL on it. More: [Desktop apps and the GPU](https://os-guide.wazza.ai/gpu-apps.html).
+
+### Remote Control and Windows' firewall
+
+Windows' Hyper-V firewall drops what other devices send to WSL unless a rule lets it in. In its one administrator step the setup adds an inbound rule for WSL only, named `WazzaOS-RemoteControl-UDP` (shown as *Wazza OS Remote Control (UDP …)*): UDP ports 47230 to 47237, Remote Control's direct path. On a PC that had WSL already, Windows asks for an administrator once for it. If that prompt is refused, the setup goes on and Remote Control goes through the relay; open the setup again and answer Yes for the direct path.
+
+### Choose the CPUs, the memory and the graphics card
+
+At the first start, one page shows this PC's CPUs and memory and asks what Wazza OS gets: the CPUs, the memory (in GB) and, on a PC with more than one, the graphics card. The default is WSL 2's own: every CPU, half the memory and Windows' own graphics card. **Keep as they are** keeps it. Later, the same page opens from **Settings › This computer**: the row *CPUs, memory and graphics card from Windows* has a **Choose in Windows** button. WSL 2 takes new CPUs or memory only when it starts again, so the page says first that Wazza OS closes (it shuts its VMs down), that your other WSL 2 distributions close too, and that Wazza OS opens again, and its button says **Restart WSL 2 and use these**. Another graphics card only restarts Wazza OS. On a PC with less than about 12 GB of memory the page says that the VM starts with less memory and runs slower.
+
+### Inside the WazzaOS distribution
+
+The distribution's own `/etc/wsl.conf` applies to `WazzaOS` only:
+
+```
+[user]
+default = wazza
+[automount]
+options = "uid=1000,gid=1000,umask=022,fmask=111"
+```
+
+Your Windows drives are under `/mnt/c`, `/mnt/d` and so on, owned by Wazza OS's user: folders 755, files 644 without the execute bit, so no Windows file runs as a program in Wazza OS. What Wazza OS may do with them is your answer below, never the mount's.
+
+### Your Windows files
+
+Wazza OS's Explorer shows your Windows folder, `C:\Users\`*you*, as *This computer* once you answer its one question: read only, read and write, or no. Until then, and while the answer is *Read only*, Wazza OS and its agents write nothing there; you still edit your files in your own Windows apps. With *Read and write* they may change them too, and *No* hides them. Change the answer in **Settings › Files & sharing › Windows files**. Documents and media open in their own Windows app; programs, scripts, installers and shortcuts are never opened.
+
+### The computer check on Windows
+
+- *KVM*: when WSL has not loaded the KVM module, the row has a **Load KVM** button. Wazza OS then has WSL's administrator load it and checks again.
+- *Graphics driver*: names WSL's GPU, the PC's graphics card through Mesa's d3d12 driver. WSL's virtual `vgem` device and a driver that draws on the processor never count as a GPU. When the VM's screen cannot be drawn on the card, VMs start with software graphics, and the row says so with the fix.
+- *User session*: WSL runs Wazza OS without systemd by its own design; the row says how the VMs run there, nothing is missing.
+
+### When Windows gives WSL no virtualization
+
+Then the computer check says *Windows gives WSL no virtualization*, and the VMs do not start. The cause is one of these:
+
+- Virtualization is off in the PC's firmware. Restart into the firmware settings (UEFI or BIOS), turn on Intel VT-x (Intel Virtualization Technology) or AMD-V (SVM Mode), save, and start Windows again. When it is on, **Task Manager › Performance › CPU** shows *Virtualization: Enabled*.
+- Windows itself runs in a VM, as on a cloud PC or in a VM on another computer. The program that runs that VM must pass nested virtualization to it; many cannot.
+- A Windows update turned it off. One Windows update turned nested virtualization off for WSL on some AMD PCs, and a later one fixed it: install the latest updates in **Settings › Windows Update** and restart.
+
+To update Wazza OS on Windows, run the new version's setup program. It closes Wazza OS, updates it inside its WSL distribution and keeps your VMs, Chats, settings, models and keys. If any step fails, the version you had comes back as it was, with all your files. The same version again changes nothing.
+
+To remove it: **Settings › Apps › Installed apps › Wazza OS › Uninstall**. It removes its files, its icons and its WSL distribution. To use it from your phone or another computer: [Remote Control](https://os-guide.wazza.ai/remote-control.html). Wazza OS in Docker Desktop on Windows: [In Docker](https://os-guide.wazza.ai/docker.html).
+
 ## Start Wazza OS
 
-Open **Wazza OS** from your app menu (Activities, the application launcher, or the start menu of your desktop). Or, in a terminal of your desktop session, run one of these (they are the same program):
+Open **Wazza OS** from your app menu (Activities, the application launcher, or the start menu of your desktop). Or, in a terminal of your desktop session, run:
 
 ```
-$ wazzaos
+$ wazza
 ```
 
-`wazza-os` and `wazza` work too. Only one Wazza OS runs per user: starting it again while it runs goes to the one already running. The very first start shows six setup steps: [The first start](https://os-guide.wazza.ai/first-start.html).
+`wazzaos` and `wazza-os` work too (they are the same program). The Snap starts with `wazza-os`, the Flatpak with `flatpak run app.wazza.vm`, and an AppImage when you run its file. On Windows, open **Wazza OS** from the Start menu. Only one Wazza OS runs per user: starting it again while it runs goes to the one already running. The very first start shows six setup steps: [The first start](https://os-guide.wazza.ai/first-start.html).
 
 ### Move to a new computer
 
-To take your VM with you: on the old computer, back up vm-1 ([Settings › Virtual machines](https://os-guide.wazza.ai/settings-vms.html#backups), **Back up** on its row) and copy the zip from Downloads to the new computer. Install Wazza OS there, then on its first start click **Start from a backup…** and pick the zip: vm-1 starts as it was, with the setup skipped ([The first start › Start from a backup](https://os-guide.wazza.ai/first-start.html#start-from-a-backup)).
+To take your VM with you: on the old computer, back up vm-1 ([Settings › Virtual machines](https://os-guide.wazza.ai/settings-vms.html#backups), **Back up** on its row) and copy the zip from Downloads to the new computer. Install Wazza OS there, then on its first start click **Start from a backup…** and pick the zip: vm-1 starts as it was, without the setup steps ([The first start › Start from a backup](https://os-guide.wazza.ai/first-start.html#start-from-a-backup)).
 
 ## Update Wazza OS
 
-Three ways, all keep your VMs, Chats, sign-ins and settings:
+The deb, rpm, Arch and tar installs update in three ways, all keep your VMs, Chats, sign-ins and settings:
 
-- **From Wazza OS**: Home › Update shows a new version as soon as it is out (it checks every hour); click **Download Update**, then **Install Now** ([The Update page](https://os-guide.wazza.ai/update.html)).
+- **From Wazza OS**: Home › Update shows a new version as soon as it is out (it checks every hour); click **Download Update**, then **Install Now** ([The Update page](https://os-guide.wazza.ai/update.html)). Every update is signed twice, with Ed25519 and SLH-DSA, and installs only when both signatures verify.
 - **With your package manager**: install a new package file (the install command leaves the one it downloads in `/var/tmp/wazza-install`) exactly as above, over the installed one (`sudo apt install ./new.deb`, `sudo dnf install ./new.rpm`, `sudo pacman -U ./new.pkg.tar.zst`, or the new tarball's `sudo ./install.sh`). Then quit and start Wazza OS.
 - **With the install command**: run it again ([Install with one command](https://os-guide.wazza.ai/install.html#install-with-one-command)): it installs the newest version over yours. Then quit and start Wazza OS.
 
+The other formats update the way they were installed ([More ways to install on Linux](https://os-guide.wazza.ai/install.html#more-ways-to-install)): an AppImage, by downloading the new file and replacing the old one; a Snap, by installing the new `.snap` file with the same command; a Flatpak, by building the new version's manifest the same way; Nix and Homebrew, as their sections say. On Windows, run the new version's setup program ([On Windows 11](https://os-guide.wazza.ai/install.html#windows-11)). A Docker image updates by the new image file ([In Docker](https://os-guide.wazza.ai/docker.html)).
+
 > **Never uninstall to update**
 >
-> Removing the package deletes your Wazza OS data (below). To update, or to go back to an older version, install the other package over the one you have.
+> Never uninstall to update: removing the package deletes your Wazza OS data. To update, or to go back to an older version, install the other package over the one you have.
 
 Going back to an older version is a downgrade: Debian and Ubuntu do it with `sudo apt install --allow-downgrades ./older.deb`; Fedora with `sudo dnf downgrade ./older.rpm`; Arch with `sudo pacman -U ./older.pkg.tar.zst`.
 
@@ -494,14 +735,23 @@ Going back to an older version is a downgrade: Debian and Ubuntu do it with `sud
 >
 > Every package's removal stops Wazza OS and its VMs, then deletes Wazza OS's data on this computer: the VMs' disks (and every file you made inside them), Chats, sign-ins and keys, settings, caches. Your own files outside Wazza OS (Documents, Downloads, Desktop…) stay, including `Downloads/From the VM` and VM backups. Back up a VM you want to keep first ([Virtual machines › Backups](https://os-guide.wazza.ai/settings-vms.html#backups)).
 
-| System | Command |
+| Installed as | Remove it with |
 |---|---|
-| Ubuntu, Debian | `sudo apt remove wazza-os` |
-| Fedora | `sudo dnf remove wazza-os` |
-| openSUSE | `sudo zypper remove wazza-os` |
-| Arch | `sudo pacman -R wazza-os` |
-| Tarball | `sudo ./uninstall.sh` (in the unpacked folder) |
-| Any of them | `sudo wazzaos --uninstall`: removes Wazza OS with the system that installed it (apt, dnf, zypper, pacman or the tarball's uninstaller), naming each folder it deletes with its size |
+| deb (Debian, Ubuntu) | `sudo apt remove wazza-os` |
+| rpm (Fedora) | `sudo dnf remove wazza-os` |
+| rpm (openSUSE, also built from the OBS files) | `sudo zypper remove wazza-os` |
+| Arch Linux (also built from the AUR files) | `sudo pacman -R wazza-os` |
+| tar | `sudo wazzaos --uninstall`, or `sudo ./uninstall.sh` in the unpacked folder |
+| AppImage | delete the file |
+| Snap | `sudo snap remove wazza-os` |
+| Flatpak | `flatpak uninstall --user app.wazza.vm` |
+| Nix | `nix profile remove wazza-os` |
+| Homebrew | `brew uninstall --cask wazza-os` |
+| Windows 11 | **Settings › Apps › Installed apps › Wazza OS › Uninstall** |
+| Docker | the steps in [In Docker](https://os-guide.wazza.ai/docker.html) |
+| Any system package | `sudo wazzaos --uninstall`: removes Wazza OS with the system that installed it (apt, dnf, zypper, pacman or the tarball's uninstaller), naming each folder it deletes with its size |
+
+Never uninstall to update: removing the package deletes your Wazza OS data.
 
 To erase Wazza OS's data but keep it installed (a fresh start), use [Settings › This computer › Remove all data](https://os-guide.wazza.ai/settings-computer.html#remove-all-data) instead.
 
@@ -563,7 +813,7 @@ Step 2 of 6 on a computer where everything is present. The list scrolls: the six
 | X11 display (XWayland) | The Wazza OS window and the VM's panes are X11 windows; in a Wayland session that is XWayland. Without a display Wazza OS does not open (on a server, Wazza OS makes its own virtual screen). | Install your distribution's XWayland package, turn XWayland on in your compositor (Hyprland: `xwayland { enabled = true }`; Sway: `xwayland enable`), then log out and back in. |
 | Chat sandbox | Every Chat that runs on your computer (not in the VM) runs inside Wazza OS's sandbox (bubblewrap and Landlock), or does not start. | On Ubuntu: `sudo apparmor_parser -r /etc/apparmor.d/wazza-bwrap` loads Wazza OS's AppArmor rule. If the kernel refuses user namespaces: `sudo sysctl -w kernel.unprivileged_userns_clone=1` (and the same line in `/etc/sysctl.d/60-wazza-userns.conf` to keep it). If the sandbox file is missing: reinstall Wazza OS. *Limited* means Chats run under Landlock alone, with less isolation. |
 | Graphics driver | The VM draws its apps on your computer's graphics card. Without a usable card the VM starts with software graphics (slower), by itself. | Intel and AMD: the kernel's driver (i915/xe, amdgpu) with Mesa; NVIDIA: its driver 495 or newer with `sudo modprobe nvidia-drm`. If the card exists but your account cannot open it: `sudo usermod -aG render "$USER"`, then log out and back in. Or set [VM resources › Graphics › GPU](https://os-guide.wazza.ai/settings-resources.html#graphics) to **None (CPU only)**. |
-| VM display buffers | The VM's picture travels over a socket that needs 4 MiB buffers. Below that, VMs do not start. | `sudo sysctl -w net.core.rmem_max=4194304 net.core.wmem_max=4194304`. The package installs `/usr/lib/sysctl.d/60-wazza.conf`, which sets it at every boot; reinstall Wazza OS if that file is missing. |
+| VM display buffers | Information only: how much of the VM's picture its socket moves per write. VMs start at any size; a larger one moves big pictures in fewer writes. | Never missing, and nothing to set: the VM's display works with your system's own network settings in every install (packages, tar, AppImage, Snap, Homebrew, Nix, Flatpak, Docker). The system packages (deb, rpm, Arch) also raise the limit to 4 MiB at every boot, for fewer writes. |
 
 You can run the same check at any time: [Settings › This computer › Check](https://os-guide.wazza.ai/settings-computer.html#check), or in a terminal `wazza --check` (see [The command line](https://os-guide.wazza.ai/cli.html#check)).
 
@@ -656,11 +906,11 @@ Wazza OS then opens [Home](https://os-guide.wazza.ai/window.html#home) on **Apps
 
 ## Start from a backup
 
-On a new computer (or after [Remove all data](https://os-guide.wazza.ai/settings-computer.html#remove-data)) you can start Wazza OS from a VM backup you made before, a vm-1 already set up with your apps, files and settings, instead of setting up a new one. The setup is skipped: the backup's VM starts as it was.
+On a new computer (or after [Remove all data](https://os-guide.wazza.ai/settings-computer.html#remove-data)) you can start Wazza OS from a VM backup you made before, a vm-1 already set up with your apps, files and settings, instead of setting up a new one. There is no setup to do: the backup's VM starts as it was.
 
 1. On step 1, click **Start from a backup…** (left of **Get started**). A file window opens: **Choose a Wazza OS VM backup**. Pick the backup's zip and click **Choose**. To make a backup on your old computer: [Settings › Virtual machines › Backups](https://os-guide.wazza.ai/settings-vms.html#backups).
 2. The card asks **Start from this backup?** and says what the zip holds (the VM it was made from, when, its size). Click **Start from this backup**, or **Back** for the normal first start.
-3. **Starting vm-1 from your backup**: the new vm-1 this first start began is stopped at once, the backup is read and checked, its disk takes vm-1's place and vm-1 starts on it. Steps 2 to 5 are skipped: the backup's VM brings its own apps and files. Your Wazza OS account and your API keys belong to this computer, not to the VM: add them afterwards in [Sign in, plans and API keys](https://os-guide.wazza.ai/signin.html).
+3. **Starting vm-1 from your backup**: the new vm-1 this first start began is stopped at once, the backup is read and checked, its disk takes vm-1's place and vm-1 starts on it. Steps 2 to 5 do not show: the backup's VM brings its own apps and files. Your Wazza OS account and your API keys belong to this computer, not to the VM: add them afterwards in [Sign in, plans and API keys](https://os-guide.wazza.ai/signin.html).
 4. **Starting your computer from the backup** follows vm-1's start, then **Open Wazza OS** opens it, as in step 6.
 
 Wazza OS refuses, in plain words, a zip that is not a Wazza OS VM backup and a backup made on another base image (another version's VM system): the Welcome comes back with *Not started from …* and why, and **Get started** goes on with the normal first start. If the backup's disk does not start, the new vm-1 is put back, and the Welcome says so the same way.
@@ -671,7 +921,7 @@ From a terminal, on a new computer, start Wazza OS from a backup directly: `wazz
 
 - Every later start shows only the startup card (the stages of step 6) and then your tabs as you left them.
 - Open a Chat and talk to an agent: [Quick start](https://os-guide.wazza.ai/quick-start.html).
-- Connect a model if you skipped steps 3 and 4: [Sign in, plans and API keys](https://os-guide.wazza.ai/signin.html).
+- Connect a model if you did not connect one in steps 3 and 4: [Sign in, plans and API keys](https://os-guide.wazza.ai/signin.html).
 
 ## Run the first start again
 
@@ -848,7 +1098,80 @@ Address: https://os-guide.wazza.ai/whats-new.html
 
 # What's new
 
-Wazza OS 0.3.4: talk over the voice, crews of specialists that start when a request needs them, several AI sessions at once, long goals, 31 more apps, and a new download host. Below it: what changed in 0.3.3, in 0.3.1 and in 0.3.
+Wazza OS 0.3.5: use Wazza OS from your phone, tablet, another computer or a browser with the new Wazza OS Remote Control apps for Windows, macOS, Linux, Android, iPhone and iPad, end-to-end encrypted with post-quantum methods; packages less than half the size; new ways to install (AppImage, Snap, Flatpak and the Windows 11 setup program); and Wazza OS in 12 Docker images. Below it: what changed in 0.3.4, in 0.3.3, in 0.3.1 and in 0.3.
+
+## 0.3.5: what you can do now
+
+### Remote Control
+
+More: [Remote Control](https://os-guide.wazza.ai/remote-control.html).
+
+- The new Wazza OS Remote Control app shows Wazza OS on your phone, your tablet, another computer or in a browser, and you use it there with the keyboard, the mouse or touch.
+- Pair each device once in Settings › This computer › Remote control: scan the QR code Wazza OS shows, or open its link on the device. A code works once, within 2 minutes, and the device shows your computer's name and fingerprint, so you can check that they match.
+- Get the Wazza OS Remote Control app (version 0.1.0) for Windows (x64 and Arm), macOS (Apple silicon and Intel), Linux (deb for x86_64 and Arm, and an AppImage), Android, and iPhone and iPad. More: [Remote Control](https://os-guide.wazza.ai/remote-control.html).
+- Every Wazza OS carries the web Remote Control app and serves it itself: deb, rpm, Arch, tar, AppImage, Snap, Flatpak, Nix, Docker and Windows. A phone, tablet or other computer needs only a browser: the pairing code opens the Wazza OS Remote Control page, which connects to your computer. Remote Control stays off until you turn it on in Settings.
+- The Android app is now signed with Wazza OS's own release key. If you installed an earlier test build of it, uninstall that once, then install this one.
+- Everything between your device and your computer is end-to-end encrypted with post-quantum methods ([Encryption](https://os-guide.wazza.ai/whats-new.html#n035-encryption)).
+- Your devices find your computer at its own wazza.page address, or through wazzaremote.page when that can't be reached. The picture then goes straight between them, or through a relay when a network blocks the direct way.
+- Drop files on the picture to send them to the computer's Downloads folder, copy and paste between the device and the computer, hear the computer's sound, and use the device's microphone in your VMs and in Voice.
+- A smooth picture on slow and unsteady links. It adapts to your network, repairs what the network loses, keeps the sound with the picture, and uses AV1 or H.264, whichever your device decodes in time.
+- The picture fills the window or the phone's screen, whatever its shape, with a Full screen button. Choose Auto, Quality or Performance, a frame rate up to 120, a picture size up to 7680 x 4320, and frame generation.
+- On a phone or in a small window, Wazza OS lays itself out for that screen, and the phone's keyboard types into it.
+- The app keeps your computers and connects again in one tap. When Wazza OS is closed, a paired device starts it.
+- In Settings, rename a paired device, let it only view or fully control, remove it, or report it. While a device is connected, Wazza OS shows a bar with its name and Disconnect.
+- Pair from a terminal with `wazza remote pair`, or let an agent do it with the Wazza OS MCP's remote tool. On a server or in Docker with no screen, Wazza OS draws on its own screen, 1920 x 1080 unless you choose another size, and your devices show it.
+
+### Encryption
+
+Everything between your device and your computer is end-to-end encrypted with post-quantum methods:
+
+- Key exchange: a hybrid X25519 + HQC-5 key exchange for every pairing and every session. HQC-5 is post-quantum and code-based, and the session stays secret if either half holds.
+- Encryption: ChaCha20-Poly1305 end to end, inside WebRTC's own DTLS. Keys are derived with SHA-384 and HKDF-SHA-384.
+- Identity: your computer proves itself with a post-quantum, hash-based SLH-DSA signature (FIPS 205). Pairing codes work once and expire after 2 minutes.
+- The meeting point and the relay see only sizes and timing, never contents. TLS to the meeting point prefers post-quantum key exchange.
+- The names service uses the same hybrid X25519 + HQC-5 key exchange, with its server key pinned in the apps.
+- Updates: every Wazza OS update installed in the app (deb, rpm, Arch and tar installs) is signed twice, with Ed25519 and SLH-DSA, and installs only when both signatures verify.
+- Keys on your computer: Remote Control's keys are stored encrypted (ChaCha20-Poly1305) in a file only your account can read, and secrets are wiped from memory after use.
+
+### Smaller packages
+
+- The packages are less than half their old size, about 1.6 GB instead of 4.3 GB. The VM image comes compressed and is unpacked once while Wazza OS installs.
+- Programs nothing used are gone from the VM image, and Hermes is set up from the package at a VM's first start instead of being stored twice.
+- Chromium in your VMs is a normal package instead of a snap, still installed and ready, and your browser profile moves with it.
+- The VM's newer kernel now comes in the VM image, so a first start installs no kernel and does not restart the VM for it.
+
+### Windows and Docker
+
+- A new setup program installs Wazza OS on Windows 11 ([On Windows 11](https://os-guide.wazza.ai/install.html#windows-11)). When WSL is missing, it downloads Microsoft's own signed WSL package from Microsoft (about 370 MB) and installs it, asks for the administrator once, restarts Windows and goes on by itself in one Wazza OS window.
+- Open a newer setup to update Wazza OS on the PC. It closes Wazza OS, updates it inside WSL and keeps your VMs, Chats, settings, models and keys; if anything fails, the version you had comes back as it was.
+- Wazza OS runs in its own WSL distribution, uses the computer's graphics card through WSL and has WSL load the KVM module its VMs need. WSL gets half the PC's memory by default: about 12 GB of RAM is the minimum, 16 GB is comfortable, 8 GB is not enough.
+- The setup adds `loadKernelModules`, `nestedVirtualization=true` and `networkingMode=mirrored` to your `.wslconfig`, which applies to every WSL distribution on the PC. It keeps your other lines, and your file as it was beside it, as `.wslconfig.wazza-backup`. More: [What the setup adds to .wslconfig](https://os-guide.wazza.ai/install.html#windows-wslconfig).
+- The computer check knows WSL. When WSL has not loaded KVM, its **Load KVM** button has WSL load it. Graphics names the PC's graphics card through WSL and never takes WSL's virtual vgem device or a software driver for a GPU. No systemd is normal there. More: [The computer check on Windows](https://os-guide.wazza.ai/install.html#windows-computer-check).
+- See your Windows files (your folder `C:\Users\`*you*) in Wazza OS's Explorer once you allow it, and change the answer in **Settings › Files & sharing › Windows files**. Documents and media open in their Windows app; programs never open. With *Read only*, Wazza OS and its agents write nothing in your Windows files, and you still edit them in your own Windows apps. With *Read and write* they may change them too; *No* hides them. More: [Your Windows files](https://os-guide.wazza.ai/install.html#windows-files).
+- At the first start, choose the CPUs, the memory and, on a PC with more than one, the graphics card Wazza OS gets; later in **Settings › This computer › Choose in Windows**. WSL 2's own is the default: every CPU, half the memory. A change restarts WSL 2, said first. More: [Choose the CPUs, the memory and the graphics card](https://os-guide.wazza.ai/install.html#windows-resources).
+- Remote Control pairs a phone or another computer on the PC's own network directly: WSL runs with mirrored networking, and the setup lets Remote Control's UDP ports 47230 to 47237 in through Windows' Hyper-V firewall, asking for an administrator once, even with WSL there. More: [Remote Control and Windows' firewall](https://os-guide.wazza.ai/install.html#windows-firewall).
+- Wazza OS reaches a model server on Windows at `localhost`, and model APIs on the internet work as on Linux. Without mirrored networking, Remote Control goes through the relay, and a model server on Windows must listen on the network, not only on `127.0.0.1`.
+- Run Wazza OS in Docker: 12 images, each the whole Wazza OS for x86_64, in a container or in a microVM with its own kernel, drawing on the processor, an AMD or Intel graphics card, or an NVIDIA graphics card. Each one comes with a window on your screen (`gui`) or with its own virtual screen (`headless`), watched with Remote Control. All 12 run on Linux. The two processor container images, `cpu-container-gui` and `cpu-container-headless`, also run on Windows 11 (Docker Desktop with WSL 2) and on a Mac (Docker Desktop, with XQuartz for the window).
+- Each image is one file of about 1.9 GB on os-downloads.wazza.ai: download only the one you need and load it with `docker load`. Every image carries its own start line for Linux; `cpu-container-gui` and `cpu-container-headless` also carry the start lines for Windows and a Mac. More: [In Docker](https://os-guide.wazza.ai/docker.html).
+
+### Install and update
+
+- New ways to install: AppImage, Snap, Flatpak, Nix (NixOS too), Homebrew and the Windows 11 setup program, each with its files on os-downloads.wazza.ai. On Arch Linux and openSUSE you can also build the package yourself from its AUR or OBS files. More: [Download Wazza OS 0.3.5](https://os-guide.wazza.ai/install.html#download-files).
+- A VM's screen works with your system's own network settings, so no install needs an administrator step for it: the tar, the new formats and Docker included.
+- Wazza OS 0.3.4 updates to 0.3.5 in the app and keeps every VM, file, app and browser profile. Every update installed in the app is signed twice, with Ed25519 and SLH-DSA, and installs only when both signatures verify.
+- Each install updates the way it was installed: [How each install updates](https://os-guide.wazza.ai/update.html#how-each-install-updates).
+
+## 0.3.5: what's fixed
+
+- A start that fails before its VM boots says why, with Copy details and Start again, never an endless Getting ready.
+- A VM has sound at once on a computer whose sound server had not started yet.
+- A VM's update or install cut off midway is completed first, so its next updates go through.
+- A VM whose disk grows while it starts no longer fails its start.
+- Stop always ends Wazza OS, also while another Stop is running.
+- Wazza OS keeps working when the computer reaches its limit of watched folders.
+- Files in a VM no longer closes when you press Space after clearing the selection.
+- A VM that restarts during its first start goes on instead of ending, and an install or app that finished on a slower computer is no longer reported as failed.
+- Many smaller fixes to installs, updates, VM starts and the window.
 
 ## 0.3.4: what you can do now
 
@@ -959,16 +1282,6 @@ More: [Chats › Long goals](https://os-guide.wazza.ai/chats.html#long-goals).
 - When a model's provider is busy (429, 503, 529), Wazza OS waits the time it asked for before trying again.
 - An update download left behind after installing from the website (about 4 GB) is removed.
 - Many smaller fixes to app starts, installs and the Chat's tools.
-
-## 0.3.4: known issues
-
-- With 'AI sessions at once' set to a number (Unlimited by default), a crew agent paused for another Chat may stop instead of going on; its lead then finishes alone. Set it back to Unlimited, or type 'go on' in that agent's tab.
-- With two VMs open, a Voice Chat can't use its own VM's files, terminal or apps while the window shows the other VM. Show its VM again, then ask again.
-- Going back to an older version can cost a VM its desktop. This can happen if an app you installed there, such as ParaView or QGIS, upgraded the VM's Python packages. Updating Wazza OS again brings it back.
-- Wazza OS 0.3.3 and older cannot take this update in the app: install 0.3.4 from the website. See [Updating from Wazza OS 0.3.3 and older](https://os-guide.wazza.ai/update.html#updating-from-wazza-os-0-3-3-and-older).
-- On a very busy computer the online sign-in can stay on 'Waiting...': press Cancel on the Sign in card, then use Email and password (an account made with Google: Log in / Sign up online, then On this computer). See [Sign in › Your Wazza OS account](https://os-guide.wazza.ai/signin.html#your-wazza-os-account).
-- If a Chat says 'Could not open Chat ... HOST_MCP_WIRE_OWNER_REPLACED', stop the VM and start it again. See [Troubleshooting › A Chat does not answer](https://os-guide.wazza.ai/troubleshooting.html#a-chat-does-not-answer).
-- If your earlier Wazza OS had downloaded an update in the app that you never installed, and you then installed 0.3.4 from the website, that download stays in ~/.cache/wazza/data/app-update as a file named archive-….deb (or .rpm, .pkg.tar.zst, .tar.zst), about 4 GB. 0.3.4 no longer uses it: once 0.3.4 is running and no update is being downloaded or installed, you can delete it. See [Updating from Wazza OS 0.3.3 and older](https://os-guide.wazza.ai/update.html#updating-from-wazza-os-0-3-3-and-older).
 
 ## 0.3.3 in short
 
@@ -1683,7 +1996,7 @@ Version 0.3 (build 485dbf2b8dbf) brought these changes since version 0.2.0 (buil
 - --force stays off the usage line (an agent tool's table mirrors it); a stop the window did not take names it.
 - A hold never covers a folder under the user's mount places (/mnt, /media; /run already).
 - The person's explicit hard stop, vm stop vm-N --force / {force: true}, stays a choice.
-- A Start that skipped its memory admission never launches a new generation.
+- A Start that bypassed its memory admission never launches a new generation.
 - Gc and the trash never delete a version a process still uses through a lazily detached root view.
 - The low-memory notice also goes once the boot page sees the VM QEMU running.
 - Vm-scope keeps the last good window list when a round's read fails.
@@ -1960,7 +2273,7 @@ Version 0.3 (build 485dbf2b8dbf) brought these changes since version 0.2.0 (buil
 - The step runner says an archive that sends nothing while the VM connects to it as the archive's, cause archive_unanswered, and passes the host's place to its steps.
 - A version made current again starts as it was installed.
 - A stop refused while an app install runs answers its own code and the install's app and VM as fields, its words unchanged.
-- Memory.auto never gives a busy guest's RAM back while its CPU use, which is being read, is not yet read over the shrink's window (hold busy_unread).
+- Memory.auto never gives a busy guest's RAM back while its CPU use over the shrink's window is still being read (hold busy_unread).
 - A tab exec refused before dispatch for its whole bound answers the typed exhausted admission wherever the bound ran out.
 - The unsaved default takes the offered set's word too, and new Chats drop a default only on that word.
 - A VM folder nine or more levels below the home folder lists, opens, copies, renames, moves and deletes like any other.
@@ -2072,7 +2385,7 @@ Version 0.3 (build 485dbf2b8dbf) brought these changes since version 0.2.0 (buil
 - The strip says every press it receives (debug build only).
 - ONE debug line at the Desktop pane's drop refusal (debug build only).
 - (b) re-leg fix (A): a head retired after its observe tells the source history nothing (seam 1, as every post-observe discard).
-- The visible broker's install check runs on every privileged path in fixture mode too, on its unit's tree laid out as the installers lay it out; never skipped.
+- The visible broker's install check runs on every privileged path in fixture mode too, on its unit's tree laid out as the installers lay it out; it always runs.
 - (b), the Rust half: Wazza OS's DEBUG build passes --debug-log to the visible broker's privileged prepare; a RELEASE build's argv is unchanged, byte for byte.
 - (b) step 3,: the ordered producer never parks on the visible action's hold of ACTION.
 - A visible action on an ordered D-Bus route takes its frames from the native producer's tap ((b)'s person path).
@@ -2312,7 +2625,7 @@ Version 0.3 (build 485dbf2b8dbf) brought these changes since version 0.2.0 (buil
 - (a) review MEDIUM, the safe half: while ending, no new background turn and no due yield; test isolation.
 - An answer clears the kept words; the unit shows the old shape's red.
 - (a): from a SIGTERM no new tab work is dispatched, and the termination sweep's reads go next.
-- A probe without an answer in time is "not yet" in the wait; GTK's start failure is.
+- A probe without an answer in time counts as still waiting, not as a failure; GTK's start failure counts as one.
 - The start waits for Wazza OS's own X display; GTK starts before tauri, never a panic.
 - The helper's probe connects, and probe-x11 asks Wazza OS's own X display.
 - The build writes its interface bundle under a lock.
@@ -2961,7 +3274,7 @@ Version 0.3 (build 485dbf2b8dbf) brought these changes since version 0.2.0 (buil
 - The streaming-viewport source test waits for each event it observes, never a fixed time.
 - Test-only: the test reads the blink on the clock its timer runs on.
 - Test only: the isolated-start tests count only their producer's own launch.
-- A stop never loses a record the seal had not yet written.
+- A stop never loses a record the seal was still to write.
 - A stopped seal keeps its records; one exit shape.
 - The seal keeps a capped caller's cgroup; it cleans up on a signal.
 - The UI suite's files and the UI gate's solo reruns run SEALED.
@@ -3183,7 +3496,7 @@ Version 0.3 (build 485dbf2b8dbf) brought these changes since version 0.2.0 (buil
 - The typed words read inside LibreOffice's AutoRecovery backups before Writer reopens, and whether AutoRecovery ran after the typing.
 - LibreOffice Writer as the second unsaved app, its Document Recovery, words and file sha after restart, as facts.
 - Test: the installer regression fixture gives the plan a real `date`.
-- The restart probes' total is capped at 120 s, later questions say 'probe skipped: budget'.
+- The restart probes' total is capped at 120 s; later questions say that the probes' time budget is used up.
 - The person's Desktop discard by owner rule: own editor ends, a shared (sticky) app keeps running and is named, a guest-exec app keeps the tab open with why.
 - The key injector counters per try and read-only focus probe on keys that did nothing (, BLOCKER-2b).
 - Two units take the apply wait's id, as (a)'s ApplyBackend.busy does.
@@ -3306,10 +3619,10 @@ Version 0.3 (build 485dbf2b8dbf) brought these changes since version 0.2.0 (buil
 - F1_guard_steps: a change the person's keys did not make is never a green guard_unsaved.
 - (harness) osrows: restore the three helpers uflow puts into the VM.
 - Perf_ab_summary: a missing CPU read is no 0; the 300 s idle CPU read is printed.
-- A failed check makes a test row a failure even when it is then marked not run or skipped.
+- A failed check makes a test row a failure, whatever mark the row gets after it.
 - Osrows: restore the three helpers uflow puts into the VM.
 - Perf_ab_summary: a missing CPU read is no 0; print the 300 s idle CPU read.
-- A failed check makes a test row a failure even when it is then marked not run or skipped.
+- A failed check makes a test row a failure, whatever mark the row gets after it.
 - Apt-get -q install waits for the open tab like any install.
 - The run's own steps and its verdict script, committed before any data.
 - Flash_hidden with no refresh race is, never green.
@@ -3397,7 +3710,7 @@ Version 0.3 (build 485dbf2b8dbf) brought these changes since version 0.2.0 (buil
 - The update-path gate's bundle rule and the bundle's publication pipeline.
 - The lab update feed for the seamless-update E2E, in the repository.
 - The publisher accepts the two bucket-root files final4's go-live left.
-- Every secret comes from Bitwarden; none is in the tree (the forge maintainer,).
+- Every secret comes from Bitwarden; none is in the tree.
 
 ## Docs and guide
 
@@ -3870,10 +4183,6 @@ The card at the top: *Keeps your Chats, skills and settings in sync, and adds Wa
 
 - **Email and password**: the form for an account you have.
 - **Log in / Sign up online**: asks where to open the website: **In the VM's browser** (Wazza OS's private sign-in tab; log in or sign up with your email or Google; you are signed in by itself) or **On this computer** (your own browser opens the Google sign-in; paste back the address you land on). The same choices as in [the first start](https://os-guide.wazza.ai/first-start.html#log-in-or-sign-up-online).
-
-> **Known issue in 0.3.4**
->
-> On a very busy computer the online sign-in can stay on 'Waiting...': press Cancel on the Sign in card, then use Email and password (an account made with Google: Log in / Sign up online, then On this computer).
 
 Earlier versions signed you in on a test website by default; Wazza OS now uses wazza.ai alone. After an update from one of them it says once, as a notice: *Wazza OS now uses wazza.ai: sign in again*. Sign in with this card.
 
@@ -5333,6 +5642,213 @@ $ wazza --gui clipboard files
 
 ---
 
+Page: Remote Control: phone, tablet, browser (Connect and automate)
+Address: https://os-guide.wazza.ai/remote-control.html
+
+# Remote Control
+
+Wazza OS Remote Control shows Wazza OS on your phone, your tablet, another computer or in a browser, and you use it there with the keyboard, the mouse or touch. Each device is paired once with a code, and everything between it and your computer is end-to-end encrypted with post-quantum methods.
+
+## What you need
+
+- Wazza OS 0.3.5 or later on the computer you want to use, on its desktop, on a server or in Docker, with **Remote control** turned on. It stays off until you turn it on in Settings.
+- On the device: the Wazza OS Remote Control app, or a recent Chrome, Edge, Firefox or Safari (nothing to install).
+- Both online. They don't need to be on the same network.
+
+| Device | The app |
+|---|---|
+| Linux | x86_64 or arm64 (deb), x86_64 (AppImage) |
+| Windows | x64 or Arm |
+| Mac | Apple silicon or Intel, in one universal app |
+| Android | One universal apk for phones and tablets |
+| iPhone and iPad | Installed from a computer with AltStore or Sideloadly |
+| Any device with a browser | Nothing to install: the web app (below) |
+
+## The web app, in every Wazza OS
+
+Every Wazza OS install carries the web Remote Control app and serves it itself: the deb, rpm, Arch, tar, AppImage, Snap, Flatpak, Nix, Docker and Windows installs alike. Once **Remote control** is on, a phone, a tablet or another computer needs only a browser: the pairing code opens the Wazza OS Remote Control page, which connects to the computer. The page is `https://`*name*`.wazza.page` when the computer holds a `wazza.page` name (see [How it connects](https://os-guide.wazza.ai/remote-control.html#how-it-connects)), and [wazzaremote.page](https://wazzaremote.page) otherwise.
+
+## Install the app
+
+The Wazza OS Remote Control apps are version 0.1.0. Each link below downloads the file for that device.
+
+| Device | Download |
+|---|---|
+| Linux, Intel or AMD (Debian, Ubuntu) | [`wazza-os-remote-control_0.1.0_amd64.deb`](https://os-downloads.wazza.ai/download/0.1.0-remote.6606381269b4/wazza-os-remote-control_0.1.0_amd64.deb) |
+| Linux, Intel or AMD (any distribution) | [`wazza-os-remote-control_0.1.0_amd64.AppImage`](https://os-downloads.wazza.ai/download/0.1.0-remote.6606381269b4/wazza-os-remote-control_0.1.0_amd64.AppImage) |
+| Linux on Arm (arm64: Debian, Ubuntu) | [`wazza-os-remote-control_0.1.0_arm64.deb`](https://os-downloads.wazza.ai/download/0.1.0-remote.6606381269b4/wazza-os-remote-control_0.1.0_arm64.deb) |
+| Windows, Intel or AMD (x64) | [`wazza-os-remote-control_0.1.0_x64-setup.exe`](https://os-downloads.wazza.ai/download/0.1.0-remote.6606381269b4/wazza-os-remote-control_0.1.0_x64-setup.exe) |
+| Windows on Arm | [`wazza-os-remote-control_0.1.0_arm64-setup.exe`](https://os-downloads.wazza.ai/download/0.1.0-remote.6606381269b4/wazza-os-remote-control_0.1.0_arm64-setup.exe) |
+| Mac, Apple silicon or Intel | [`wazza-os-remote-control_0.1.0_universal.zip`](https://os-downloads.wazza.ai/download/0.1.0-remote.6606381269b4/wazza-os-remote-control_0.1.0_universal.zip) |
+| Android phone or tablet | [`wazza-os-remote-control_0.1.0_universal.apk`](https://os-downloads.wazza.ai/download/0.1.0-remote.6606381269b4/wazza-os-remote-control_0.1.0_universal.apk) |
+| iPhone and iPad | [`wazza-os-remote-control_0.1.0_arm64.ipa`](https://os-downloads.wazza.ai/download/0.1.0-remote.6606381269b4/wazza-os-remote-control_0.1.0_arm64.ipa) |
+
+### Linux
+
+The deb, on Debian, Ubuntu and their relatives (on an Arm computer, `wazza-os-remote-control_0.1.0_arm64.deb`):
+
+```
+$ sudo apt install ./wazza-os-remote-control_0.1.0_amd64.deb
+```
+
+The AppImage, on any distribution: make it executable, then open it.
+
+```
+$ chmod +x wazza-os-remote-control_0.1.0_amd64.AppImage
+$ ./wazza-os-remote-control_0.1.0_amd64.AppImage
+```
+
+### Windows
+
+1. Open `wazza-os-remote-control_0.1.0_x64-setup.exe` (on Windows on Arm, `wazza-os-remote-control_0.1.0_arm64-setup.exe`).
+2. When Windows shows **Windows protected your PC**, click **More info**, then **Run anyway**.
+3. Follow the setup.
+
+### Mac
+
+1. Unzip `wazza-os-remote-control_0.1.0_universal.zip` and move the app to Applications.
+2. The first time, right-click the app and choose **Open**. Or open **System Settings › Privacy & Security** and click **Open Anyway**.
+
+### Android
+
+1. On the phone or tablet, download `wazza-os-remote-control_0.1.0_universal.apk` and open it.
+2. When Android asks, allow **Install unknown apps** for the browser or the file manager you opened it with, then install the app.
+
+### iPhone and iPad
+
+1. On a computer, install [AltStore](https://altstore.io/) or [Sideloadly](https://sideloadly.io/).
+2. With it, sideload `wazza-os-remote-control_0.1.0_arm64.ipa` onto the iPhone or iPad. AltStore and Sideloadly sign the app with your own Apple ID.
+3. With a free Apple ID, refresh the app in AltStore or Sideloadly every 7 days.
+
+Or use the browser on the iPhone or iPad: nothing to install (see [The web app](https://os-guide.wazza.ai/remote-control.html#the-web-app)).
+
+The first time it opens, the app asks for this device's name. Wazza OS shows this name in its list of paired devices.
+
+![The Android app's first screen: Wazza OS Remote Control, Control Wazza OS from this device; the card Name this device with the field Device name holding Android device, and the Continue button.](https://os-guide.wazza.ai/img/remote-app-name.webp)
+
+The first screen of the app (Android). Change the name, then Continue.
+
+## Turn it on and pair a device
+
+Pair each device once.
+
+1. On the computer, open Wazza OS, then **Settings › This computer › Remote control**. Turn **Remote control** on: the row **This computer** shows its name and fingerprint. Click **Pair a device…**, read the warning, then tick **This is my own device**: the QR code appears only then. Turn on **View only** if the device should only watch (it can then read files and chats through Wazza OS, but can't use this computer).
+2. On the phone, tablet or other computer, open **Wazza OS Remote Control**. Tap **Scan the code**, or paste the link (from **Copy link** on the computer) into **Pairing link** and tap **Pair**.
+3. Check that the characters the app shows match the ones in the computer's Remote control settings, then tap **Pair**. The session starts. Click **Done** on the computer.
+4. From then on, the computer stays in the app's list: open the app and pick it.
+
+**In a browser, without the app:** scan the code with the phone's camera, or open the link. The Wazza OS Remote Control page opens in the browser (`https://`*name*`.wazza.page` when the computer holds a `wazza.page` name, otherwise [wazzaremote.page](https://wazzaremote.page)) and connects to the computer.
+
+> **A code is for one device**
+>
+> A code works once, within 2 minutes; the dialog shows a new one every minute while it is open, and closing it ends its codes. Only scan a code you made yourself. Agents never see it: their screenshots and recordings blank it, and while an agent records the window, the dialog shows no code and offers **Stop recording**. The link is copied only to this computer's clipboard, never to a VM's.
+
+From a terminal, on a server too: `wazza remote pair` prints the QR code, the fingerprint and the link (options: `--view-only`, `--ttl SECONDS`, `--link`, `--json`, `--png FILE`). An agent can pair through the Wazza OS MCP's [`remote` tool](https://os-guide.wazza.ai/mcp-tools.html#tool-remote). In Docker: `docker exec -u wazza wazza wazza remote pair`, and in a microVM image `docker exec wazza wazza-krun exec wazza remote pair` (see [In Docker](https://os-guide.wazza.ai/docker.html)).
+
+## Use Wazza OS from the device
+
+The picture fills the app's window, the browser page or the phone's screen, whatever its shape: Wazza OS lays its window out for that screen. On a phone, Wazza OS shows its compact layout, and the phone's keyboard types into it.
+
+![A browser showing Wazza OS's first start card over the whole page, with the connection details at the top right, the notice Sent wazza-os-remote-control-e2e.txt to the computer's Downloads at the top, and the bar at the bottom: Keyboard, Paste, Copy from computer, Send files, Sound, Quality: auto, Full screen, Computers, Disconnect.](https://os-guide.wazza.ai/img/remote-browser-session.webp)
+
+A session in a browser (Wazza OS 0.3.5 test run): the bar at the bottom, the connection details at the top right.
+
+- **Keyboard**: opens the device's keyboard. On a phone, **Trackpad** turns your finger into a cursor you move.
+- **Paste** sends this device's copied text to the computer; **Copy from computer** takes the computer's.
+- **Send files**, or drop files on the picture: they go to the computer's Downloads folder, in its `Wazza OS Remote Control` folder.
+- **Sound**: hear the computer on this device.
+- **Quality**: the picture's priority for this session.
+- **Full screen** (where the browser or the app allows it), **Computers** (end this session and choose a computer) and **Disconnect**.
+
+![A phone's browser showing Wazza OS's first start card laid out for the phone, with the bar at the top: Keyboard, Trackpad, Paste, Copy from computer, and the connection details under it.](https://os-guide.wazza.ai/img/remote-phone-session.webp)
+
+On a phone, the bar is at the top and every button is big enough for a finger.
+
+The app keeps the computers you paired: the next time, pick one and it connects in one tap. If Wazza OS is closed on that computer, the device starts it (**Starting Wazza OS on your computer…**).
+
+On the computer, while a device is connected, a bar shows **Remote control:** *device* **is connected**, with **View only**, **Full control** and **Disconnect**. Nobody can hide it.
+
+## Sound and microphone
+
+In **Settings › This computer › Sound**, choose where Wazza OS's sound plays while a device listens (this computer or the device) and which microphone your VMs and Voice hear (this computer's or the device's). A connected device's row in **Remote control** has the same two choices.
+
+## How it connects
+
+- **Your computer's own address first.** Wazza OS takes a free `wazza.page` name for your computer (**Settings › This computer › Remote control › Address**; **Take a wazza.page name** or **Leave the name**). Your devices look for the computer there first, and the pairing code opens `https://`*name*`.wazza.page`.
+- **The backup: wazzaremote.page.** When the computer holds no name, or the name can't be reached, the devices meet your computer through [wazzaremote.page](https://wazzaremote.page), Wazza OS's own meeting point. It passes only sealed messages it can't read.
+- **Direct, else relayed.** Once they have met, the picture, sound and input go straight between the device and the computer. When a network blocks that, they go through a relay, still end-to-end encrypted.
+- **Your own meeting point.** **Rendezvous** in the same Settings section takes the address of one you run; empty, Wazza OS's own is used. In the app, **Connection service (advanced)** does the same on the device.
+
+## Post-quantum encryption
+
+Everything between your device and your computer is end-to-end encrypted with post-quantum methods:
+
+- **Key exchange.** Every pairing and every session makes fresh keys with a hybrid key exchange: X25519 together with HQC-5, a code-based post-quantum method that doesn't rely on lattices. The session stays secret if either half holds.
+- **Encryption.** ChaCha20-Poly1305 end to end, inside WebRTC's own DTLS. The keys are derived with SHA-384 and HKDF-SHA-384.
+- **Identity.** The computer proves it is yours with SLH-DSA (FIPS 205), a hash-based post-quantum signature: the fingerprint you check when you pair is that key's. Pairing codes work once and expire after 2 minutes.
+- **The meeting point and the relay.** They see only sizes and timing, never contents. TLS to the meeting point prefers a post-quantum key exchange.
+- **The names service.** The same hybrid X25519 + HQC-5 key exchange, with its server key pinned in the apps.
+- **Keys on the computer.** Remote Control's keys are stored encrypted (ChaCha20-Poly1305) in a file only your user can open, and secrets are wiped from memory after use.
+- **Updates.** Every in-app Wazza OS update (deb, rpm, Arch and tar installs) is signed twice, with Ed25519 and SLH-DSA, and installs only when both signatures verify.
+
+The app's settings name the method in their last line.
+
+## The app's settings
+
+![The app's Settings in its Light theme: Appearance with Theme and Glass; Session with Sync clipboard ticked and its explanation, Touch set to Direct: the finger is the pointer, Frame rate Up to 120 frames a second, Frame generation Off and its explanation, and Resolution Other size with 3440x1440.](https://os-guide.wazza.ai/img/remote-app-settings.webp)
+
+The app's Settings (Android, Light theme).
+
+| Setting | What it does |
+|---|---|
+| **Theme**, **Glass** | The app's look: follow Wazza OS's, Deep dark, Light, or match the system. |
+| **Sync clipboard** | The computer's copied text comes to this device while a session runs. This device's text goes to the computer only when you paste. |
+| **Touch** | **Direct**: the finger is the pointer. **Trackpad**: the finger moves a cursor. |
+| **Frame rate** | The most frames a second the computer sends, up to 120. |
+| **Frame generation** | Off, Auto (when this screen is faster than the picture) or On: draws a picture between each two the computer sends (60 look like 120), one screen frame later. |
+| **Resolution** | Auto (this screen, 1080p at least), a listed size, or **Other size…** from 320 x 240 to 7680 x 4320. A smaller screen on the computer sends its own size. |
+| **Picture** | What gives way on a slow network, from the next session on: Auto (the computer adapts to the network), Quality (the full size, half the frame rate) or Performance (the full frame rate, half the pixels). |
+| Upscaling | Auto: a picture smaller than its place on this screen is drawn there with a sharper filter. |
+| **Show connection details** | The frame rate, the data rate, direct or relayed, and the decoder, over the picture. |
+| **This device** | This device's name, as Wazza OS lists it. |
+
+The picture uses AV1 or H.264, whichever your device decodes in time, and adapts to your network: it repairs what the network loses and keeps the sound with the picture.
+
+## Your paired devices
+
+**Settings › This computer › Remote control** lists every paired device with when it was last seen and whether it connected directly or through the relay. For each: rename it, let it **View only** or use the computer, **Remove** it (its session ends at once and it must pair again), or **Report this device** (its name, id and times, in a mail to Wazza's abuse desk from your mail app; never a session's content). Turning **Remote control** off ends the session and keeps the devices paired.
+
+On a server, **Screen size** sets the size of Wazza OS's own screen, which your devices see: from 640x480 to 7680x4320, 1920x1080 when empty, from the next start (see [On a server](https://os-guide.wazza.ai/cli-server.html)).
+
+## Remove the app
+
+| Device | How |
+|---|---|
+| Linux (deb) | `sudo apt remove wazza-os-remote-control` |
+| Linux (AppImage) | Delete the file. |
+| Windows | **Settings › Apps › Installed apps**, then **Wazza OS Remote Control** and **Uninstall**. |
+| Mac | Drag the app from Applications to the Trash. |
+| Android | Touch and hold the app, then **Uninstall**. |
+| iPhone and iPad | Touch and hold the app, then **Remove App**. |
+
+To stop a device from connecting, also remove it on the computer ([Your paired devices](https://os-guide.wazza.ai/remote-control.html#your-paired-devices)).
+
+## When it does not connect
+
+| The device says | Do this |
+|---|---|
+| This code has expired or was already used. Show a new code on the computer. | Click **Pair a device…** again and use the new code within 2 minutes. |
+| The computer did not answer. Check that Wazza OS is running with remote control on. | Check that Wazza OS runs and **Remote control** is on, then **Connect again**. |
+| No network path to the computer was found. | Try another network on the device, or check that the computer is online. |
+| This device was removed from Wazza OS. Pair it again to use it. | Pair it again. |
+| This app and Wazza OS speak different versions. Update the older one. | Update the app or Wazza OS. |
+| Wazza OS Remote Control needs WebRTC. | Use a recent Chrome, Edge, Firefox or Safari, or the app. |
+
+On the computer, `wazza remote status` says whether remote control is on, which meeting point the computer can reach, and the live session.
+
+
+---
+
 Page: The Wazza OS MCP (Connect and automate)
 Address: https://os-guide.wazza.ai/mcp.html
 
@@ -5506,7 +6022,7 @@ Wazza OS runs apps in virtual machines (VMs vm-1 to vm-8) on this computer; each
 3. ui {verb: "do", action: "open_app", args: {appId: "files", vmId: "vm-1"}}: the app opens in a background tab (the user's screen stays as it is); ui {verb: "do", action: "vm_tabs_read", args: {vm: "vm-1"}} names its tab id. app {verb: "list"} lists the apps, app {verb: "status", app_id} whether one is installed.
 4. Chat: ui {verb: "do", action: "chat_send", args: {vmId, tabId, childId: "", text}} (childId "": the tab's own Chat, always named; a tab's Chat that never started starts behind the view); then chat_transcript {tab, vm, last: 5} reads its answer.
 5. Drive (GUI work in a tab's app): drive {verb: "look", vm, tab} returns an image and a snapshot_id; drive {verb: "act", vm, tab, args: {snapshot_id, action: "left_click", x, y}} runs one action and returns the next view: check it, then the next act.
-6. Files: explorer (a VM's files; this computer's with computer: true; copy_to_vm, upload). Settings: vm_memory, vm_disk, vm_gpu, gpu, chat_model, timeouts, local_services, clipboard. Updates: ui {verb: "do", action: "update_read"} and "update_check" (installing an update is the user's own). Everything else: invoke.
+6. Files: explorer (a VM's files; this computer's with computer: true; copy_to_vm, upload). On Windows, this computer's files are the user's own Windows folder, named as Windows names them (C:\Users\me\a.txt); reading or writing them follows the user's Settings › Files & sharing › Windows files (a refusal names it: ask the user). Settings: vm_memory, vm_disk, vm_gpu, gpu, chat_model, timeouts, local_services, clipboard. Updates: ui {verb: "do", action: "update_read"} and "update_check" (installing an update is the user's own). Everything else: invoke.
 7. Sign the app's Chats in (the user's own accounts; a token is never copied from one program to another): provider_signin {verb: "status"} lists the providers, their methods and what is signed in. A login: provider_signin {verb: "start", provider, method: "oauth"} answers its attempt and auth ids; {verb: "open", attempt, auth, browser: "external"} opens its page in the user's own browser, where the user approves once; {verb: "poll", attempt, auth} until it is done; {verb: "commit", attempt, auth} keeps it; status then shows it verified (it is signed in only once verified). On a server (no browser here): open answers the link instead; give it to the user, who approves on any device and gives you the code it shows; {verb: "submit", attempt, auth, prompt, secret: <the code>} (sent on stdin). Claude's plan login (Claude Code's own, as setup run's logins): invoke {verb: "modules_call", module: "agent", method: "claude_code_signin", args: {op: "start"}} answers its attemptId; {op: "status", attemptId} names its authUrl: the user opens it, signs in and is shown a code; {op: "submit", attemptId, code}; {op: "status", attemptId} until state done, its account named. An API key: provider_keys {verb: "add_from_env", provider, from_env: <variable>} reads it from your own environment (the user exports it, e.g. OPENROUTER_API_KEY): it never passes through your model; add_from_file reads a 0600 file.
 8. Screens: screenshot answers the Wazza OS window's own picture (its virtual screen, or on a desktop the app's own window); native_input begin, then focus/pointer/click/key/text/scroll, then end, acts in that window only. Look before you click: screenshot, one action, screenshot again.
 
@@ -5516,9 +6032,9 @@ these tools act with the user's own CLI rights: keep the user's screen as it is 
 
 Claude Code shows these instructions to its model; Hermes and Prime Agent never do (they show only each tool's name and description), so each tool's description below carries the same rules.
 
-## The 41 tools
+## The 42 tools
 
-[`status`](https://os-guide.wazza.ai/mcp-tools.html#tool-status) [`start`](https://os-guide.wazza.ai/mcp-tools.html#tool-start) [`check`](https://os-guide.wazza.ai/mcp-tools.html#tool-check) [`version`](https://os-guide.wazza.ai/mcp-tools.html#tool-version) [`ui`](https://os-guide.wazza.ai/mcp-tools.html#tool-ui) [`vm`](https://os-guide.wazza.ai/mcp-tools.html#tool-vm) [`vm_memory`](https://os-guide.wazza.ai/mcp-tools.html#tool-vm_memory) [`vm_disk`](https://os-guide.wazza.ai/mcp-tools.html#tool-vm_disk) [`vm_gpu`](https://os-guide.wazza.ai/mcp-tools.html#tool-vm_gpu) [`gpu`](https://os-guide.wazza.ai/mcp-tools.html#tool-gpu) [`vm_resources`](https://os-guide.wazza.ai/mcp-tools.html#tool-vm_resources) [`data`](https://os-guide.wazza.ai/mcp-tools.html#tool-data) [`app`](https://os-guide.wazza.ai/mcp-tools.html#tool-app) [`explorer`](https://os-guide.wazza.ai/mcp-tools.html#tool-explorer) [`drive`](https://os-guide.wazza.ai/mcp-tools.html#tool-drive) [`chat_transcript`](https://os-guide.wazza.ai/mcp-tools.html#tool-chat_transcript) [`chat_queue`](https://os-guide.wazza.ai/mcp-tools.html#tool-chat_queue) [`chat_model`](https://os-guide.wazza.ai/mcp-tools.html#tool-chat_model) [`schedule`](https://os-guide.wazza.ai/mcp-tools.html#tool-schedule) [`crew_run`](https://os-guide.wazza.ai/mcp-tools.html#tool-crew_run) [`tool_queue`](https://os-guide.wazza.ai/mcp-tools.html#tool-tool_queue) [`timeouts`](https://os-guide.wazza.ai/mcp-tools.html#tool-timeouts) [`local_services`](https://os-guide.wazza.ai/mcp-tools.html#tool-local_services) [`dev_servers`](https://os-guide.wazza.ai/mcp-tools.html#tool-dev_servers) [`clipboard`](https://os-guide.wazza.ai/mcp-tools.html#tool-clipboard) [`setup`](https://os-guide.wazza.ai/mcp-tools.html#tool-setup) [`token_stats`](https://os-guide.wazza.ai/mcp-tools.html#tool-token_stats) [`provider_keys`](https://os-guide.wazza.ai/mcp-tools.html#tool-provider_keys) [`provider_signin`](https://os-guide.wazza.ai/mcp-tools.html#tool-provider_signin) [`wazza_account`](https://os-guide.wazza.ai/mcp-tools.html#tool-wazza_account) [`wazza_llm`](https://os-guide.wazza.ai/mcp-tools.html#tool-wazza_llm) [`copilot`](https://os-guide.wazza.ai/mcp-tools.html#tool-copilot) [`wazza_tools`](https://os-guide.wazza.ai/mcp-tools.html#tool-wazza_tools) [`pro`](https://os-guide.wazza.ai/mcp-tools.html#tool-pro) [`pro_input`](https://os-guide.wazza.ai/mcp-tools.html#tool-pro_input) [`invoke`](https://os-guide.wazza.ai/mcp-tools.html#tool-invoke) [`screenshot`](https://os-guide.wazza.ai/mcp-tools.html#tool-screenshot) [`record`](https://os-guide.wazza.ai/mcp-tools.html#tool-record) [`host_app`](https://os-guide.wazza.ai/mcp-tools.html#tool-host_app) [`native_input`](https://os-guide.wazza.ai/mcp-tools.html#tool-native_input) [`quit`](https://os-guide.wazza.ai/mcp-tools.html#tool-quit)
+[`status`](https://os-guide.wazza.ai/mcp-tools.html#tool-status) [`start`](https://os-guide.wazza.ai/mcp-tools.html#tool-start) [`check`](https://os-guide.wazza.ai/mcp-tools.html#tool-check) [`version`](https://os-guide.wazza.ai/mcp-tools.html#tool-version) [`ui`](https://os-guide.wazza.ai/mcp-tools.html#tool-ui) [`vm`](https://os-guide.wazza.ai/mcp-tools.html#tool-vm) [`vm_memory`](https://os-guide.wazza.ai/mcp-tools.html#tool-vm_memory) [`vm_disk`](https://os-guide.wazza.ai/mcp-tools.html#tool-vm_disk) [`vm_gpu`](https://os-guide.wazza.ai/mcp-tools.html#tool-vm_gpu) [`gpu`](https://os-guide.wazza.ai/mcp-tools.html#tool-gpu) [`remote`](https://os-guide.wazza.ai/mcp-tools.html#tool-remote) [`vm_resources`](https://os-guide.wazza.ai/mcp-tools.html#tool-vm_resources) [`data`](https://os-guide.wazza.ai/mcp-tools.html#tool-data) [`app`](https://os-guide.wazza.ai/mcp-tools.html#tool-app) [`explorer`](https://os-guide.wazza.ai/mcp-tools.html#tool-explorer) [`drive`](https://os-guide.wazza.ai/mcp-tools.html#tool-drive) [`chat_transcript`](https://os-guide.wazza.ai/mcp-tools.html#tool-chat_transcript) [`chat_queue`](https://os-guide.wazza.ai/mcp-tools.html#tool-chat_queue) [`chat_model`](https://os-guide.wazza.ai/mcp-tools.html#tool-chat_model) [`schedule`](https://os-guide.wazza.ai/mcp-tools.html#tool-schedule) [`crew_run`](https://os-guide.wazza.ai/mcp-tools.html#tool-crew_run) [`tool_queue`](https://os-guide.wazza.ai/mcp-tools.html#tool-tool_queue) [`timeouts`](https://os-guide.wazza.ai/mcp-tools.html#tool-timeouts) [`local_services`](https://os-guide.wazza.ai/mcp-tools.html#tool-local_services) [`dev_servers`](https://os-guide.wazza.ai/mcp-tools.html#tool-dev_servers) [`clipboard`](https://os-guide.wazza.ai/mcp-tools.html#tool-clipboard) [`setup`](https://os-guide.wazza.ai/mcp-tools.html#tool-setup) [`token_stats`](https://os-guide.wazza.ai/mcp-tools.html#tool-token_stats) [`provider_keys`](https://os-guide.wazza.ai/mcp-tools.html#tool-provider_keys) [`provider_signin`](https://os-guide.wazza.ai/mcp-tools.html#tool-provider_signin) [`wazza_account`](https://os-guide.wazza.ai/mcp-tools.html#tool-wazza_account) [`wazza_llm`](https://os-guide.wazza.ai/mcp-tools.html#tool-wazza_llm) [`copilot`](https://os-guide.wazza.ai/mcp-tools.html#tool-copilot) [`wazza_tools`](https://os-guide.wazza.ai/mcp-tools.html#tool-wazza_tools) [`pro`](https://os-guide.wazza.ai/mcp-tools.html#tool-pro) [`pro_input`](https://os-guide.wazza.ai/mcp-tools.html#tool-pro_input) [`invoke`](https://os-guide.wazza.ai/mcp-tools.html#tool-invoke) [`screenshot`](https://os-guide.wazza.ai/mcp-tools.html#tool-screenshot) [`record`](https://os-guide.wazza.ai/mcp-tools.html#tool-record) [`host_app`](https://os-guide.wazza.ai/mcp-tools.html#tool-host_app) [`native_input`](https://os-guide.wazza.ai/mcp-tools.html#tool-native_input) [`quit`](https://os-guide.wazza.ai/mcp-tools.html#tool-quit)
 
 ### `status`
 
@@ -5619,6 +6135,34 @@ How the VMs use this computer's graphics cards (CLI `wazza --gui gpu`; Settings 
 | mode | `mode`: the GPU mode | set the GPU mode | `{"verb":"mode","mode":"virtualized"}` → `wazza --gui gpu mode virtualized` |
 | card | `card`: auto, auto:N[:API], or PCI addresses PCI[,PCI...] | which card native mode lends | `{"verb":"card","card":"auto"}` → `wazza --gui gpu card auto` |
 | restart | `answer`: yes: restart them all; not-now: nothing stops | answer Native GPU's ask to restart vm-1, which stops the VMs it names (status: native.restartAsk); the user's answer, never an agent's own (removes or ends something) | `{"verb":"restart","answer":"not-now"}` → `wazza --gui gpu restart not-now` |
+
+### `remote`
+
+Remote control of this computer from the user's phone, tablet or browser (Wazza OS Remote Control; CLI `wazza --gui remote`; Settings › This computer › Remote control): pair a device with a QR code, see the paired devices and the live session, remove a device, turn remote control on or off, choose where the app's sound plays and which microphone it hears (this computer's or the device's). Pairing and removing are the user's own.
+
+| verb | arguments | what it does | example |
+|---|---|---|---|
+| status | - | on or off, the rendezvous connection and the live session (its device, its path direct or relay, its codec) | `{"verb":"status"}` → `wazza --gui remote status --json` |
+| devices | - | the paired devices: id, name, platform, scope (view or control), when paired and last seen, the last path | `{"verb":"devices"}` → `wazza --gui remote devices --json` |
+| pair | `view_only` (optional): the device sees the screen and may run Wazza OS's read verbs (it reads files and chats), never input, clipboard, sending files or a change; `ttl` (optional): how long the code lives: 30 to 600 seconds (120); `link` (optional): the terminal's words show the link too (an answer in JSON always holds it); `png` (optional): also write the QR as a PNG to this file | one pairing code: its link, when it expires, the fingerprint the device shows, and its QR as an image; the user scans the QR with Wazza OS Remote Control or a phone's camera, or opens the link on the device. Say its warning (the answer's `warning`) to the user with the code, word for word | `{"verb":"pair"}` → `wazza --gui remote pair --json --image-out '<images>'` |
+| pair_cancel | - | burn every open pairing code | `{"verb":"pair_cancel"}` → `wazza --gui remote pair-cancel` |
+| rename | `id`: the device's id or its name; `name`: its new name | rename a paired device | `{"verb":"rename","id":"Pixel 8","name":"Phone"}` → `wazza --gui remote rename 'Pixel 8' Phone` |
+| scope | `id`: the device's id or its name; `scope`: view: the screen and Wazza OS's read verbs (files and chats read); control: also input, clipboard, files sent and every change | what a paired device may do; its live session ends and connects again with the new scope | `{"verb":"scope","id":"Pixel 8","scope":"view"}` → `wazza --gui remote scope 'Pixel 8' view` |
+| revoke | `id`: the device's id or its name | remove a paired device: its live session ends at once and it must pair again (removes or ends something) | `{"verb":"revoke","id":"Pixel 8"}` → `wazza --gui remote revoke 'Pixel 8'` |
+| revoke_all | - | remove every paired device: the live session ends at once (removes or ends something) | `{"verb":"revoke_all"}` → `wazza --gui remote revoke --all` |
+| disconnect | `id` (optional): only this device's session (its id) | end the live session now; the device stays paired and does not connect again by itself | `{"verb":"disconnect"}` → `wazza --gui remote disconnect` |
+| report | `id`: the device's id or its name | report a paired device to Wazza (abuse@wazza.page): its name, id and times, never a session's content, in the user's own mail app on this computer | `{"verb":"report","id":"Pixel 8"}` → `wazza --gui remote report 'Pixel 8'` |
+| on | - | turn remote control on (paired devices may connect) | `{"verb":"on"}` → `wazza --gui remote on` |
+| off | - | turn remote control off: the live session ends; the devices stay paired (removes or ends something) | `{"verb":"off"}` → `wazza --gui remote off` |
+| rendezvous | `url`: the rendezvous's https URL, or default (Wazza's own) | the rendezvous where this computer meets its devices (the web client's origin too) | `{"verb":"rendezvous","url":"default"}` → `wazza --gui remote rendezvous default` |
+| identity_reset | - | a new room, room key and host key: every device must pair again and every open code is burned (removes or ends something) | `{"verb":"identity_reset"}` → `wazza --gui remote identity-reset` |
+| audio | - | where the app's sound plays and which microphone it hears (computer or device), and the connected device's part: listening, its microphone (off, asked or on) and that microphone's level | `{"verb":"audio"}` → `wazza --gui remote audio` |
+| audio_set | `output` (optional): where the app's sound plays while a device listens: this computer's speakers or the device; `input` (optional): which microphone the app (its VMs and Voice) hears: this computer's or the connected device's | route the app's sound and microphone (at least one of output and input); the live session follows at once | `{"verb":"audio_set","input":"device"}` → `wazza --gui remote audio --input device` |
+| screen | - | the size of Wazza OS's own screen when it runs without a desktop (a server's), and where that size came from | `{"verb":"screen"}` → `wazza --gui remote screen` |
+| screen_set | `size`: WIDTHxHEIGHT (even sides), or default (1920x1080) | that screen's size, kept for its next start | `{"verb":"screen_set","size":"2560x1440"}` → `wazza --gui remote screen 2560x1440` |
+| name | - | this computer's wazza.page name: whether it holds one, and the address its links use now | `{"verb":"name"}` → `wazza --gui remote name` |
+| name_get | `vm` (optional): the VM whose sign-in tab the person approves in | take a wazza.page name for this computer (the person approves once); when it cannot be had now, the rendezvous serves (ok false says why) | `{"verb":"name_get"}` → `wazza --gui remote name get` |
+| name_off | - | leave the wazza.page name (another computer may take it): the rendezvous only, and no name taken again until name_get (removes or ends something) | `{"verb":"name_off"}` → `wazza --gui remote name off` |
 
 ### `vm_resources`
 
@@ -5791,7 +6335,7 @@ The VM clipboard and the file copy permissions between this computer and the VMs
 |---|---|---|---|
 | status | `vm` (optional): the VM by number: vm-1 (the default) to vm-8 | the clipboard's state | `{"verb":"status"}` → `wazza --gui clipboard status` |
 | copy | `text`: the text to copy; `guest_only` (optional): the VM's clipboard only; `vm` (optional): the VM by number: vm-1 (the default) to vm-8 | put text on the clipboard | `{"verb":"copy","text":"hello"}` → `wazza --gui clipboard copy --stdin` |
-| files | `to_vm` (optional): copies of this computer's files into a VM; `to_computer` (optional): copies of VM files onto this computer; `background_chats` (optional): Chats in VMs the window does not show may copy files (each copy still under the permissions) | read (no argument) or set the file copy permissions | `{"verb":"files"}` → `wazza --gui clipboard files` |
+| files | `to_vm` (optional): copies of this computer's files into a VM; `to_computer` (optional): copies of VM files onto this computer; `background_chats` (optional): Chats in VMs the window does not show may copy files (each copy still under the permissions); `windows_files` (optional): Wazza OS on Windows: the user's own Windows files (C:\Users\<user>): read only, read and write, or no | read (no argument) or set the file copy permissions | `{"verb":"files"}` → `wazza --gui clipboard files` |
 
 ### `setup`
 
@@ -6099,7 +6643,7 @@ $ wazza --gui vm restore ~/Downloads/wazza-vm-2-2026-11-04-1200.zip --into vm-1 
 
 ## Start from a backup
 
-On a new computer, or after [Remove all data](https://os-guide.wazza.ai/settings-computer.html#remove-data), Wazza OS can make its vm-1 from a backup at its very first start, with the setup skipped (the first start's own [Start from a backup…](https://os-guide.wazza.ai/first-start.html#start-from-a-backup) does the same by clicks). These start Wazza OS itself, so they take no `--gui`:
+On a new computer, or after [Remove all data](https://os-guide.wazza.ai/settings-computer.html#remove-data), Wazza OS can make its vm-1 from a backup at its very first start, without the setup steps (the first start's own [Start from a backup…](https://os-guide.wazza.ai/first-start.html#start-from-a-backup) does the same by clicks). These start Wazza OS itself, so they take no `--gui`:
 
 ```
 $ wazza --vm1-backup ~/backups/wazza-vm-1-2026-11-04-1200.zip
@@ -6318,6 +6862,214 @@ $ wazza --gui invoke modules_call drive look '{"vmId":"vm-1","tabId":"t3"}' --im
 ## On your own computer
 
 Start Wazza OS from your desktop as usual, then use `wazza --gui …` from any terminal of your user: the commands work in the background and change what you see only when you ask (`--focus`). A tab a command opens appears in the background, with a badge.
+
+Installed with Flatpak, the same commands run through Flatpak: `flatpak run --command=wazza app.wazza.vm --gui …` (for example `flatpak run --command=wazza app.wazza.vm --gui status`). They reach the Wazza OS already running, and a second start from the menu brings its window to the front.
+
+
+---
+
+Page: In Docker (Connect and automate)
+Address: https://os-guide.wazza.ai/docker.html
+
+# Wazza OS in Docker
+
+Wazza OS also comes as 12 Docker images: the whole Wazza OS (Studio, its VM, its apps and its agents) in a container, for 64-bit Intel or AMD computers. A *gui* image shows Wazza OS's window on your screen (Linux, Windows 11 with Docker Desktop, a Mac with Docker Desktop); a *headless* image brings its own [virtual screen](https://os-guide.wazza.ai/cli-server.html) for a server, and you open it with [Wazza OS Remote Control](https://os-guide.wazza.ai/remote-control.html) or drive it with [the command line](https://os-guide.wazza.ai/cli.html).
+
+- **What**: Wazza OS in a container image, one per graphics and screen
+
+- **Why**: One command on any computer with Docker; a server or a cloud machine
+
+- **Who**: Admins, developers, teams
+
+- **Where**: One file per image: `docker load`, then the start line it carries
+
+## Choose an image
+
+Each image is one file of about 1.9 GB that holds that image alone, so you download only the one you need. Click an image's name below to download its file, `wazza-os-docker-<image>_0.3.5+git.z1797325001.6606381269b4_amd64.tar`. The name says what the image is:
+
+- the graphics: `cpu` (the processor, no graphics card needed), `amd` (the computer's AMD or Intel graphics card) or `nvidia` (an NVIDIA graphics card);
+- `container`: Wazza OS runs in the container itself. `microvm`: Wazza OS runs in a microVM with its own kernel inside the container; the AMD and NVIDIA microVM images draw on the graphics card through Vulkan;
+- `gui`: Wazza OS's window opens on your screen. `headless`: its own virtual screen, for servers and cloud machines; it has no window of its own, and you open it with Wazza OS Remote Control.
+
+| Image | What it is | Runs on |
+|---|---|---|
+| [`cpu-container-gui`](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-cpu-container-gui_0.3.5+git.z1797325001.6606381269b4_amd64.tar) | A window on your screen, graphics on the processor | Linux; Windows 11 (Docker Desktop with WSL 2 and WSLg); Mac (Docker Desktop with XQuartz) |
+| [`cpu-container-headless`](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-cpu-container-headless_0.3.5+git.z1797325001.6606381269b4_amd64.tar) | Its own virtual screen (servers), no graphics card | Linux servers and cloud machines; on Windows 11 and Mac, watched through Wazza OS Remote Control |
+| [`amd-container-gui`](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-amd-container-gui_0.3.5+git.z1797325001.6606381269b4_amd64.tar) | Your screen, the computer's AMD or Intel graphics card | Linux |
+| [`amd-container-headless`](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-amd-container-headless_0.3.5+git.z1797325001.6606381269b4_amd64.tar) | Its own virtual screen, AMD or Intel graphics card | Linux |
+| [`nvidia-container-gui`](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-nvidia-container-gui_0.3.5+git.z1797325001.6606381269b4_amd64.tar) | Your screen, NVIDIA graphics card (NVIDIA Container Toolkit) | Linux |
+| [`nvidia-container-headless`](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-nvidia-container-headless_0.3.5+git.z1797325001.6606381269b4_amd64.tar) | Its own virtual screen, NVIDIA graphics card | Linux |
+| [`cpu-microvm-gui`](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-cpu-microvm-gui_0.3.5+git.z1797325001.6606381269b4_amd64.tar) | Wazza OS in a microVM with its own kernel inside the container, on your screen, graphics on the processor | Linux with `/dev/kvm` |
+| [`cpu-microvm-headless`](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-cpu-microvm-headless_0.3.5+git.z1797325001.6606381269b4_amd64.tar) | The same microVM with its own virtual screen | Linux with `/dev/kvm` |
+| [`amd-microvm-gui`](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-amd-microvm-gui_0.3.5+git.z1797325001.6606381269b4_amd64.tar) | The microVM drawing on the AMD or Intel graphics card through Vulkan, on your screen | Linux with `/dev/kvm` |
+| [`amd-microvm-headless`](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-amd-microvm-headless_0.3.5+git.z1797325001.6606381269b4_amd64.tar) | The same, with its own virtual screen | Linux with `/dev/kvm` |
+| [`nvidia-microvm-gui`](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-nvidia-microvm-gui_0.3.5+git.z1797325001.6606381269b4_amd64.tar) | The microVM drawing on the NVIDIA graphics card through Vulkan, on your screen | Linux with `/dev/kvm` |
+| [`nvidia-microvm-headless`](https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-nvidia-microvm-headless_0.3.5+git.z1797325001.6606381269b4_amd64.tar) | The same, with its own virtual screen | Linux with `/dev/kvm` |
+
+On a Mac, take `cpu-container-gui` or `cpu-container-headless`: Docker Desktop on a Mac gives a container no graphics card and no KVM. A GPU or microVM image started on a Mac prints why it cannot run there and which image to take instead. On Windows 11, take one of the same two.
+
+None of the images asks for an administrator step on the computer for the VM's screen: it works with the computer's own network settings.
+
+## What the computer needs
+
+| Computer | Needs | Then |
+|---|---|---|
+| Linux | Docker Engine (or Docker Desktop) on a 64-bit Intel or AMD computer, with `/dev/kvm` (virtualization turned on) for every image. A `gui` image: your desktop's display (X11 or Xwayland) and its sound server (PulseAudio or PipeWire). | The whole Wazza OS: Studio, the VM, its apps, the agents |
+| Windows 11 | Docker Desktop with WSL 2. Its VMs need virtualization turned on in the computer's firmware settings (see [On Windows](https://os-guide.wazza.ai/docker.html#on-windows)). | The whole Wazza OS with virtualization on; Studio without VMs otherwise, and the line says what to switch on |
+| Mac | Docker Desktop, plus XQuartz for `gui` (see [On a Mac](https://os-guide.wazza.ai/docker.html#on-a-mac)). | Studio, Chats and the agents, on the processor, without VMs. The whole Wazza OS from a Mac: the Wazza OS Remote Control app, driving Wazza OS on a Linux or cloud computer. |
+
+- **Graphics cards:** the NVIDIA images need the NVIDIA driver and the NVIDIA Container Toolkit; the AMD images need AMD or Intel graphics (`/dev/dri`).
+- **Memory:** the start line lets the container use up to 10 GB (8 GB on a Mac).
+- **Disk:** each file is about 1.9 GB to download.
+
+Inside the container, the check tells what is there and what is missing, in the words of the place it runs:
+
+```
+$ docker exec -u wazza wazza wazza-os --check
+```
+
+## Load and start it
+
+Every image carries its own start line for Linux. Only `cpu-container-gui` and `cpu-container-headless` also carry the start lines for Windows and Mac. The other 10 images have no Windows line, and their Mac line only says why the image cannot run on a Mac and which image to take instead. Download the image's file, then run these two lines in the folder that holds it, with the image's name (for example `cpu-container-gui`) in place of `<image>`.
+
+### Linux (any image)
+
+```
+$ docker load -i wazza-os-docker-<image>_0.3.5+git.z1797325001.6606381269b4_amd64.tar
+$ sh -c "$(docker inspect --format '{{index .Config.Labels "app.wazza.run.linux"}}' wazza-os:0.3.5-git.z1797325001.6606381269b4-<image>)"
+```
+
+On Linux, every image needs `/dev/kvm` (virtualization turned on). The NVIDIA images also need the NVIDIA Container Toolkit.
+
+### Windows 11 (cpu-container-gui or cpu-container-headless)
+
+With Docker Desktop and WSL 2, in PowerShell:
+
+```
+PS> docker load -i wazza-os-docker-<image>_0.3.5+git.z1797325001.6606381269b4_amd64.tar
+PS> (docker inspect wazza-os:0.3.5-git.z1797325001.6606381269b4-<image> | ConvertFrom-Json).Config.Labels.'app.wazza.run.windows' | Invoke-Expression
+```
+
+### Mac (cpu-container-gui or cpu-container-headless)
+
+With Docker Desktop, in Terminal. For the `gui` window, open XQuartz first (see [On a Mac](https://os-guide.wazza.ai/docker.html#on-a-mac)).
+
+```
+$ docker load -i wazza-os-docker-<image>_0.3.5+git.z1797325001.6606381269b4_amd64.tar
+$ sh -c "$(docker inspect --format '{{index .Config.Labels "app.wazza.run.macos"}}' wazza-os:0.3.5-git.z1797325001.6606381269b4-<image>)"
+```
+
+A `gui` image's window opens on the screen when the start line runs. The `headless` images have no window of their own: open them with Wazza OS Remote Control (see [Use it](https://os-guide.wazza.ai/docker.html#use-it)).
+
+### What the start line does, and why
+
+- Wazza OS runs as **you** (`WAZZA_UID`, `WAZZA_GID`): its files in the container's home are yours, in the folder `WazzaOS-Docker` of your home. A headless image keeps its home in the Docker volume `wazza-home` instead, and starts again with Docker (`--restart unless-stopped`).
+- Your display (`DISPLAY`, the X socket folder read-only, your X authority file) and your sound server's folder, for the window, the sound and the microphone.
+- `--device /dev/kvm` for the VM; an AMD image also passes every render node of the computer (`/dev/dri/renderD*`), an NVIDIA image the NVIDIA device: CDI `nvidia.com/gpu=all` where the engine resolves it (Docker 28.2 or later, Podman), else `--gpus all`, which every Docker since 19.03 takes from the NVIDIA Container Toolkit. The CDI way brings the driver's whole graphics part (EGL with its GBM platform, Vulkan). To give it that way to Docker 25 to 28.1, turn CDI on (`"features": {"cdi": true}` in `/etc/docker/daemon.json`, then restart Docker); where the toolkit wrote no CDI spec, run `sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml` once. A driver installed without its graphics part (a server install such as Lambda Stack's `nvidia-headless-<series>`) gives a container no NVIDIA EGL or Vulkan: install `libnvidia-gl-<series>` (the `-server` one for a `-server` driver); the container says so when it starts.
+- A memory limit for the container: up to 10 GB (8 GB on a Mac).
+- `--stop-timeout 120`: `docker stop` gives Wazza OS the time to save and stop its VMs.
+- No `--privileged`, no `--user`: the image drops to your user itself.
+- `--ipc host` on a GUI line on Linux: your desktop's X shared memory (MIT-SHM), so Wazza OS Remote Control takes the window at the rate the device asks (120 frames a second at 1080p measured; 20 to 39 without it).
+
+Optional parts, each on only when you set its variable before the line:
+
+| Variable | Adds | For |
+|---|---|---|
+| `WAZZA_FUSE=1` | the FUSE device and the right to mount with it | company folders (their mounts need FUSE) |
+| `WAZZA_REMOTE_UDP_PORT=PORT` | that UDP port published | Wazza OS Remote Control's direct path to a headless image |
+
+## On a Mac
+
+A Mac runs `cpu-container-gui` and `cpu-container-headless` through Docker Desktop, on the processor: Wazza OS runs Studio, Chats and the agents there, without its VMs. Apple silicon Macs run the images as amd64 through Docker Desktop.
+
+Before the first start of `cpu-container-gui`:
+
+1. Install XQuartz from [xquartz.org](https://www.xquartz.org/). In XQuartz, open **Settings › Security** and turn on **Allow connections from network clients**. Then quit XQuartz and open it again.
+For sound (optional), install PulseAudio: with Homebrew on Apple silicon (`brew install pulseaudio`), or with MacPorts on an Intel Mac (`sudo port install pulseaudio`). Then run:
+
+```
+$ pulseaudio --load="module-native-protocol-tcp auth-ip-acl=127.0.0.1" --exit-idle-time=-1 --daemon
+```
+
+2. Without PulseAudio, Wazza OS runs without sound.
+
+`cpu-container-headless` needs no XQuartz: pair it with Wazza OS Remote Control (see [Use it](https://os-guide.wazza.ai/docker.html#use-it)).
+
+## On Windows
+
+On Windows 11, run the start line in PowerShell or in Docker Desktop's terminal.
+
+- The start line starts Docker Desktop if it is not running.
+- The `gui` window opens on the Windows desktop through WSLg (part of Windows 11), which also plays the sound.
+- Wazza OS uses the graphics card through WSL 2 when Docker Desktop offers it, and the processor otherwise.
+- Its VMs need Windows 11 with virtualization turned on in the computer's firmware settings. On Windows 10, Wazza OS starts without its VMs.
+- The first start may turn on nested virtualization and restart WSL and Docker Desktop once. The line then adds `nestedVirtualization=true` under `[wsl2]` in the `.wslconfig` file of your user folder, keeps every other line, stops Docker Desktop, shuts WSL down, starts Docker Desktop again and goes on.
+
+A headless image on Windows or a Mac shows no window there: it runs on its own virtual screen in the container, and you watch and drive it with Wazza OS Remote Control.
+
+## Sound and microphone
+
+Wazza OS plays the VM's sound and its voice, and listens to the microphone, through one sound server: the one of the computer that runs the container.
+
+| Where | How |
+|---|---|
+| Linux, GUI image | The line binds your sound server's folder (PulseAudio or PipeWire's Pulse server): speakers and microphones as in your other apps. |
+| Windows | The line binds WSLg's sound server: Windows' speakers, and its microphone (WSLg's RDPSource: a Windows with no microphone has none). |
+| Mac | PulseAudio on the Mac with its network module, which the line reaches on the Mac's port 4713 (see [On a Mac](https://os-guide.wazza.ai/docker.html#on-a-mac); macOS asks once to let PulseAudio use the microphone). Without it, Wazza OS runs without sound. |
+| A microVM image | The same folder as a GUI line, bound at `/run/wazza/pulse`: the microVM reaches it through the container. |
+| A headless image | No sound server unless you bind one's folder at `/run/wazza/pulse`, as the GUI line does. |
+
+A sound server that answers only after the container started serves the VMs started from then on.
+
+## Use it
+
+Every image runs as one container named `wazza`, so one image runs at a time.
+
+| To | Do this |
+|---|---|
+| Open a `gui` image | Nothing to do: its Wazza OS window opens on the screen when the start line runs. |
+| Open a `headless` image | Run `docker exec -u wazza wazza wazza remote pair` (microVM images: `docker exec wazza wazza-krun exec wazza remote pair`). It prints a link and a QR code: open the link in a browser on this computer, or scan the code with the [Remote Control app](https://os-guide.wazza.ai/remote-control.html) or a phone's camera. Each code works once, within 2 minutes. |
+| See what it is doing | `docker logs wazza` |
+| Let an AI agent use it (MCP, `container` images) | `docker exec -i -u wazza wazza wazza-os mcp` as the agent's MCP server command (see [The Wazza OS MCP](https://os-guide.wazza.ai/mcp.html)). |
+
+Every command of [the command line](https://os-guide.wazza.ai/cli.html) works inside the container, as its user:
+
+```
+$ docker exec -u wazza wazza wazza --gui status
+$ docker exec -u wazza wazza wazza --gui vm list
+$ docker exec -u wazza wazza sh -c 'wazza --gui screenshot "$HOME/wazza.png"'
+```
+
+In a microVM image, commands run inside the microVM through its launcher:
+
+```
+$ docker exec wazza wazza-krun exec wazza --gui status
+```
+
+Set it up without clicks with [the setup file](https://os-guide.wazza.ai/cli.html#set-up-without-clicks), as on a server.
+
+## Stop, update, remove
+
+| To | Do this |
+|---|---|
+| Stop it | `docker stop wazza`. Wazza OS saves and stops its VMs first. |
+| Start it again | `docker start wazza`. The `headless` images also start again by themselves whenever Docker starts, unless you stopped them. |
+| Update to a new version | `docker stop wazza`, then `docker rm wazza`, then `docker load -i` the new file and run its start line. Your files, VMs and settings stay. |
+| Switch to another image | `docker stop wazza`, then `docker rm wazza`, then load and start the other image. |
+| Remove it | `docker stop wazza`, then `docker rm wazza`, then `docker image rm wazza-os:0.3.5-git.z1797325001.6606381269b4-<image> docker.io/daniel0wazza/wazza-os:0.3.5-git.z1797325001.6606381269b4-<image>` |
+| Find your files | `gui` images: the `WazzaOS-Docker` folder in your home folder (Windows: `%USERPROFILE%\WazzaOS-Docker`). `headless` images: the Docker volume `wazza-home`. |
+| Delete your files too | Delete the `WazzaOS-Docker` folder (`gui`), or run `docker volume rm wazza-home` (`headless`). |
+
+## When something is wrong
+
+`docker logs wazza` shows what the image said at its start, and `wazza-os --check` (above) what is missing. Common words:
+
+| It says | Do |
+|---|---|
+| HOME … belongs to uid N, not to uid M | Run with that user's `WAZZA_UID` and `WAZZA_GID`, or give this user a folder or volume of its own. |
+| HOME … is not on a volume or a folder of your computer | Everything is lost with the container: add the line's folder or volume. |
+| /dev/kvm is missing in this container | Start it with `--device /dev/kvm` (the line has it) on a computer that has `/dev/kvm`. |
+| … gives no nested virtualization … (a microVM image) | Use the container image it names (the same graphics and screen, `container` in place of `microvm`), or turn nested virtualization on (the `kvm_amd` or `kvm_intel` module with `nested=1`). |
 
 
 ---
@@ -6679,10 +7431,6 @@ For a computer that runs its own models, which can only answer so many requests 
 - Voice's main Chat is never paused while you talk to it.
 - In a crew, a step shows **Waits for a free slot**, **Paused: another session has its slot** or **Closed by you**. Close a step that waits, and the next one in line takes its place; the crew's lead sees it was closed and can start it again later.
 
-> **Known issue in 0.3.4**
->
-> With 'AI sessions at once' set to a number (Unlimited by default), a crew agent paused for another Chat may stop instead of going on; its lead then finishes alone. Set it back to Unlimited, or type 'go on' in that agent's tab.
-
 ## Network & keys
 
 ![Network and keys tab: Local services switch off; Provider gateway Auto or Off, Auto selected](https://os-guide.wazza.ai/img/settings-chats-3.webp)
@@ -6906,7 +7654,7 @@ Address: https://os-guide.wazza.ai/settings-computer.html
 
 # Settings › This computer
 
-What your computer gives Wazza OS, how much of it is used right now, and how to remove Wazza OS's data.
+What your computer gives Wazza OS, how much of it is used right now, how to remove Wazza OS's data, and Remote control: Wazza OS on your phone, tablet or browser.
 
 ## Check
 
@@ -6965,6 +7713,10 @@ Wazza OS then closes, removes its data at its next start and starts as on its fi
 
 > Back up a VM you want to keep first ([Virtual machines › Backups](https://os-guide.wazza.ai/settings-vms.html#backups)): the zip is in your Downloads folder, which stays.
 
+## Remote control and sound
+
+**Remote control** lets your phone, your tablet, another computer or a browser see and use Wazza OS: turn it on, pair a device with **Pair a device…**, and manage the paired devices, this computer's **Address**, the **Rendezvous** and, on a server, the **Screen size**. **Sound** chooses where Wazza OS's sound plays while a device listens and which microphone your VMs and Voice hear: this computer's or the connected device's. Every step: [Remote Control](https://os-guide.wazza.ai/remote-control.html).
+
 
 ---
 
@@ -6973,7 +7725,22 @@ Address: https://os-guide.wazza.ai/update.html
 
 # The Update page
 
-Wazza OS checks for a new signed version when it starts and every hour. An update that changes only the interface applies with no restart and no password when you click **Update now**: your VMs, apps and Chats keep running. Any other update you download, install with your administrator password, and finish with one restart. Your VMs, Chats and settings stay.
+Wazza OS checks for a new signed version when it starts and every hour. An update that changes only the interface applies with no restart and no password when you click **Update now**: your VMs, apps and Chats keep running. Any other update you download, install with your administrator password, and finish with one restart. Your VMs, Chats and settings stay. This page is for the deb, rpm, Arch and tar installs: [How each install updates](https://os-guide.wazza.ai/update.html#how-each-install-updates) says how the others update.
+
+## How each install updates
+
+| Installed as | How it updates |
+|---|---|
+| deb, rpm, Arch or tar | Inside Wazza OS, on this Update page. Every update is signed twice, with Ed25519 and SLH-DSA, and installs only when both signatures verify. |
+| AppImage | Download the new file and replace the old one ([AppImage](https://os-guide.wazza.ai/install.html#appimage)). |
+| Snap | Install the new `.snap` file with the same command: a snap installed from a file does not update by itself ([Snap](https://os-guide.wazza.ai/install.html#snap)). |
+| Flatpak | Download the new version's manifest file and build it the same way ([Flatpak](https://os-guide.wazza.ai/install.html#flatpak)). |
+| Nix | Unpack the new version's file in the same place, then run `nix profile upgrade wazza-os` ([Nix and NixOS](https://os-guide.wazza.ai/install.html#nix)). |
+| Homebrew | Copy the new version's `homebrew-tap` folder over your tap and commit it there, then run `brew update` and `brew upgrade --cask wazza-os` ([Homebrew](https://os-guide.wazza.ai/install.html#homebrew)). |
+| Windows 11 | Run the new version's setup program. It updates the installed Wazza OS in place and keeps your VMs, Chats, settings, models and keys ([On Windows 11](https://os-guide.wazza.ai/install.html#windows-11)). |
+| Docker | Load the new image file and run its start line; your files stay ([In Docker](https://os-guide.wazza.ai/docker.html)). |
+
+Never uninstall to update: removing the package deletes your Wazza OS data.
 
 ## Open the Update page
 
@@ -6985,13 +7752,9 @@ The Update page when no newer version exists.
 
 **Check now** checks at once instead of waiting for the next hourly check. The page says *Wazza OS is up to date* only after a signed update list was really read and holds nothing newer.
 
-> **Known issue in 0.3.4**
->
-> Wazza OS 0.3.3 and older cannot take this update in the app: install 0.3.4 from the website. See [Updating from Wazza OS 0.3.3 and older](https://os-guide.wazza.ai/update.html#updating-from-wazza-os-0-3-3-and-older).
-
 ## Install an update
 
-1. When a newer version exists, the page shows it with its version, its date, and the changes since your version (*Technical changes*, *Known issues*). Click **Download Update**. When your computer cannot install it yet (pkexec, which asks for your password, is missing: on Arch without polkit, or with the tarball), the page says so above the button before anything is downloaded, with the command that installs pkexec on your system, and the button reads **Download anyway**. Run the command first, or download now: the download is kept, and **Install Now** works once pkexec is installed.
+1. When a newer version exists, the page shows it with its version, its date, and the changes since your version. Click **Download Update**. When your computer cannot install it yet (pkexec, which asks for your password, is missing: on Arch without polkit, or with the tarball), the page says so above the button before anything is downloaded, with the command that installs pkexec on your system, and the button reads **Download anyway**. Run the command first, or download now: the download is kept, and **Install Now** works once pkexec is installed.
 2. Wazza OS downloads the package from Wazza's release server, `os-downloads.wazza.ai` (a network that filters sites must allow it), and checks it against its signature (*Downloading and verifying the package*, with the bytes downloaded). **Cancel Download** stops it. When it ends: *Download complete and verified. Select Install Now to continue.*
 3. Click **Install Now**. A small confirmation window of Wazza OS asks you to confirm (**Install Now**, or **Install Later** to keep the download for later).
 4. Your system asks for your administrator password (the installation goes through your system's package manager, by pkexec and your desktop's password prompt). The page follows the install: copying the verified package, checking it against its signed hash, installing, setting up the new version, with a percentage. The Wazza OS package for Debian, Ubuntu, Fedora and openSUSE installs pkexec with it. On Arch (where polkit, which most desktops already have, carries it) and with the tarball it may be missing: the message then names the command that installs it on your system.
@@ -7030,16 +7793,12 @@ An update that changes the engine of Wazza OS is installed as above (**Download 
 
 ## Updating from Wazza OS 0.3.3 and older
 
-Wazza OS 0.3.3 and older cannot take this update in the app: install 0.3.4 from the website. Wazza OS now checks for its updates and downloads them from a new address, so in 0.3.3 and older **Check now** shows a refusal instead of the update. Install 0.3.4 from the website, as for a new install:
+Wazza OS now checks for its updates and downloads them from a new address, so in 0.3.3 and older **Check now** shows a refusal instead of the update. Install Wazza OS 0.3.5 from the website, as for a new install:
 
 - With one command: `curl -fsSL https://os.wazza.ai/install.sh | sh` ([Install with one command](https://os-guide.wazza.ai/install.html#install-with-one-command)).
-- Or download the package for your system from [os.wazza.ai](https://os.wazza.ai/) and install it ([Install a downloaded package](https://os-guide.wazza.ai/install.html#install)).
+- Or download the package for your system ([Download Wazza OS 0.3.5](https://os-guide.wazza.ai/install.html#download-files)) and install it over the one you have ([Install a downloaded package](https://os-guide.wazza.ai/install.html#install)).
 
 From 0.3.4 on, updates come in the app again.
-
-> **Known issue in 0.3.4**
->
-> If your earlier Wazza OS had downloaded an update in the app that you never installed, and you then installed 0.3.4 from the website, that download stays in ~/.cache/wazza/data/app-update as a file named archive-….deb (or .rpm, .pkg.tar.zst, .tar.zst), about 4 GB. 0.3.4 no longer uses it: once 0.3.4 is running and no update is being downloaded or installed, you can delete it.
 
 ## Updating from Wazza OS 0.3
 
@@ -7203,10 +7962,6 @@ Memory also limits how many agents work at once: past the first helper agent, no
 
 The VM's disk is a file on your computer that grows as the VM writes, up to its limit, and never shrinks: deleting files in the VM frees space inside the VM, not on your computer. To see its size: the VM's row in [Virtual machines](https://os-guide.wazza.ai/settings-vms.html#the-vm-list). To get space back, move what you want to keep out of the VM, then reset or remove that VM (vm-2 to vm-8), or back it up first. Wazza OS itself takes about 8 GB.
 
-> **Known issue in 0.3.4**
->
-> If your earlier Wazza OS had downloaded an update in the app that you never installed, and you then installed 0.3.4 from the website, that download stays in ~/.cache/wazza/data/app-update as a file named archive-….deb (or .rpm, .pkg.tar.zst, .tar.zst), about 4 GB. 0.3.4 no longer uses it: once 0.3.4 is running and no update is being downloaded or installed, you can delete it.
-
 
 ---
 
@@ -7231,7 +7986,6 @@ Find your symptom below. Most problems come from something the computer lacks, w
 |---|---|---|
 | The check says *Hardware virtualization (KVM)* is missing | Virtualization is off in the firmware, or your user may not use `/dev/kvm` | Turn on VT-x (Intel) or SVM (AMD) in your computer's firmware settings; `sudo usermod -aG kvm "$USER"`, then log out and in |
 | The check says *systemd user session* is missing | Each VM runs in a memory-capped part of your user session | Log in through your desktop; on a server, `loginctl enable-linger "$USER"` |
-| The check says *VM display buffers* is missing | The VM's picture needs larger system buffers | `sudo sysctl -w net.core.rmem_max=4194304 net.core.wmem_max=4194304` (the package sets it at boot) |
 | *Not enough free memory to start the VM* | Too little memory is free for its desktop | Close one or two of the apps the card names, then start again ([When memory is short](https://os-guide.wazza.ai/memory-cpu.html#when-memory-is-short)) |
 | It stays *starting* for long | The first start of a VM prepares its disk and takes longer than the next ones | Wait; then Settings › Virtual machines › Restart ([This window shows](https://os-guide.wazza.ai/settings-vms.html#this-window-shows)) |
 | Your disk is full | The VM's disk grows as it writes | Free space on your computer ([Disk space](https://os-guide.wazza.ai/memory-cpu.html#disk-space)) |
@@ -7244,7 +7998,6 @@ Find your symptom below. Most problems come from something the computer lacks, w
 - **A long job**: a command an agent runs may take up to 10 minutes before it is stopped ([Time limits](https://os-guide.wazza.ai/settings-chats.html#time-limits)). The Chat's steps show what it is doing; the stop button stops it.
 - **Chats on your computer do not start** (Claude Code, Codex…): the check's *Chat sandbox* line is missing or limited. Its fixes reload Wazza OS's AppArmor profile or allow user namespaces, for example `sudo apparmor_parser -r /etc/apparmor.d/wazza-bwrap`.
 - **Its VM stopped**: the Chat says its VM stopped before its agent was ready: start the VM, then open the Chat again.
-- **Known issue in 0.3.4**: If a Chat says 'Could not open Chat ... HOST_MCP_WIRE_OWNER_REPLACED', stop the VM and start it again. Stop and Start are in [Settings › Virtual machines](https://os-guide.wazza.ai/settings-vms.html).
 
 ## An app tab stays black or frozen
 
@@ -7292,7 +8045,6 @@ Find your symptom below. Most problems come from something the computer lacks, w
 - A plan login opens your browser: finish it there, then come back; an attempt that is not finished in time ends by itself, and you can start again.
 - An API key is refused when it is checked: copy it again from your provider's site, whole, with no space.
 - Several accounts: the order and the rotation are on the Sign in page ([Several keys or accounts](https://os-guide.wazza.ai/signin.html#several-keys-or-accounts)).
-- **Known issue in 0.3.4**: On a very busy computer the online sign-in can stay on 'Waiting...': press Cancel on the Sign in card, then use Email and password (an account made with Google: Log in / Sign up online, then On this computer).
 
 ## Behind a proxy
 

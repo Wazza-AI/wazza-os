@@ -54,10 +54,12 @@
 <li><a href="files-move.html">Move files</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Connect and automate</p><ul>
+<li><a href="remote-control.html">Remote Control: phone, tablet, browser</a></li>
 <li><a href="mcp.html">The Wazza OS MCP</a></li>
 <li><a href="mcp-tools.html">Every MCP tool</a></li>
 <li><a href="cli.html">The command line</a></li>
 <li><a href="cli-server.html" aria-current="page">On a server (virtual screen)</a></li>
+<li><a href="docker.html">In Docker</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Settings</p><ul>
 <li><a href="settings-general.html">General</a></li>
@@ -162,11 +164,14 @@ it.</p>
 <p>Start Wazza OS from your desktop as usual, then use <code>wazza --gui …</code> from any terminal of your user: the
 commands work in the background and change what you see only when you ask (<code>--focus</code>). A tab a command
 opens appears in the background, with a badge.</p>
+<p>Installed with Flatpak, the same commands run through Flatpak: <code>flatpak run --command=wazza app.wazza.vm --gui …</code>
+(for example <code>flatpak run --command=wazza app.wazza.vm --gui status</code>). They reach the Wazza OS already
+running, and a second start from the menu brings its window to the front.</p>
 
 </article>
 <!-- BOTTOM:BEGIN -->
-<nav class="pager" aria-label="Previous and next page"><a class="prev" href="cli.html" rel="prev"><span class="dir">← Previous</span>The command line</a><a class="next" href="settings-general.html" rel="next"><span class="dir">Next →</span>General</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="cli.html" rel="prev"><span class="dir">← Previous</span>The command line</a><a class="next" href="docker.html" rel="next"><span class="dir">Next →</span>In Docker</a></nav>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.5 · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
 <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#what-the-server-needs">What the server needs</a></li><li class="lvl2"><a href="#start-set-up-use-stop">Start, set up, use, stop</a></li><li class="lvl2"><a href="#the-virtual-screen">The virtual screen</a></li><li class="lvl2"><a href="#over-ssh-and-for-other-agents">Over SSH, and for other agents</a></li><li class="lvl2"><a href="#on-your-own-computer">On your own computer</a></li></ul></aside>
 </div>

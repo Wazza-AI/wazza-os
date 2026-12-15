@@ -54,10 +54,12 @@
 <li><a href="files-move.html">Move files</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Connect and automate</p><ul>
+<li><a href="remote-control.html">Remote Control: phone, tablet, browser</a></li>
 <li><a href="mcp.html">The Wazza OS MCP</a></li>
 <li><a href="mcp-tools.html">Every MCP tool</a></li>
 <li><a href="cli.html">The command line</a></li>
 <li><a href="cli-server.html">On a server (virtual screen)</a></li>
+<li><a href="docker.html">In Docker</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Settings</p><ul>
 <li><a href="settings-general.html">General</a></li>
@@ -113,8 +115,6 @@ or your user may not use <code>/dev/kvm</code></td><td data-label="Fix">Turn on 
 firmware settings; <code>sudo usermod -aG kvm "$USER"</code>, then log out and in</td></tr>
 <tr><td data-label="What you see">The check says <em>systemd user session</em> is missing</td><td data-label="Why">Each VM runs in a memory-capped part of your
 user session</td><td data-label="Fix">Log in through your desktop; on a server, <code>loginctl enable-linger "$USER"</code></td></tr>
-<tr><td data-label="What you see">The check says <em>VM display buffers</em> is missing</td><td data-label="Why">The VM's picture needs larger system buffers</td>
-<td data-label="Fix"><code>sudo sysctl -w net.core.rmem_max=4194304 net.core.wmem_max=4194304</code> (the package sets it at boot)</td></tr>
 <tr><td data-label="What you see"><em>Not enough free memory to start the VM</em></td><td data-label="Why">Too little memory is free for its desktop</td><td data-label="Fix">Close
 one or two of the apps the card names, then start again (<a href="memory-cpu.html#when-memory-is-short">When memory
 is short</a>)</td></tr>
@@ -146,7 +146,6 @@ window shows</a>)</td></tr>
   <code>sudo apparmor_parser -r /etc/apparmor.d/wazza-bwrap</code>.</li>
   <li><strong>Its VM stopped</strong>: the Chat says its VM stopped before its agent was ready: start the VM, then open
   the Chat again.</li>
-  <li><strong>Known issue in 0.3.4</strong>: If a Chat says 'Could not open Chat ... HOST_MCP_WIRE_OWNER_REPLACED', stop the VM and start it again. Stop and Start are in <a href="settings-vms.html">Settings › Virtual machines</a>.</li>
 </ul>
 
 <h2 id="an-app-tab-stays-black-or-frozen">An app tab stays black or frozen<a class="anchor" href="#an-app-tab-stays-black-or-frozen" aria-label="Link to An app tab stays black or frozen">#</a></h2>
@@ -224,7 +223,6 @@ window shows</a>)</td></tr>
   <li>An API key is refused when it is checked: copy it again from your provider's site, whole, with no space.</li>
   <li>Several accounts: the order and the rotation are on the Sign in page
   (<a href="signin.html#several-keys-or-accounts">Several keys or accounts</a>).</li>
-  <li><strong>Known issue in 0.3.4</strong>: On a very busy computer the online sign-in can stay on 'Waiting...': press Cancel on the Sign in card, then use Email and password (an account made with Google: Log in / Sign up online, then On this computer).</li>
 </ul>
 
 <h2 id="behind-a-proxy">Behind a proxy<a class="anchor" href="#behind-a-proxy" aria-label="Link to Behind a proxy">#</a></h2>
@@ -271,7 +269,7 @@ model, and what you asked.</p>
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="memory-cpu.html" rel="prev"><span class="dir">← Previous</span>Memory, CPU and disk</a><a class="next" href="glossary.html" rel="next"><span class="dir">Next →</span>Glossary</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.5 · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
 <aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#the-window-does-not-open">The window does not open</a></li><li class="lvl2"><a href="#the-vm-does-not-start">The VM does not start</a></li><li class="lvl2"><a href="#a-chat-does-not-answer">A Chat does not answer</a></li><li class="lvl2"><a href="#an-app-tab-stays-black-or-frozen">An app tab stays black or frozen</a></li><li class="lvl2"><a href="#an-app-does-not-install">An app does not install</a></li><li class="lvl2"><a href="#files-do-not-copy">Files do not copy</a></li><li class="lvl2"><a href="#no-sound">No sound</a></li><li class="lvl2"><a href="#computer-control-does-not-open">Computer Control does not open</a></li><li class="lvl2"><a href="#everything-is-slow">Everything is slow</a></li><li class="lvl2"><a href="#sign-in-problems">Sign-in problems</a></li><li class="lvl2"><a href="#behind-a-proxy">Behind a proxy</a></li><li class="lvl2"><a href="#updates">Updates</a></li><li class="lvl2"><a href="#start-fresh">Start fresh</a></li><li class="lvl2"><a href="#send-feedback">Send feedback</a></li></ul></aside>
 </div>

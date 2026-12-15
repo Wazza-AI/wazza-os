@@ -54,10 +54,12 @@
 <li><a href="files-move.html">Move files</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Connect and automate</p><ul>
+<li><a href="remote-control.html">Remote Control: phone, tablet, browser</a></li>
 <li><a href="mcp.html">The Wazza OS MCP</a></li>
 <li><a href="mcp-tools.html">Every MCP tool</a></li>
 <li><a href="cli.html">The command line</a></li>
 <li><a href="cli-server.html">On a server (virtual screen)</a></li>
+<li><a href="docker.html">In Docker</a></li>
 </ul></div>
 <div class="nav-group"><p class="nav-group-title">Settings</p><ul>
 <li><a href="settings-general.html">General</a></li>
@@ -81,12 +83,14 @@
 </nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">User guide</a></li><li>Start here</li><li aria-current="page">Install, update, remove</li></ol></nav>
-<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#what-your-computer-needs">What your computer needs</a></li><li class="lvl2"><a href="#install-with-one-command">Install with one command</a></li><li class="lvl2"><a href="#install">Install a downloaded package</a></li><li class="lvl3"><a href="#ubuntu-and-debian">Ubuntu and Debian</a></li><li class="lvl3"><a href="#fedora">Fedora</a></li><li class="lvl3"><a href="#opensuse">openSUSE</a></li><li class="lvl3"><a href="#arch">Arch and Arch-based systems</a></li><li class="lvl3"><a href="#any-other-linux-tarball">Any other Linux (tarball)</a></li><li class="lvl3"><a href="#what-the-packages-bring">What the packages bring</a></li><li class="lvl2"><a href="#start-wazza-os">Start Wazza OS</a></li><li class="lvl3"><a href="#move-to-a-new-computer">Move to a new computer</a></li><li class="lvl2"><a href="#update-wazza-os">Update Wazza OS</a></li><li class="lvl2"><a href="#remove-wazza-os">Remove Wazza OS</a></li></ul></details></div>
+<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#what-your-computer-needs">What your computer needs</a></li><li class="lvl2"><a href="#install-with-one-command">Install with one command</a></li><li class="lvl2"><a href="#download-files">Download Wazza OS 0.3.5</a></li><li class="lvl2"><a href="#install">Install a downloaded package</a></li><li class="lvl3"><a href="#ubuntu-and-debian">Ubuntu and Debian</a></li><li class="lvl3"><a href="#fedora">Fedora</a></li><li class="lvl3"><a href="#opensuse">openSUSE</a></li><li class="lvl3"><a href="#arch">Arch and Arch-based systems</a></li><li class="lvl3"><a href="#any-other-linux-tarball">Any other Linux (tarball)</a></li><li class="lvl3"><a href="#what-the-packages-bring">What the packages bring</a></li><li class="lvl2"><a href="#more-ways-to-install">More ways to install on Linux</a></li><li class="lvl3"><a href="#appimage">AppImage</a></li><li class="lvl3"><a href="#snap">Snap</a></li><li class="lvl3"><a href="#flatpak">Flatpak</a></li><li class="lvl3"><a href="#nix">Nix and NixOS</a></li><li class="lvl3"><a href="#homebrew">Homebrew (Linux)</a></li><li class="lvl3"><a href="#build-it-yourself">Build the package yourself: AUR and OBS</a></li><li class="lvl2"><a href="#windows-11">On Windows 11</a></li><li class="lvl3"><a href="#windows-needs">What Windows needs</a></li><li class="lvl3"><a href="#windows-wslconfig">What the setup adds to .wslconfig</a></li><li class="lvl3"><a href="#windows-gpu">The graphics card on Windows</a></li><li class="lvl3"><a href="#windows-firewall">Remote Control and Windows&#x27; firewall</a></li><li class="lvl3"><a href="#windows-resources">Choose the CPUs, the memory and the graphics card</a></li><li class="lvl3"><a href="#windows-distribution">Inside the WazzaOS distribution</a></li><li class="lvl3"><a href="#windows-files">Your Windows files</a></li><li class="lvl3"><a href="#windows-computer-check">The computer check on Windows</a></li><li class="lvl3"><a href="#windows-no-virtualization">When Windows gives WSL no virtualization</a></li><li class="lvl2"><a href="#start-wazza-os">Start Wazza OS</a></li><li class="lvl3"><a href="#move-to-a-new-computer">Move to a new computer</a></li><li class="lvl2"><a href="#update-wazza-os">Update Wazza OS</a></li><li class="lvl2"><a href="#remove-wazza-os">Remove Wazza OS</a></li></ul></details></div>
 <!-- TOP:END -->
 <article class="doc">
 <h1>Install, update, remove</h1>
-<p class="lead">Wazza OS installs with one command on any recent Linux, or as a package of your distribution.
-Start it from your app menu, and it sets up the rest (its VM, its apps, its agents) on its first start.</p>
+<p class="lead">Wazza OS 0.3.5 installs with one command on any recent Linux, as a package of your distribution, or as an
+AppImage, Snap, Flatpak, Nix flake or Homebrew cask. On Windows 11 it installs with one setup program, and it also runs in
+<a href="docker.html">Docker</a>. Start it from your app menu, and it sets up the rest (its VM, its apps, its agents) on its
+first start.</p>
 
 <h2 id="what-your-computer-needs">What your computer needs<a class="anchor" href="#what-your-computer-needs" aria-label="Link to What your computer needs">#</a></h2>
 <div class="table-wrap"><table>
@@ -108,6 +112,9 @@ to half of your free space)</td><td>The package holds the VM's system image.</td
 Without one the VM still works, with slower software graphics.</td></tr>
 <tr><td>An Internet connection</td><td>For agents' models, installing apps in the VM, updates.</td></tr>
 </tbody></table></div>
+<p>The tar package also needs systemd: its <code>./install.sh --check</code> lists anything missing. On Windows, Wazza OS
+needs Windows 11 on a 64-bit Intel or AMD computer, with virtualization (Intel VT-x or AMD-V) turned on in the firmware
+settings, for WSL 2 (<a href="#windows-11">On Windows 11</a>).</p>
 <p>After installing, <code>wazza --check</code> says exactly what your computer has and what is missing
 (<a href="first-start.html#what-is-checked">What is checked</a>).</p>
 
@@ -125,7 +132,7 @@ Without one the VM still works, with slower software graphics.</td></tr>
 the <code>.rpm</code>. Arch and its family get the Arch package. Any other distribution gets the tarball.</td></tr>
 <tr><td>verifies the release</td><td>Nothing installs unless the release manifest carries Wazza's Ed25519 signature
 and the package matches its signed SHA-256 and size.</td></tr>
-<tr><td>resumes if cut</td><td>The package is large (about 6 GB). If the download stops, run the command again: it
+<tr><td>resumes if cut</td><td>The package is large (about 1.6 GB). If the download stops, run the command again: it
 continues where it stopped.</td></tr>
 </tbody></table></div>
 <p>It needs free disk for the package plus about 1 GB, and checks before it starts. It downloads into
@@ -138,9 +145,34 @@ done, start Wazza OS from your applications menu.</p>
 <a href="update.html">Update page</a>: it checks for a new signed version every hour, and installing it is two clicks
 and your administrator password.</p></div>
 
+<h2 id="download-files">Download Wazza OS 0.3.5<a class="anchor" href="#download-files" aria-label="Link to Download Wazza OS 0.3.5">#</a></h2>
+<p>Every file of Wazza OS 0.3.5 is on os-downloads.wazza.ai. Download the one for your system, then install it with the
+line beside it, in a terminal, in the folder you downloaded it to.</p>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>Your system</th><th>Download</th><th>Install</th></tr></thead>
+<tbody>
+<tr><td data-label="Your system">Debian, Ubuntu and their derivatives (deb)</td><td data-label="Download"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-20261215T085641Z-0067ef3f3e96f275.deb">wazza-20261215T085641Z-0067ef3f3e96f275.deb</a> (1.6 GB)<br>SHA-256 <code>0067ef3f3e96f2759e3a058a3a13b2f39783e6646e51b4c2981a8171d6d6f1c9</code></td><td data-label="Install"><code>sudo apt install ./wazza-20261215T085641Z-0067ef3f3e96f275.deb</code></td></tr>
+<tr><td data-label="Your system">Fedora (rpm)</td><td data-label="Download"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-20261215T085641Z-2400a388ef9b2527.rpm">wazza-20261215T085641Z-2400a388ef9b2527.rpm</a> (1.6 GB)<br>SHA-256 <code>2400a388ef9b2527587b85df59fc41ed43432479feb0e7a9b65d6573c61bb8b7</code></td><td data-label="Install"><code>sudo dnf install ./wazza-20261215T085641Z-2400a388ef9b2527.rpm</code></td></tr>
+<tr><td data-label="Your system">openSUSE (the same rpm)</td><td data-label="Download"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-20261215T085641Z-2400a388ef9b2527.rpm">wazza-20261215T085641Z-2400a388ef9b2527.rpm</a> (1.6 GB)<br>SHA-256 <code>2400a388ef9b2527587b85df59fc41ed43432479feb0e7a9b65d6573c61bb8b7</code></td><td data-label="Install"><code>sudo zypper install --allow-unsigned-rpm ./wazza-20261215T085641Z-2400a388ef9b2527.rpm</code></td></tr>
+<tr><td data-label="Your system">Arch Linux and its derivatives</td><td data-label="Download"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-20261215T085641Z-64c20bc24dc93195.pkg.tar.zst">wazza-20261215T085641Z-64c20bc24dc93195.pkg.tar.zst</a> (1.6 GB)<br>SHA-256 <code>64c20bc24dc931950f0376dcbcfed1d0f51d286ebd06148327fcbc72a2cca1b5</code></td><td data-label="Install"><code>sudo pacman -U ./wazza-20261215T085641Z-64c20bc24dc93195.pkg.tar.zst</code></td></tr>
+<tr><td data-label="Your system">Any Linux distribution with glibc 2.39 or newer and systemd (tar)</td><td data-label="Download"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-20261215T085641Z-c6e44016c35f22e1.tar.zst">wazza-20261215T085641Z-c6e44016c35f22e1.tar.zst</a> (1.6 GB)<br>SHA-256 <code>c6e44016c35f22e1383627fcebb2a6d383dff8f46305724a138922944d96e71b</code></td><td data-label="Install"><code>tar --zstd -xf wazza-20261215T085641Z-c6e44016c35f22e1.tar.zst &amp;&amp; cd wazza-os-0.3.5+git.z1797325001.6606381269b4 &amp;&amp; sudo ./install.sh</code> (<a href="#any-other-linux-tarball">Any other Linux</a>)</td></tr>
+<tr><td data-label="Your system">Any Linux distribution, as an AppImage</td><td data-label="Download"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage">Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage</a> (1.7 GB)<br>SHA-256 <code>ea7d601e580d7d9c4983beb546a3b3b82de89acf4c23251e77deeda9faf7d16b</code></td><td data-label="Install"><code>chmod +x Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage &amp;&amp; ./Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage</code> (<a href="#appimage">AppImage</a>)</td></tr>
+<tr><td data-label="Your system">Snap</td><td data-label="Download"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os_0.3.5-git.z1797325001.6606381269b4-8ce9644188dcbdc7_amd64.snap">wazza-os_0.3.5-git.z1797325001.6606381269b4-8ce9644188dcbdc7_amd64.snap</a> (1.7 GB)<br>SHA-256 <code>8ce9644188dcbdc78a25b3c3e15ed2c0ee15d23c085bea65b4b1bc04f2ca291f</code></td><td data-label="Install"><code>sudo snap install --classic --dangerous ./wazza-os_0.3.5-git.z1797325001.6606381269b4-8ce9644188dcbdc7_amd64.snap</code> (<a href="#snap">Snap</a>)</td></tr>
+<tr><td data-label="Your system">Flatpak (its manifest)</td><td data-label="Download"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-flatpak_0.3.5+git.z1797325001.6606381269b4.tar.gz">wazza-os-flatpak_0.3.5+git.z1797325001.6606381269b4.tar.gz</a> (2 KB)</td><td data-label="Install"><a href="#flatpak">Flatpak</a></td></tr>
+<tr><td data-label="Your system">Nix and NixOS (the flake)</td><td data-label="Download"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-nix-flake_0.3.5+git.z1797325001.6606381269b4.tar.gz">wazza-os-nix-flake_0.3.5+git.z1797325001.6606381269b4.tar.gz</a> (5 KB)</td><td data-label="Install"><a href="#nix">Nix and NixOS</a></td></tr>
+<tr><td data-label="Your system">Homebrew on Linux (the cask)</td><td data-label="Download"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-homebrew-tap_0.3.5+git.z1797325001.6606381269b4.tar.gz">wazza-os-homebrew-tap_0.3.5+git.z1797325001.6606381269b4.tar.gz</a> (1 KB)</td><td data-label="Install"><a href="#homebrew">Homebrew</a></td></tr>
+<tr><td data-label="Your system">Windows 11 (x64)</td><td data-label="Download"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-0.3.5+git.z1797325001.6606381269b4-setup.exe">wazza-os-0.3.5+git.z1797325001.6606381269b4-setup.exe</a> (1.9 GB)<br>SHA-256 <code>e4a7643ce8f73606935ad6688a482e017237e4f6f319e75235a49ec2db16204f</code></td><td data-label="Install">run it (<a href="#windows-11">On Windows 11</a>)</td></tr>
+</tbody></table></div>
+<p>To check a download, run <code>sha256sum</code> on the file (on Windows, <code>Get-FileHash</code> in PowerShell): it prints the SHA-256 shown here.</p>
+<p>Wazza OS in Docker comes as 12 images, one file each: all 12 run on Linux, and the two processor container images
+also on Windows 11 and a Mac (<a href="docker.html">In Docker</a>). To use Wazza OS from your phone, your tablet, another computer or a browser, every install carries the web
+Remote Control app, and the Wazza OS Remote Control app is there for Windows, macOS, Linux, Android, iPhone and iPad:
+<a href="remote-control.html">Remote Control</a>.</p>
+
 <h2 id="install">Install a downloaded package<a class="anchor" href="#install" aria-label="Link to Install a downloaded package">#</a></h2>
-<p>The install command leaves the package it downloaded in <code>/var/tmp/wazza-install</code> (or the folder you
-gave it). To install that package yourself, or one copied from another computer, use your system's package manager:</p>
+<p>Install the package you downloaded (<a href="#download-files">Download Wazza OS 0.3.5</a>), the one the install
+command left in <code>/var/tmp/wazza-install</code> (or the folder you gave it), or one copied from another computer, with
+your system's package manager, in the folder the file is in:</p>
 <h3 id="ubuntu-and-debian">Ubuntu and Debian<a class="anchor" href="#ubuntu-and-debian" aria-label="Link to Ubuntu and Debian">#</a></h3>
 <pre><code><span class="prompt">$ </span><span class="cmd">sudo apt install ./wazza-*.deb</span></code></pre>
 <p>Write the <code>./</code> in front: it tells apt to install that file, and apt installs what it needs with it
@@ -148,7 +180,7 @@ gave it). To install that package yourself, or one copied from another computer,
 <h3 id="fedora">Fedora<a class="anchor" href="#fedora" aria-label="Link to Fedora">#</a></h3>
 <pre><code><span class="prompt">$ </span><span class="cmd">sudo dnf install ./wazza-*.rpm</span></code></pre>
 <h3 id="opensuse">openSUSE<a class="anchor" href="#opensuse" aria-label="Link to openSUSE">#</a></h3>
-<pre><code><span class="prompt">$ </span><span class="cmd">sudo zypper install ./wazza-*.rpm</span></code></pre>
+<pre><code><span class="prompt">$ </span><span class="cmd">sudo zypper install --allow-unsigned-rpm ./wazza-*.rpm</span></code></pre>
 <h3 id="arch">Arch and Arch-based systems<a class="anchor" href="#arch" aria-label="Link to Arch and Arch-based systems">#</a></h3>
 <pre><code><span class="prompt">$ </span><span class="cmd">sudo pacman -U ./wazza-*.pkg.tar.zst</span></code></pre>
 <h3 id="any-other-linux-tarball">Any other Linux (tarball)<a class="anchor" href="#any-other-linux-tarball" aria-label="Link to Any other Linux (tarball)">#</a></h3>
@@ -181,25 +213,272 @@ installs it with Wazza OS)</td></tr>
 KDE Plasma; Computer Control names the command when it is missing. Its next update from Wazza OS's Update page
 installs it too.</p>
 
+<h2 id="more-ways-to-install">More ways to install on Linux<a class="anchor" href="#more-ways-to-install" aria-label="Link to More ways to install on Linux">#</a></h2>
+<p>Besides the packages above, Wazza OS comes as an AppImage, a Snap, a Flatpak, a Nix flake (with a NixOS module) and a
+Homebrew cask. Each one is the same Wazza OS and the same VM. None of them asks for an administrator step for the VM's
+screen: it works with your system's own network settings. After any of them, <code>wazza --check</code> says what your
+computer has and what is missing.</p>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>Format</th><th>Install</th><th>Update</th><th>Remove</th></tr></thead>
+<tbody>
+<tr><td data-label="Format"><a href="#appimage">AppImage</a></td><td data-label="Install">download one file, make it executable, run it</td><td data-label="Update">download the new file and replace the old one</td><td data-label="Remove">delete the file</td></tr>
+<tr><td data-label="Format"><a href="#snap">Snap</a></td><td data-label="Install"><code>sudo snap install --classic --dangerous ./</code><em>file</em></td><td data-label="Update">install the new <code>.snap</code> file with the same command</td><td data-label="Remove"><code>sudo snap remove wazza-os</code></td></tr>
+<tr><td data-label="Format"><a href="#flatpak">Flatpak</a></td><td data-label="Install">built from its manifest with <code>flatpak-builder</code></td><td data-label="Update">build the new version's manifest the same way</td><td data-label="Remove"><code>flatpak uninstall --user app.wazza.vm</code></td></tr>
+<tr><td data-label="Format"><a href="#nix">Nix and NixOS</a></td><td data-label="Install"><code>nix profile install "path:$PWD/nix-flake#wazza-os"</code>, or the NixOS module</td><td data-label="Update">unpack the new file in the same place, then <code>nix profile upgrade wazza-os</code></td><td data-label="Remove"><code>nix profile remove wazza-os</code></td></tr>
+<tr><td data-label="Format"><a href="#homebrew">Homebrew</a></td><td data-label="Install">its folder made a tap, then <code>brew install --cask wazza-ai/tap/wazza-os</code></td><td data-label="Update">copy the new file's <code>homebrew-tap</code> folder over the tap, commit it, then <code>brew upgrade --cask wazza-os</code></td><td data-label="Remove"><code>brew uninstall --cask wazza-os</code></td></tr>
+</tbody></table></div>
+<p>A Wazza OS that was not installed as a system package answers <code>wazza-os --uninstall</code> with the line that removes
+it the way it was installed. To erase Wazza OS's data (VMs, Chats, settings) and keep the program, use
+<a href="settings-computer.html#remove-all-data">Settings › This computer › Remove all data</a>.</p>
+
+<h3 id="appimage">AppImage<a class="anchor" href="#appimage" aria-label="Link to AppImage">#</a></h3>
+<p>One file for any distribution, <a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage">Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage</a> (1.7 GB, signed with Wazza's key). It carries Wazza OS itself
+and uses your computer's own GTK 3, WebKitGTK 4.1 and libsoup 3: if one is missing, the AppImage names it and the line that
+installs it. It needs FUSE 3 to mount itself (most desktops have it).</p>
+<pre><code><span class="prompt">$ </span><span class="cmd">curl -fsSLO https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage</span>
+<span class="prompt">$ </span><span class="cmd">chmod +x Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage</span>
+<span class="prompt">$ </span><span class="cmd">./Wazza_OS-0.3.5-git.z1797325001.6606381269b4-ea7d601e580d7d9c-x86_64.AppImage</span></code></pre>
+<p>Keep the file where you want it to stay (for example <code>~/Applications</code>) and start it from there; the first start
+is the usual <a href="first-start.html">six setup steps</a>. To update, download the new version's file and replace the old
+one.</p>
+
+<h3 id="snap">Snap<a class="anchor" href="#snap" aria-label="Link to Snap">#</a></h3>
+<p>Wazza OS is a classic snap: it needs to reach your computer's KVM and graphics card, which a confined snap cannot.
+Download the snap file, <a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os_0.3.5-git.z1797325001.6606381269b4-8ce9644188dcbdc7_amd64.snap">wazza-os_0.3.5-git.z1797325001.6606381269b4-8ce9644188dcbdc7_amd64.snap</a> (1.7 GB), and install it:</p>
+<pre><code><span class="prompt">$ </span><span class="cmd">curl -fsSLO https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os_0.3.5-git.z1797325001.6606381269b4-8ce9644188dcbdc7_amd64.snap</span>
+<span class="prompt">$ </span><span class="cmd">sudo snap install --classic --dangerous ./wazza-os_0.3.5-git.z1797325001.6606381269b4-8ce9644188dcbdc7_amd64.snap</span></code></pre>
+<p><code>--dangerous</code> is how snap installs a snap file you downloaded yourself. Start Wazza OS from your app menu, or
+with <code>wazza-os</code> in a terminal. A snap installed from a file does not update by itself: to update, install the new
+version's <code>.snap</code> file with the same command.</p>
+
+<h3 id="flatpak">Flatpak<a class="anchor" href="#flatpak" aria-label="Link to Flatpak">#</a></h3>
+<p>Wazza OS's Flatpak is built on your computer from its manifest, <a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-flatpak_0.3.5+git.z1797325001.6606381269b4.tar.gz">wazza-os-flatpak_0.3.5+git.z1797325001.6606381269b4.tar.gz</a>, with <code>flatpak-builder</code>
+(install your distribution's <code>flatpak-builder</code> package first). The GNOME runtime it builds on comes from Flathub,
+so add Flathub first if your system does not have it:</p>
+<pre><code><span class="prompt">$ </span><span class="cmd">flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo</span>
+<span class="prompt">$ </span><span class="cmd">curl -fsSLO https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-flatpak_0.3.5+git.z1797325001.6606381269b4.tar.gz</span>
+<span class="prompt">$ </span><span class="cmd">tar xzf wazza-os-flatpak_0.3.5+git.z1797325001.6606381269b4.tar.gz</span>
+<span class="prompt">$ </span><span class="cmd">flatpak-builder --user --install --force-clean --install-deps-from=flathub build flatpak/app.wazza.vm.yml</span>
+<span class="prompt">$ </span><span class="cmd">flatpak run app.wazza.vm</span></code></pre>
+<p><code>flatpak-builder</code> downloads Wazza OS's tar package from os-downloads.wazza.ai and checks it against the
+SHA-256 in the manifest, builds the few libraries the runtime lacks from their makers' own release files, and installs
+Wazza OS for your user. Wazza OS then appears in your app menu as Wazza OS. In a terminal, run its commands through
+Flatpak, for example <code>flatpak run app.wazza.vm --check</code>. To update, download the new version's manifest file and
+run the same <code>tar</code> and <code>flatpak-builder</code> lines again.</p>
+<div class="note"><span class="callout-title">The VM's memory limit inside the sandbox</span>
+<p>A Flatpak's sandbox cannot start a memory-limited service of your system, which is how Wazza OS keeps each VM inside its
+memory limit. Inside Flatpak, Wazza OS watches the VM's real memory itself, many times a second, and holds it to the same
+limit: a VM that reaches it is stopped cleanly (its disk is saved) and Wazza OS says the VM ran out of memory, with
+<span class="ui">Start again</span>. Your other apps are protected the same way as in the other formats.</p></div>
+
+<h3 id="nix">Nix and NixOS<a class="anchor" href="#nix" aria-label="Link to Nix and NixOS">#</a></h3>
+<p>On any distribution that has Nix with flakes turned on (<code>experimental-features = nix-command flakes</code>),
+download the flake, <a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-nix-flake_0.3.5+git.z1797325001.6606381269b4.tar.gz">wazza-os-nix-flake_0.3.5+git.z1797325001.6606381269b4.tar.gz</a>, and install it:</p>
+<pre><code><span class="prompt">$ </span><span class="cmd">curl -fsSLO https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-nix-flake_0.3.5+git.z1797325001.6606381269b4.tar.gz</span>
+<span class="prompt">$ </span><span class="cmd">tar xzf wazza-os-nix-flake_0.3.5+git.z1797325001.6606381269b4.tar.gz</span>
+<span class="prompt">$ </span><span class="cmd">nix profile install "path:$PWD/nix-flake#wazza-os"</span></code></pre>
+<p>Write the line as shown: <code>path:</code> takes the folder as it is, and <code>#wazza-os</code> names the profile entry that <code>nix profile upgrade wazza-os</code> and
+<code>nix profile remove wazza-os</code> use. Keep the <code>nix-flake</code> folder: to update, unpack the new version's
+file in the same place, then run <code>nix profile upgrade wazza-os</code>. Wazza OS is not free software, so Nix is told to
+allow it (<code>allowUnfree</code> is set inside the flake). Off NixOS, Wazza OS runs on your distribution's own GTK,
+WebKitGTK and graphics driver, not on Nix's, so it opens windows and reaches the GPU as any program of your distribution
+does.</p>
+<p><strong>Fedora</strong>: Nix's own installer is refused by SELinux there. Install Nix with the Determinate installer, then
+the lines above:</p>
+<pre><code><span class="prompt">$ </span><span class="cmd">curl --proto '=https' --tlsv1.2 -sSfL https://install.determinate.systems/nix | sh -s -- install</span></code></pre>
+<p><strong>NixOS</strong>: unpack the file where it stays (for example in <code>/etc/nixos</code>, with <code>sudo tar xzf</code>
+<em>file</em> <code>-C /etc/nixos</code>), then add the flake and turn
+the module on. NixOS has no standard library folders, so the module turns on <code>nix-ld</code> with the libraries Wazza
+OS needs and <code>envfs</code>, and installs Wazza OS's udev rules (your account reaches <code>/dev/kvm</code>). Wazza OS
+then runs as it does on any other distribution, on the graphics driver NixOS offers in <code>/run/opengl-driver</code>. The
+module also changes two things for the whole system: it sets <code>net.core.wmem_max</code> to 4194304 (4 MB, the most a
+program may ask for a network socket's send buffer, which the VM's screen uses), and <code>envfs</code> serves
+<code>/usr/bin</code> and <code>/bin</code> for every program, not only for Wazza OS.</p>
+<pre><code>inputs.wazza-os.url = "path:/etc/nixos/nix-flake";
+# in your configuration:
+imports = [ wazza-os.nixosModules.default ];
+programs.wazza-os.enable = true;</code></pre>
+<p>Then <code>sudo nixos-rebuild switch</code>. To update, unpack the new version's file in the same place (with
+<code>sudo</code>: <code>/etc/nixos</code> belongs to root), then run <code>sudo nix flake update wazza-os --flake
+/etc/nixos</code> and <code>sudo nixos-rebuild switch</code>.</p>
+
+<h3 id="homebrew">Homebrew (Linux)<a class="anchor" href="#homebrew" aria-label="Link to Homebrew (Linux)">#</a></h3>
+<p>Wazza OS's Homebrew tap, <a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-homebrew-tap_0.3.5+git.z1797325001.6606381269b4.tar.gz">wazza-os-homebrew-tap_0.3.5+git.z1797325001.6606381269b4.tar.gz</a> (1 KB), holds the cask that installs the AppImage above. Homebrew
+installs a cask from a tap, so these lines make the unpacked folder a tap of its own, in <code>~/.local/share/wazza-os-tap</code>. Keep that
+folder: updates go through it.</p>
+<pre><code><span class="prompt">$ </span><span class="cmd">curl -fsSLO https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-homebrew-tap_0.3.5+git.z1797325001.6606381269b4.tar.gz</span>
+<span class="prompt">$ </span><span class="cmd">tar xzf wazza-os-homebrew-tap_0.3.5+git.z1797325001.6606381269b4.tar.gz</span>
+<span class="prompt">$ </span><span class="cmd">mkdir -p ~/.local/share/wazza-os-tap &amp;&amp; cp -r homebrew-tap/. ~/.local/share/wazza-os-tap/</span>
+<span class="prompt">$ </span><span class="cmd">cd ~/.local/share/wazza-os-tap &amp;&amp; git init -q -b main &amp;&amp; git add -A &amp;&amp; git -c user.name=wazza -c user.email=wazza@localhost commit -qm tap &amp;&amp; cd -</span>
+<span class="prompt">$ </span><span class="cmd">brew tap wazza-ai/tap ~/.local/share/wazza-os-tap</span>
+<span class="prompt">$ </span><span class="cmd">brew trust --tap wazza-ai/tap</span>
+<span class="prompt">$ </span><span class="cmd">brew install --cask wazza-ai/tap/wazza-os</span></code></pre>
+<p>Homebrew 7 and later loads a cask only from a tap you trust, so trust it once with <code>brew trust</code>; an older
+Homebrew has no <code>brew trust</code>: leave that line out. The cask downloads this version's AppImage from
+os-downloads.wazza.ai and checks it against its SHA-256. Like the AppImage, Wazza OS then uses your computer's own GTK 3,
+WebKitGTK 4.1 and libsoup 3, and the programs its VMs need: install them with your distribution's package manager. Wazza
+OS names the missing ones when it starts, and <code>wazza-os --check</code> names the rest.</p>
+<p>To update, download and unpack the new version's file as above, copy its <code>homebrew-tap</code> folder over the tap,
+commit it there, then upgrade:</p>
+<pre><code><span class="prompt">$ </span><span class="cmd">cp -r homebrew-tap/. ~/.local/share/wazza-os-tap/</span>
+<span class="prompt">$ </span><span class="cmd">cd ~/.local/share/wazza-os-tap &amp;&amp; git add -A &amp;&amp; git -c user.name=wazza -c user.email=wazza@localhost commit -qm tap &amp;&amp; cd -</span>
+<span class="prompt">$ </span><span class="cmd">brew update</span>
+<span class="prompt">$ </span><span class="cmd">brew upgrade --cask wazza-os</span></code></pre>
+
+<h3 id="build-it-yourself">Build the package yourself: AUR and OBS<a class="anchor" href="#build-it-yourself" aria-label="Link to Build the package yourself: AUR and OBS">#</a></h3>
+<p>The files of the Arch User Repository (AUR) and of the openSUSE Build Service (OBS) build Wazza OS's package on your
+computer from its tar package:</p>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>System</th><th>Download</th><th>Build and install</th></tr></thead>
+<tbody>
+<tr><td data-label="System">Arch Linux (<code>PKGBUILD</code> and <code>.SRCINFO</code>)</td><td data-label="Download"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-aur_0.3.5+git.z1797325001.6606381269b4.tar.gz">wazza-os-aur_0.3.5+git.z1797325001.6606381269b4.tar.gz</a></td><td data-label="Build and install"><code>tar xzf wazza-os-aur_0.3.5+git.z1797325001.6606381269b4.tar.gz &amp;&amp; cd aur &amp;&amp; makepkg -si</code></td></tr>
+<tr><td data-label="System">openSUSE (<code>wazza-os.spec</code> and <code>_service</code>)</td><td data-label="Download"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-obs_0.3.5+git.z1797325001.6606381269b4.tar.gz">wazza-os-obs_0.3.5+git.z1797325001.6606381269b4.tar.gz</a></td><td data-label="Build and install">install <code>rpm-build</code> first (<code>sudo zypper install rpm-build</code>, or <code>sudo dnf install rpm-build</code>), then <code>tar xzf wazza-os-obs_0.3.5+git.z1797325001.6606381269b4.tar.gz &amp;&amp; rpmbuild -bb --define "_topdir $HOME/rpmbuild" --undefine=_disable_source_fetch obs/wazza-os.spec</code>, then install the package it writes in <code>~/rpmbuild/RPMS</code> with <code>sudo zypper install --allow-unsigned-rpm</code>, as above</td></tr>
+</tbody></table></div>
+<p>The package they build is removed like the Arch package or the rpm. To update, build the new version's file the same
+way.</p>
+
+<h2 id="windows-11">On Windows 11<a class="anchor" href="#windows-11" aria-label="Link to On Windows 11">#</a></h2>
+<p>Wazza OS for Windows is one setup program, <a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-0.3.5+git.z1797325001.6606381269b4-setup.exe">wazza-os-0.3.5+git.z1797325001.6606381269b4-setup.exe</a> (1.9 GB), for Windows 11 on a 64-bit Intel or AMD PC
+(x64). It runs Wazza OS in its own WSL 2 distribution, <code>WazzaOS</code>, draws through the computer's
+graphics card with WSL's GPU support, and starts its VMs with KVM inside WSL.</p>
+<h3 id="windows-needs">What Windows needs<a class="anchor" href="#windows-needs" aria-label="Link to What Windows needs">#</a></h3>
+<ul>
+  <li><p>Windows 11, with the processor's virtualization on. Most PCs have it on; if Windows gives WSL none, see
+  <a href="#windows-no-virtualization">When Windows gives WSL no virtualization</a>.</p></li>
+  <li><p>Enough memory. By default WSL gets half of the PC's memory (you can choose another amount: see
+  <a href="#windows-resources">Choose the CPUs, the memory and the graphics card</a>), and Wazza OS and its VMs live in it. About 12 GB of RAM is
+  the minimum, 16 GB or more is comfortable. On a PC with 8 GB the VM cannot start: Wazza OS says the computer cannot back
+  a VM. If your <code>.wslconfig</code> sets <code>memory=</code> for WSL, give WSL at least 6 GB. On a 32 GB PC, WSL
+  gets about 15.6 GB and Wazza OS's VMs up to about 9.2 GB of it.</p></li>
+</ul>
+<ol class="steps">
+  <li><p>Open the setup program. If Windows SmartScreen shows <em>Windows protected your PC</em>, click
+  <span class="ui">More info</span>, then <span class="ui">Run anyway</span>. Wazza OS installs for your user: its files in
+  <code>%LOCALAPPDATA%\Programs\Wazza OS</code>, a desktop and a Start menu icon, and an entry in
+  <span class="ui">Settings › Apps</span>.</p></li>
+  <li><p>If WSL 2 is missing, the setup downloads Microsoft's own signed WSL package from Microsoft (about 370 MB) and installs it (it
+  checks the package's SHA-256 and signature first) and turns on the Windows features WSL needs. For this part only, Windows asks once for an administrator. Then
+  Windows restarts, and after you sign in the setup goes on by itself in one Wazza OS window until Wazza OS starts. If WSL is
+  already there, nothing restarts; Windows asks for an administrator once only for Remote Control's firewall rule (see
+  <a href="#windows-firewall">Remote Control and Windows' firewall</a>).</p></li>
+  <li><p>On a standard account, Windows asks an administrator of the PC to type their password in that prompt. If the
+  prompt is refused, or the processor's virtualization is off in the firmware (BIOS or UEFI: Intel VT-x or AMD-V/SVM), the
+  setup says so in plain words; turn it on, then open the setup program again.</p></li>
+  <li><p>Every step is written to <code>%LOCALAPPDATA%\Wazza OS\setup.log</code>. If a step fails, its message names this
+  file and says what Windows answered.</p></li>
+  <li><p>Start Wazza OS from its icon. The <code>wazza-os</code> command and its MCP work in a terminal too. The first start
+  sets up the VM in a few minutes.</p></li>
+</ol>
+<h3 id="windows-wslconfig">What the setup adds to .wslconfig<a class="anchor" href="#windows-wslconfig" aria-label="Link to What the setup adds to .wslconfig">#</a></h3>
+<p>WSL keeps the kernel modules the VMs need out of its kernel and loads them only when asked: KVM for your processor
+(<code>kvm_intel</code> or <code>kvm_amd</code>), <code>vhost_vsock</code> and <code>vhost_net</code>. The setup asks WSL to
+load them in the <code>[wsl2]</code> section of your <code>.wslconfig</code> (<code>%USERPROFILE%\.wslconfig</code>), for
+example on an Intel PC:</p>
+<pre><code>[wsl2]
+networkingMode=mirrored
+loadKernelModules=kvm_intel,vhost_vsock,vhost_net
+nestedVirtualization=true</code></pre>
+<p><code>networkingMode=mirrored</code> gives WSL the PC's own network addresses: phones and other computers on your network
+reach Remote Control directly, and Wazza OS reaches a model server running on Windows at <code>localhost</code>. The setup
+adds it only on Windows 11 22H2 or later with WSL 2.0 or later, and never when your <code>.wslconfig</code> already names a
+<code>networkingMode</code> of your own: that one is kept. Without mirrored networking (an older Windows or WSL, or a mode of your own), Remote Control goes through its relay,
+and a model server on Windows must listen on the network, not only on <code>127.0.0.1</code>: Wazza OS then reaches it at
+Windows' own address.</p>
+<p>When you choose fewer CPUs or another amount of memory than WSL 2's default, the same section gets
+<code>processors=</code><em>n</em> and <code>memory=</code><em>n</em><code>GB</code>; choosing the default again takes the line out.</p>
+<p>This file is WSL's own: its settings apply to every WSL distribution on the PC, not only to Wazza OS. The setup keeps
+every other line as it was, and the modules you listed yourself on that line. Before its first change it keeps
+your file as it was beside it, as <code>.wslconfig.wazza-backup</code>. When it
+changes the file, it restarts WSL once so the setting applies: your other WSL distributions and Docker Desktop's engine stop
+then, so save your work in them first. A WSL older than 2.5.1 has these modules built in, and the setup adds no
+<code>loadKernelModules</code> line there.</p>
+<h3 id="windows-gpu">The graphics card on Windows<a class="anchor" href="#windows-gpu" aria-label="Link to The graphics card on Windows">#</a></h3>
+<p>Wazza OS draws its VMs' screens on the PC's graphics card through WSL's GPU support (<code>/dev/dxg</code> and Mesa's
+d3d12 driver, on your card maker's Windows driver), and apps in the VMs are set to use the card through OpenGL on it.
+More: <a href="gpu-apps.html">Desktop apps and the GPU</a>.</p>
+<h3 id="windows-firewall">Remote Control and Windows' firewall<a class="anchor" href="#windows-firewall" aria-label="Link to Remote Control and Windows&#x27; firewall">#</a></h3>
+<p>Windows' Hyper-V firewall drops what other devices send to WSL unless a rule lets it in. In its one administrator step the
+setup adds an inbound rule for WSL only, named <code>WazzaOS-RemoteControl-UDP</code> (shown as <em>Wazza OS Remote Control
+(UDP …)</em>): UDP ports 47230 to 47237, Remote Control's direct path. On a PC that had WSL already, Windows asks for an
+administrator once for it. If that prompt is refused, the setup goes on and Remote Control goes through the relay; open the
+setup again and answer Yes for the direct path.</p>
+<h3 id="windows-resources">Choose the CPUs, the memory and the graphics card<a class="anchor" href="#windows-resources" aria-label="Link to Choose the CPUs, the memory and the graphics card">#</a></h3>
+<p>At the first start, one page shows this PC's CPUs and memory and asks what Wazza OS gets: the CPUs, the memory (in GB)
+and, on a PC with more than one, the graphics card. The default is WSL 2's own: every CPU, half the memory and Windows' own
+graphics card. <span class="ui">Keep as they are</span> keeps it. Later, the same page opens from
+<span class="ui">Settings › This computer</span>: the row <em>CPUs, memory and graphics card from Windows</em> has a
+<span class="ui">Choose in Windows</span> button. WSL 2 takes new CPUs or memory only when it starts again, so the page says
+first that Wazza OS closes (it shuts its VMs down), that your other WSL 2 distributions close too, and that Wazza OS opens
+again, and its button says <span class="ui">Restart WSL 2 and use these</span>. Another graphics card only restarts Wazza OS.
+On a PC with less than about 12 GB of memory the page says that the VM starts with less memory and runs slower.</p>
+<h3 id="windows-distribution">Inside the WazzaOS distribution<a class="anchor" href="#windows-distribution" aria-label="Link to Inside the WazzaOS distribution">#</a></h3>
+<p>The distribution's own <code>/etc/wsl.conf</code> applies to <code>WazzaOS</code> only:</p>
+<pre><code>[user]
+default = wazza
+[automount]
+options = "uid=1000,gid=1000,umask=022,fmask=111"</code></pre>
+<p>Your Windows drives are under <code>/mnt/c</code>, <code>/mnt/d</code> and so on, owned by Wazza OS's user: folders 755,
+files 644 without the execute bit, so no Windows file runs as a program in Wazza OS. What Wazza OS may do with them is
+your answer below, never the mount's.</p>
+<h3 id="windows-files">Your Windows files<a class="anchor" href="#windows-files" aria-label="Link to Your Windows files">#</a></h3>
+<p>Wazza OS's Explorer shows your Windows folder, <code>C:\Users\</code><em>you</em>, as <em>This computer</em> once you
+answer its one question: read only, read and write, or no. Until then, and while the answer is <em>Read only</em>,
+Wazza OS and its agents write nothing there; you still edit your files in your own Windows apps. With <em>Read and
+write</em> they may change them too, and <em>No</em> hides them. Change the answer in <span class="ui">Settings › Files &amp; sharing › Windows files</span>. Documents and
+media open in their own Windows app; programs, scripts, installers and shortcuts are never opened.</p>
+<h3 id="windows-computer-check">The computer check on Windows<a class="anchor" href="#windows-computer-check" aria-label="Link to The computer check on Windows">#</a></h3>
+<ul>
+  <li><p><em>KVM</em>: when WSL has not loaded the KVM module, the row has a <span class="ui">Load KVM</span> button. Wazza OS
+  then has WSL's administrator load it and checks again.</p></li>
+  <li><p><em>Graphics driver</em>: names WSL's GPU, the PC's graphics card through Mesa's d3d12 driver. WSL's virtual
+  <code>vgem</code> device and a driver that draws on the processor never count as a GPU. When the VM's screen cannot be
+  drawn on the card, VMs start with software graphics, and the row says so with the fix.</p></li>
+  <li><p><em>User session</em>: WSL runs Wazza OS without systemd by its own design; the row says how the VMs run there,
+  nothing is missing.</p></li>
+</ul>
+<h3 id="windows-no-virtualization">When Windows gives WSL no virtualization<a class="anchor" href="#windows-no-virtualization" aria-label="Link to When Windows gives WSL no virtualization">#</a></h3>
+<p>Then the computer check says <em>Windows gives WSL no virtualization</em>, and the VMs do not start. The cause is one of
+these:</p>
+<ul>
+  <li><p>Virtualization is off in the PC's firmware. Restart into the firmware settings (UEFI or BIOS), turn on Intel VT-x
+  (Intel Virtualization Technology) or AMD-V (SVM Mode), save, and start Windows again. When it is on,
+  <span class="ui">Task Manager › Performance › CPU</span> shows <em>Virtualization: Enabled</em>.</p></li>
+  <li><p>Windows itself runs in a VM, as on a cloud PC or in a VM on another computer. The program that runs that VM must
+  pass nested virtualization to it; many cannot.</p></li>
+  <li><p>A Windows update turned it off. One Windows update turned nested virtualization off for WSL on some AMD PCs, and a
+  later one fixed it: install the latest updates in <span class="ui">Settings › Windows Update</span> and restart.</p></li>
+</ul>
+
+<p>To update Wazza OS on Windows, run the new version's setup program. It closes Wazza OS, updates it inside its WSL distribution
+and keeps your VMs, Chats, settings, models and keys. If any step fails, the version you had comes back as it was, with all
+your files. The same version again changes nothing.</p>
+
+<p>To remove it: <span class="ui">Settings › Apps › Installed apps › Wazza OS › Uninstall</span>. It removes its files, its icons and its WSL
+distribution. To use it from your phone or another computer: <a href="remote-control.html">Remote Control</a>. Wazza OS in
+Docker Desktop on Windows: <a href="docker.html">In Docker</a>.</p>
+
 <h2 id="start-wazza-os">Start Wazza OS<a class="anchor" href="#start-wazza-os" aria-label="Link to Start Wazza OS">#</a></h2>
 <p>Open <strong>Wazza OS</strong> from your app menu (Activities, the application launcher, or the start menu of your
-desktop). Or, in a terminal of your desktop session, run one of these (they are the same program):</p>
-<pre><code><span class="prompt">$ </span><span class="cmd">wazzaos</span></code></pre>
-<p><code>wazza-os</code> and <code>wazza</code> work too. Only one Wazza OS runs per user: starting it again while it runs
+desktop). Or, in a terminal of your desktop session, run:</p>
+<pre><code><span class="prompt">$ </span><span class="cmd">wazza</span></code></pre>
+<p><code>wazzaos</code> and <code>wazza-os</code> work too (they are the same program). The Snap starts with
+<code>wazza-os</code>, the Flatpak with <code>flatpak run app.wazza.vm</code>, and an AppImage when you run its file. On
+Windows, open <strong>Wazza OS</strong> from the Start menu. Only one Wazza OS runs per user: starting it again while it runs
 goes to the one already running. The very first start shows six setup steps: <a href="first-start.html">The first start</a>.</p>
 
 <h3 id="move-to-a-new-computer">Move to a new computer<a class="anchor" href="#move-to-a-new-computer" aria-label="Link to Move to a new computer">#</a></h3>
 <p>To take your VM with you: on the old computer, back up vm-1 (<a href="settings-vms.html#backups">Settings › Virtual
 machines</a>, <span class="ui">Back up</span> on its row) and copy the zip from Downloads to the new computer. Install
 Wazza OS there, then on its first start click <span class="ui">Start from a backup…</span> and pick the zip: vm-1
-starts as it was, with the setup skipped (<a href="first-start.html#start-from-a-backup">The first start › Start from a
+starts as it was, without the setup steps (<a href="first-start.html#start-from-a-backup">The first start › Start from a
 backup</a>).</p>
 
 <h2 id="update-wazza-os">Update Wazza OS<a class="anchor" href="#update-wazza-os" aria-label="Link to Update Wazza OS">#</a></h2>
-<p>Three ways, all keep your VMs, Chats, sign-ins and settings:</p>
+<p>The deb, rpm, Arch and tar installs update in three ways, all keep your VMs, Chats, sign-ins and settings:</p>
 <ul>
   <li><strong>From Wazza OS</strong>: Home › Update shows a new version as soon as it is out (it checks every hour);
-  click <span class="ui">Download Update</span>, then <span class="ui">Install Now</span> (<a href="update.html">The Update page</a>).</li>
+  click <span class="ui">Download Update</span>, then <span class="ui">Install Now</span> (<a href="update.html">The Update page</a>).
+  Every update is signed twice, with Ed25519 and SLH-DSA, and installs only when both signatures verify.</li>
   <li><strong>With your package manager</strong>: install a new package file (the install command leaves the one it downloads in
   <code>/var/tmp/wazza-install</code>) exactly as above, over the installed one (<code>sudo apt install ./new.deb</code>, <code>sudo dnf install ./new.rpm</code>,
   <code>sudo pacman -U ./new.pkg.tar.zst</code>, or the new tarball's <code>sudo ./install.sh</code>). Then quit and
@@ -207,9 +486,15 @@ backup</a>).</p>
   <li><strong>With the install command</strong>: run it again (<a href="#install-with-one-command">Install with one
   command</a>): it installs the newest version over yours. Then quit and start Wazza OS.</li>
 </ul>
+<p>The other formats update the way they were installed (<a href="#more-ways-to-install">More ways to install on
+Linux</a>): an AppImage, by downloading the new file and replacing the old one; a Snap, by installing the new
+<code>.snap</code> file with the same command; a Flatpak, by building the new version's manifest the same way; Nix and
+Homebrew, as their sections say. On Windows, run the new version's setup program
+(<a href="#windows-11">On Windows 11</a>). A Docker image updates by the new image file (<a href="docker.html">In
+Docker</a>).</p>
 <div class="danger"><span class="callout-title">Never uninstall to update</span>
-<p>Removing the package deletes your Wazza OS data (below). To update, or to go back to an older version, install the
-other package over the one you have.</p></div>
+<p>Never uninstall to update: removing the package deletes your Wazza OS data. To update, or to go back to an older
+version, install the other package over the one you have.</p></div>
 <p>Going back to an older version is a downgrade: Debian and Ubuntu do it with
 <code>sudo apt install --allow-downgrades ./older.deb</code>; Fedora with <code>sudo dnf downgrade ./older.rpm</code>;
 Arch with <code>sudo pacman -U ./older.pkg.tar.zst</code>.</p>
@@ -221,24 +506,32 @@ Arch with <code>sudo pacman -U ./older.pkg.tar.zst</code>.</p>
 (Documents, Downloads, Desktop…) stay, including <code>Downloads/From the VM</code> and VM backups. Back up a VM you
 want to keep first (<a href="settings-vms.html#backups">Virtual machines › Backups</a>).</p></div>
 <div class="table-wrap"><table>
-<thead><tr><th>System</th><th>Command</th></tr></thead>
+<thead><tr><th>Installed as</th><th>Remove it with</th></tr></thead>
 <tbody>
-<tr><td>Ubuntu, Debian</td><td><code>sudo apt remove wazza-os</code></td></tr>
-<tr><td>Fedora</td><td><code>sudo dnf remove wazza-os</code></td></tr>
-<tr><td>openSUSE</td><td><code>sudo zypper remove wazza-os</code></td></tr>
-<tr><td>Arch</td><td><code>sudo pacman -R wazza-os</code></td></tr>
-<tr><td>Tarball</td><td><code>sudo ./uninstall.sh</code> (in the unpacked folder)</td></tr>
-<tr><td>Any of them</td><td><code>sudo wazzaos --uninstall</code>: removes Wazza OS with the system that installed it
+<tr><td>deb (Debian, Ubuntu)</td><td><code>sudo apt remove wazza-os</code></td></tr>
+<tr><td>rpm (Fedora)</td><td><code>sudo dnf remove wazza-os</code></td></tr>
+<tr><td>rpm (openSUSE, also built from the OBS files)</td><td><code>sudo zypper remove wazza-os</code></td></tr>
+<tr><td>Arch Linux (also built from the AUR files)</td><td><code>sudo pacman -R wazza-os</code></td></tr>
+<tr><td>tar</td><td><code>sudo wazzaos --uninstall</code>, or <code>sudo ./uninstall.sh</code> in the unpacked folder</td></tr>
+<tr><td>AppImage</td><td>delete the file</td></tr>
+<tr><td>Snap</td><td><code>sudo snap remove wazza-os</code></td></tr>
+<tr><td>Flatpak</td><td><code>flatpak uninstall --user app.wazza.vm</code></td></tr>
+<tr><td>Nix</td><td><code>nix profile remove wazza-os</code></td></tr>
+<tr><td>Homebrew</td><td><code>brew uninstall --cask wazza-os</code></td></tr>
+<tr><td>Windows 11</td><td><span class="ui">Settings › Apps › Installed apps › Wazza OS › Uninstall</span></td></tr>
+<tr><td>Docker</td><td>the steps in <a href="docker.html">In Docker</a></td></tr>
+<tr><td>Any system package</td><td><code>sudo wazzaos --uninstall</code>: removes Wazza OS with the system that installed it
 (apt, dnf, zypper, pacman or the tarball's uninstaller), naming each folder it deletes with its size</td></tr>
 </tbody></table></div>
+<p>Never uninstall to update: removing the package deletes your Wazza OS data.</p>
 <p>To erase Wazza OS's data but keep it installed (a fresh start), use
 <a href="settings-computer.html#remove-all-data">Settings › This computer › Remove all data</a> instead.</p>
 </article>
 <!-- BOTTOM:BEGIN -->
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="quick-start.html" rel="prev"><span class="dir">← Previous</span>Quick start</a><a class="next" href="first-start.html" rel="next"><span class="dir">Next →</span>The first start</a></nav>
-<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.4 (build 0a28259d7721) · screenshots from a test computer running Wazza OS 0.2.0.</p>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.5 · screenshots from a test computer running Wazza OS 0.2.0.</p>
 </main>
-<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#what-your-computer-needs">What your computer needs</a></li><li class="lvl2"><a href="#install-with-one-command">Install with one command</a></li><li class="lvl2"><a href="#install">Install a downloaded package</a></li><li class="lvl3"><a href="#ubuntu-and-debian">Ubuntu and Debian</a></li><li class="lvl3"><a href="#fedora">Fedora</a></li><li class="lvl3"><a href="#opensuse">openSUSE</a></li><li class="lvl3"><a href="#arch">Arch and Arch-based systems</a></li><li class="lvl3"><a href="#any-other-linux-tarball">Any other Linux (tarball)</a></li><li class="lvl3"><a href="#what-the-packages-bring">What the packages bring</a></li><li class="lvl2"><a href="#start-wazza-os">Start Wazza OS</a></li><li class="lvl3"><a href="#move-to-a-new-computer">Move to a new computer</a></li><li class="lvl2"><a href="#update-wazza-os">Update Wazza OS</a></li><li class="lvl2"><a href="#remove-wazza-os">Remove Wazza OS</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#what-your-computer-needs">What your computer needs</a></li><li class="lvl2"><a href="#install-with-one-command">Install with one command</a></li><li class="lvl2"><a href="#download-files">Download Wazza OS 0.3.5</a></li><li class="lvl2"><a href="#install">Install a downloaded package</a></li><li class="lvl3"><a href="#ubuntu-and-debian">Ubuntu and Debian</a></li><li class="lvl3"><a href="#fedora">Fedora</a></li><li class="lvl3"><a href="#opensuse">openSUSE</a></li><li class="lvl3"><a href="#arch">Arch and Arch-based systems</a></li><li class="lvl3"><a href="#any-other-linux-tarball">Any other Linux (tarball)</a></li><li class="lvl3"><a href="#what-the-packages-bring">What the packages bring</a></li><li class="lvl2"><a href="#more-ways-to-install">More ways to install on Linux</a></li><li class="lvl3"><a href="#appimage">AppImage</a></li><li class="lvl3"><a href="#snap">Snap</a></li><li class="lvl3"><a href="#flatpak">Flatpak</a></li><li class="lvl3"><a href="#nix">Nix and NixOS</a></li><li class="lvl3"><a href="#homebrew">Homebrew (Linux)</a></li><li class="lvl3"><a href="#build-it-yourself">Build the package yourself: AUR and OBS</a></li><li class="lvl2"><a href="#windows-11">On Windows 11</a></li><li class="lvl3"><a href="#windows-needs">What Windows needs</a></li><li class="lvl3"><a href="#windows-wslconfig">What the setup adds to .wslconfig</a></li><li class="lvl3"><a href="#windows-gpu">The graphics card on Windows</a></li><li class="lvl3"><a href="#windows-firewall">Remote Control and Windows&#x27; firewall</a></li><li class="lvl3"><a href="#windows-resources">Choose the CPUs, the memory and the graphics card</a></li><li class="lvl3"><a href="#windows-distribution">Inside the WazzaOS distribution</a></li><li class="lvl3"><a href="#windows-files">Your Windows files</a></li><li class="lvl3"><a href="#windows-computer-check">The computer check on Windows</a></li><li class="lvl3"><a href="#windows-no-virtualization">When Windows gives WSL no virtualization</a></li><li class="lvl2"><a href="#start-wazza-os">Start Wazza OS</a></li><li class="lvl3"><a href="#move-to-a-new-computer">Move to a new computer</a></li><li class="lvl2"><a href="#update-wazza-os">Update Wazza OS</a></li><li class="lvl2"><a href="#remove-wazza-os">Remove Wazza OS</a></li></ul></aside>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/manual.js"></script>

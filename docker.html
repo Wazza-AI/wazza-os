@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wazza OS in Docker · Wazza OS manual</title>
+<meta name="description" content="Run Wazza OS in Docker: the 12 images and their downloads (CPU, AMD or NVIDIA graphics; your screen or its own virtual screen; a classic container or a microVM), loading and starting them on Linux, Windows 11 and macOS, the Mac and Windows setup, sound and microphone, pairing with Remote Control, the MCP, stopping, updating and removing.">
+<meta name="keywords" content="docker, container, image, docker load, download, tar, docker desktop, wsl, wslg, windows, mac, macos, xquartz, pulseaudio, microvm, wazza-krun, headless, gui, gpu, amd, intel, nvidia, nvidia container toolkit, kvm, start line, run line, sound, microphone, volume, wazza-home, WazzaOS-Docker, remote control, pair, mcp, update, remove">
+<!-- HEAD:BEGIN -->
+<link rel="canonical" href="https://os-guide.wazza.ai/docker.html">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/manual.css">
+<script>(function(){var t=null;try{t=localStorage.getItem('wazza-manual-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<!-- HEAD:END -->
+</head>
+<body>
+<!-- TOP:BEGIN -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<button type="button" class="icon-btn menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Show the manual's pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" href="https://os.wazza.ai/" title="The Wazza OS website"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Wazza OS</span></a>
+<a class="brand-sub" href="index.html">User guide</a>
+<span class="topbar-spacer"></span>
+<a class="head-signin" href="https://app.wazza.ai/auth/login" title="Sign in to your Wazza account (Wazza OS, Wazza Pro)">Sign in</a>
+<div class="search" role="search"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input id="search-input" type="search" placeholder="Search the manual" autocomplete="off" spellcheck="false" aria-label="Search the manual" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list"><kbd aria-hidden="true">/</kbd><ul id="search-results" class="search-results" role="listbox" hidden></ul></div>
+<button type="button" class="icon-btn theme-btn" aria-pressed="false" aria-label="Switch to light mode" title="Switch to light mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Manual">
+<div class="nav-group"><p class="nav-group-title">Start here</p><ul>
+<li><a href="index.html">Wazza OS: download, install, connect</a></li>
+<li><a href="quick-start.html">Quick start</a></li>
+<li><a href="install.html">Install, update, remove</a></li>
+<li><a href="first-start.html">The first start</a></li>
+<li><a href="window.html">Getting around</a></li>
+<li><a href="whats-new.html">What&#x27;s new</a></li>
+</ul></div>
+<div class="nav-group"><p class="nav-group-title">Work with agents</p><ul>
+<li><a href="chats.html">Chats, agents and models</a></li>
+<li><a href="parallel-tabs.html">Several agents at once</a></li>
+<li><a href="work-shapes.html">How agents split the work</a></li>
+<li><a href="signin.html">Sign in, plans and API keys</a></li>
+<li><a href="drive.html">Drive: agents on screen</a></li>
+<li><a href="computer-control.html">Computer Control</a></li>
+<li><a href="voice.html">Voice: talk to your agents</a></li>
+<li><a href="skills.html">Skills, learning and personas</a></li>
+</ul></div>
+<div class="nav-group"><p class="nav-group-title">Apps and files</p><ul>
+<li><a href="apps.html">Apps and tabs</a></li>
+<li><a href="work-apps.html">Apps for your work</a></li>
+<li><a href="gpu-apps.html">Desktop apps and the GPU</a></li>
+<li><a href="custom-apps.html">Add your own apps</a></li>
+<li><a href="files.html">Files and sharing</a></li>
+<li><a href="files-move.html">Move files</a></li>
+</ul></div>
+<div class="nav-group"><p class="nav-group-title">Connect and automate</p><ul>
+<li><a href="remote-control.html">Remote Control: phone, tablet, browser</a></li>
+<li><a href="mcp.html">The Wazza OS MCP</a></li>
+<li><a href="mcp-tools.html">Every MCP tool</a></li>
+<li><a href="cli.html">The command line</a></li>
+<li><a href="cli-server.html">On a server (virtual screen)</a></li>
+<li><a href="docker.html" aria-current="page">In Docker</a></li>
+</ul></div>
+<div class="nav-group"><p class="nav-group-title">Settings</p><ul>
+<li><a href="settings-general.html">General</a></li>
+<li><a href="settings-vms.html">Virtual machines</a></li>
+<li><a href="settings-resources.html">VM resources</a></li>
+<li><a href="settings-chats.html">Chats &amp; agents</a></li>
+<li><a href="settings-skills.html">Skills &amp; learning</a></li>
+<li><a href="settings-files.html">Files &amp; sharing</a></li>
+<li><a href="settings-sync.html">Sync &amp; team</a></li>
+<li><a href="settings-computer.html">This computer</a></li>
+<li><a href="update.html">The Update page</a></li>
+</ul></div>
+<div class="nav-group"><p class="nav-group-title">How it behaves</p><ul>
+<li><a href="privacy-security.html">Privacy and security</a></li>
+<li><a href="memory-cpu.html">Memory, CPU and disk</a></li>
+</ul></div>
+<div class="nav-group"><p class="nav-group-title">Help</p><ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+</ul></div>
+</nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">User guide</a></li><li>Connect and automate</li><li aria-current="page">In Docker</li></ol></nav>
+<div class="toc-inline"><details><summary>On this page</summary><ul><li class="lvl2"><a href="#choose-an-image">Choose an image</a></li><li class="lvl2"><a href="#what-the-computer-needs">What the computer needs</a></li><li class="lvl2"><a href="#run-it">Load and start it</a></li><li class="lvl3"><a href="#start-on-linux">Linux (any image)</a></li><li class="lvl3"><a href="#start-on-windows-11">Windows 11 (cpu-container-gui or cpu-container-headless)</a></li><li class="lvl3"><a href="#start-on-a-mac">Mac (cpu-container-gui or cpu-container-headless)</a></li><li class="lvl3"><a href="#what-the-start-line-does">What the start line does, and why</a></li><li class="lvl2"><a href="#on-a-mac">On a Mac</a></li><li class="lvl2"><a href="#on-windows">On Windows</a></li><li class="lvl2"><a href="#sound-and-microphone">Sound and microphone</a></li><li class="lvl2"><a href="#use-it">Use it</a></li><li class="lvl2"><a href="#stop-update-remove">Stop, update, remove</a></li><li class="lvl2"><a href="#when-something-is-wrong">When something is wrong</a></li></ul></details></div>
+<!-- TOP:END -->
+<article class="doc">
+<h1>Wazza OS in Docker</h1>
+<p class="lead">Wazza OS also comes as 12 Docker images: the whole Wazza OS (Studio, its VM, its apps and its agents) in a
+container, for 64-bit Intel or AMD computers. A <em>gui</em> image shows Wazza OS's window on your screen (Linux, Windows 11
+with Docker Desktop, a Mac with Docker Desktop); a <em>headless</em> image brings its own <a href="cli-server.html">virtual
+screen</a> for a server, and you open it with <a href="remote-control.html">Wazza OS Remote Control</a> or drive it with
+<a href="cli.html">the command line</a>.</p>
+
+<div class="facts">
+  <div class="fact"><b>What</b><span>Wazza OS in a container image, one per graphics and screen</span></div>
+  <div class="fact"><b>Why</b><span>One command on any computer with Docker; a server or a cloud machine</span></div>
+  <div class="fact"><b>Who</b><span>Admins, developers, teams</span></div>
+  <div class="fact"><b>Where</b><span>One file per image: <code>docker load</code>, then the start line it carries</span></div>
+</div>
+
+<h2 id="choose-an-image">Choose an image<a class="anchor" href="#choose-an-image" aria-label="Link to Choose an image">#</a></h2>
+<p>Each image is one file of about 1.9 GB that holds that image alone, so you download only the one you need. Click an
+image's name below to download its file,
+<code>wazza-os-docker-&lt;image&gt;_0.3.5+git.z1797325001.6606381269b4_amd64.tar</code>. The name says what the image is:</p>
+<ul>
+  <li>the graphics: <code>cpu</code> (the processor, no graphics card needed), <code>amd</code> (the computer's AMD or Intel
+  graphics card) or <code>nvidia</code> (an NVIDIA graphics card);</li>
+  <li><code>container</code>: Wazza OS runs in the container itself. <code>microvm</code>: Wazza OS runs in a microVM with
+  its own kernel inside the container; the AMD and NVIDIA microVM images draw on the graphics card through Vulkan;</li>
+  <li><code>gui</code>: Wazza OS's window opens on your screen. <code>headless</code>: its own virtual screen, for servers
+  and cloud machines; it has no window of its own, and you open it with Wazza OS Remote Control.</li>
+</ul>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>Image</th><th>What it is</th><th>Runs on</th></tr></thead>
+<tbody>
+<tr><td data-label="Image"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-cpu-container-gui_0.3.5+git.z1797325001.6606381269b4_amd64.tar"><code>cpu-container-gui</code></a></td><td data-label="What it is">A window on your screen, graphics on the processor</td><td data-label="Runs on">Linux; Windows 11 (Docker Desktop with WSL 2 and WSLg); Mac (Docker Desktop with XQuartz)</td></tr>
+<tr><td data-label="Image"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-cpu-container-headless_0.3.5+git.z1797325001.6606381269b4_amd64.tar"><code>cpu-container-headless</code></a></td><td data-label="What it is">Its own virtual screen (servers), no graphics card</td><td data-label="Runs on">Linux servers and cloud machines; on Windows 11 and Mac, watched through Wazza OS Remote Control</td></tr>
+<tr><td data-label="Image"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-amd-container-gui_0.3.5+git.z1797325001.6606381269b4_amd64.tar"><code>amd-container-gui</code></a></td><td data-label="What it is">Your screen, the computer's AMD or Intel graphics card</td><td data-label="Runs on">Linux</td></tr>
+<tr><td data-label="Image"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-amd-container-headless_0.3.5+git.z1797325001.6606381269b4_amd64.tar"><code>amd-container-headless</code></a></td><td data-label="What it is">Its own virtual screen, AMD or Intel graphics card</td><td data-label="Runs on">Linux</td></tr>
+<tr><td data-label="Image"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-nvidia-container-gui_0.3.5+git.z1797325001.6606381269b4_amd64.tar"><code>nvidia-container-gui</code></a></td><td data-label="What it is">Your screen, NVIDIA graphics card (NVIDIA Container Toolkit)</td><td data-label="Runs on">Linux</td></tr>
+<tr><td data-label="Image"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-nvidia-container-headless_0.3.5+git.z1797325001.6606381269b4_amd64.tar"><code>nvidia-container-headless</code></a></td><td data-label="What it is">Its own virtual screen, NVIDIA graphics card</td><td data-label="Runs on">Linux</td></tr>
+<tr><td data-label="Image"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-cpu-microvm-gui_0.3.5+git.z1797325001.6606381269b4_amd64.tar"><code>cpu-microvm-gui</code></a></td><td data-label="What it is">Wazza OS in a microVM with its own kernel inside the container, on your screen, graphics on the processor</td><td data-label="Runs on">Linux with <code>/dev/kvm</code></td></tr>
+<tr><td data-label="Image"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-cpu-microvm-headless_0.3.5+git.z1797325001.6606381269b4_amd64.tar"><code>cpu-microvm-headless</code></a></td><td data-label="What it is">The same microVM with its own virtual screen</td><td data-label="Runs on">Linux with <code>/dev/kvm</code></td></tr>
+<tr><td data-label="Image"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-amd-microvm-gui_0.3.5+git.z1797325001.6606381269b4_amd64.tar"><code>amd-microvm-gui</code></a></td><td data-label="What it is">The microVM drawing on the AMD or Intel graphics card through Vulkan, on your screen</td><td data-label="Runs on">Linux with <code>/dev/kvm</code></td></tr>
+<tr><td data-label="Image"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-amd-microvm-headless_0.3.5+git.z1797325001.6606381269b4_amd64.tar"><code>amd-microvm-headless</code></a></td><td data-label="What it is">The same, with its own virtual screen</td><td data-label="Runs on">Linux with <code>/dev/kvm</code></td></tr>
+<tr><td data-label="Image"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-nvidia-microvm-gui_0.3.5+git.z1797325001.6606381269b4_amd64.tar"><code>nvidia-microvm-gui</code></a></td><td data-label="What it is">The microVM drawing on the NVIDIA graphics card through Vulkan, on your screen</td><td data-label="Runs on">Linux with <code>/dev/kvm</code></td></tr>
+<tr><td data-label="Image"><a href="https://os-downloads.wazza.ai/download/0.3.5-git.z1797325001.6606381269b4/wazza-os-docker-nvidia-microvm-headless_0.3.5+git.z1797325001.6606381269b4_amd64.tar"><code>nvidia-microvm-headless</code></a></td><td data-label="What it is">The same, with its own virtual screen</td><td data-label="Runs on">Linux with <code>/dev/kvm</code></td></tr>
+</tbody></table></div>
+<p>On a Mac, take <code>cpu-container-gui</code> or <code>cpu-container-headless</code>: Docker Desktop on a Mac gives a
+container no graphics card and no KVM. A GPU or microVM image started on a Mac prints why it cannot run there and which
+image to take instead. On Windows 11, take one of the same two.</p>
+<p>None of the images asks for an administrator step on the computer for the VM's screen: it works with the computer's own
+network settings.</p>
+
+<h2 id="what-the-computer-needs">What the computer needs<a class="anchor" href="#what-the-computer-needs" aria-label="Link to What the computer needs">#</a></h2>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>Computer</th><th>Needs</th><th>Then</th></tr></thead>
+<tbody>
+<tr><td data-label="Computer">Linux</td><td data-label="Needs">Docker Engine (or Docker Desktop) on a 64-bit Intel or AMD computer, with <code>/dev/kvm</code>
+(virtualization turned on) for every image. A <code>gui</code> image: your desktop's display (X11 or Xwayland) and its
+sound server (PulseAudio or PipeWire).</td><td data-label="Then">The whole Wazza OS: Studio, the VM, its apps, the agents</td></tr>
+<tr><td data-label="Computer">Windows 11</td><td data-label="Needs">Docker Desktop with WSL 2. Its VMs need virtualization turned on in the computer's
+firmware settings (see <a href="#on-windows">On Windows</a>).</td><td data-label="Then">The whole Wazza OS with virtualization on; Studio without VMs otherwise, and the line says
+what to switch on</td></tr>
+<tr><td data-label="Computer">Mac</td><td data-label="Needs">Docker Desktop, plus XQuartz for <code>gui</code> (see <a href="#on-a-mac">On a Mac</a>).</td><td data-label="Then">Studio, Chats and the agents, on the processor, without VMs. The whole Wazza OS from a Mac: the
+Wazza OS Remote Control app, driving Wazza OS on a Linux or cloud computer.</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Graphics cards:</strong> the NVIDIA images need the NVIDIA driver and the NVIDIA Container Toolkit; the AMD
+  images need AMD or Intel graphics (<code>/dev/dri</code>).</li>
+  <li><strong>Memory:</strong> the start line lets the container use up to 10 GB (8 GB on a Mac).</li>
+  <li><strong>Disk:</strong> each file is about 1.9 GB to download.</li>
+</ul>
+<p>Inside the container, the check tells what is there and what is missing, in the words of the place it runs:</p>
+<pre><code><span class="prompt">$ </span><span class="cmd">docker exec -u wazza wazza wazza-os --check</span></code></pre>
+
+<h2 id="run-it">Load and start it<a class="anchor" href="#run-it" aria-label="Link to Load and start it">#</a></h2>
+<p>Every image carries its own start line for Linux. Only <code>cpu-container-gui</code> and
+<code>cpu-container-headless</code> also carry the start lines for Windows and Mac. The other 10 images have no Windows
+line, and their Mac line only says why the image cannot run on a Mac and which image to take instead. Download the image's
+file, then run these two lines
+in the folder that holds it, with the image's name (for example <code>cpu-container-gui</code>) in place of
+<code>&lt;image&gt;</code>.</p>
+<h3 id="start-on-linux">Linux (any image)<a class="anchor" href="#start-on-linux" aria-label="Link to Linux (any image)">#</a></h3>
+<pre><code><span class="prompt">$ </span><span class="cmd">docker load -i wazza-os-docker-&lt;image&gt;_0.3.5+git.z1797325001.6606381269b4_amd64.tar</span>
+<span class="prompt">$ </span><span class="cmd">sh -c "$(docker inspect --format '{{index .Config.Labels "app.wazza.run.linux"}}' wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt;)"</span></code></pre>
+<p>On Linux, every image needs <code>/dev/kvm</code> (virtualization turned on). The NVIDIA images also need the NVIDIA
+Container Toolkit.</p>
+<h3 id="start-on-windows-11">Windows 11 (cpu-container-gui or cpu-container-headless)<a class="anchor" href="#start-on-windows-11" aria-label="Link to Windows 11 (cpu-container-gui or cpu-container-headless)">#</a></h3>
+<p>With Docker Desktop and WSL 2, in PowerShell:</p>
+<pre><code><span class="prompt">PS&gt; </span><span class="cmd">docker load -i wazza-os-docker-&lt;image&gt;_0.3.5+git.z1797325001.6606381269b4_amd64.tar</span>
+<span class="prompt">PS&gt; </span><span class="cmd">(docker inspect wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt; | ConvertFrom-Json).Config.Labels.'app.wazza.run.windows' | Invoke-Expression</span></code></pre>
+<h3 id="start-on-a-mac">Mac (cpu-container-gui or cpu-container-headless)<a class="anchor" href="#start-on-a-mac" aria-label="Link to Mac (cpu-container-gui or cpu-container-headless)">#</a></h3>
+<p>With Docker Desktop, in Terminal. For the <code>gui</code> window, open XQuartz first (see <a href="#on-a-mac">On a Mac</a>).</p>
+<pre><code><span class="prompt">$ </span><span class="cmd">docker load -i wazza-os-docker-&lt;image&gt;_0.3.5+git.z1797325001.6606381269b4_amd64.tar</span>
+<span class="prompt">$ </span><span class="cmd">sh -c "$(docker inspect --format '{{index .Config.Labels "app.wazza.run.macos"}}' wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt;)"</span></code></pre>
+<p>A <code>gui</code> image's window opens on the screen when the start line runs. The <code>headless</code> images have no
+window of their own: open them with Wazza OS Remote Control (see <a href="#use-it">Use it</a>).</p>
+
+<h3 id="what-the-start-line-does">What the start line does, and why<a class="anchor" href="#what-the-start-line-does" aria-label="Link to What the start line does, and why">#</a></h3>
+<ul>
+<li>Wazza OS runs as <b>you</b> (<code>WAZZA_UID</code>, <code>WAZZA_GID</code>): its files in the container's home are
+yours, in the folder <code>WazzaOS-Docker</code> of your home. A headless image keeps its home in the Docker volume
+<code>wazza-home</code> instead, and starts again with Docker (<code>--restart unless-stopped</code>).</li>
+<li>Your display (<code>DISPLAY</code>, the X socket folder read-only, your X authority file) and your sound server's
+folder, for the window, the sound and the microphone.</li>
+<li><code>--device /dev/kvm</code> for the VM; an AMD image also passes every render node of the computer
+(<code>/dev/dri/renderD*</code>), an NVIDIA image the NVIDIA device: CDI <code>nvidia.com/gpu=all</code> where the engine resolves it (Docker 28.2 or later, Podman), else <code>--gpus all</code>, which every Docker since 19.03 takes from the NVIDIA Container Toolkit. The CDI way brings the driver's whole graphics part (EGL with its GBM platform, Vulkan). To give it that way to Docker 25 to 28.1, turn CDI on (<code>"features": {"cdi": true}</code> in <code>/etc/docker/daemon.json</code>, then restart Docker); where the toolkit wrote no CDI spec, run <code>sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml</code> once. A driver installed without its graphics part (a server install such as Lambda Stack's <code>nvidia-headless-&lt;series&gt;</code>) gives a container no NVIDIA EGL or Vulkan: install <code>libnvidia-gl-&lt;series&gt;</code> (the <code>-server</code> one for a <code>-server</code> driver); the container says so when it starts.</li>
+<li>A memory limit for the container: up to 10 GB (8 GB on a Mac).</li>
+<li><code>--stop-timeout 120</code>: <code>docker stop</code> gives Wazza OS the time to save and stop its VMs.</li>
+<li>No <code>--privileged</code>, no <code>--user</code>: the image drops to your user itself.</li>
+<li><code>--ipc host</code> on a GUI line on Linux: your desktop's X shared memory (MIT-SHM), so Wazza OS Remote Control
+takes the window at the rate the device asks (120 frames a second at 1080p measured; 20 to 39 without it).</li>
+</ul>
+<p>Optional parts, each on only when you set its variable before the line:</p>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>Variable</th><th>Adds</th><th>For</th></tr></thead>
+<tbody>
+<tr><td data-label="Variable"><code>WAZZA_FUSE=1</code></td><td data-label="Adds">the FUSE device and the right to mount with it</td><td data-label="For">company folders (their mounts need FUSE)</td></tr>
+<tr><td data-label="Variable"><code>WAZZA_REMOTE_UDP_PORT=PORT</code></td><td data-label="Adds">that UDP port published</td><td data-label="For">Wazza OS Remote Control's direct path to a headless image</td></tr>
+</tbody></table></div>
+
+<h2 id="on-a-mac">On a Mac<a class="anchor" href="#on-a-mac" aria-label="Link to On a Mac">#</a></h2>
+<p>A Mac runs <code>cpu-container-gui</code> and <code>cpu-container-headless</code> through Docker Desktop, on the
+processor: Wazza OS runs Studio, Chats and the agents there, without its VMs. Apple silicon Macs run the images as amd64
+through Docker Desktop.</p>
+<p>Before the first start of <code>cpu-container-gui</code>:</p>
+<ol class="steps">
+  <li><p>Install XQuartz from <a href="https://www.xquartz.org/">xquartz.org</a>. In XQuartz, open
+  <span class="ui">Settings › Security</span> and turn on <span class="ui">Allow connections from network clients</span>.
+  Then quit XQuartz and open it again.</p></li>
+  <li><p>For sound (optional), install PulseAudio: with Homebrew on Apple silicon (<code>brew install pulseaudio</code>),
+  or with MacPorts on an Intel Mac (<code>sudo port install pulseaudio</code>). Then run:</p>
+  <pre><code><span class="prompt">$ </span><span class="cmd">pulseaudio --load="module-native-protocol-tcp auth-ip-acl=127.0.0.1" --exit-idle-time=-1 --daemon</span></code></pre>
+  <p>Without PulseAudio, Wazza OS runs without sound.</p></li>
+</ol>
+<p><code>cpu-container-headless</code> needs no XQuartz: pair it with Wazza OS Remote Control (see <a href="#use-it">Use it</a>).</p>
+
+<h2 id="on-windows">On Windows<a class="anchor" href="#on-windows" aria-label="Link to On Windows">#</a></h2>
+<p>On Windows 11, run the start line in PowerShell or in Docker Desktop's terminal.</p>
+<ul>
+  <li>The start line starts Docker Desktop if it is not running.</li>
+  <li>The <code>gui</code> window opens on the Windows desktop through WSLg (part of Windows 11), which also plays the sound.</li>
+  <li>Wazza OS uses the graphics card through WSL 2 when Docker Desktop offers it, and the processor otherwise.</li>
+  <li>Its VMs need Windows 11 with virtualization turned on in the computer's firmware settings. On Windows 10, Wazza OS
+  starts without its VMs.</li>
+  <li>The first start may turn on nested virtualization and restart WSL and Docker Desktop once. The line then adds
+  <code>nestedVirtualization=true</code> under <code>[wsl2]</code> in the <code>.wslconfig</code> file of your user folder,
+  keeps every other line, stops Docker Desktop, shuts WSL down, starts Docker Desktop again and goes on.</li>
+</ul>
+<p>A headless image on Windows or a Mac shows no window there: it runs on its own virtual screen in the container, and you
+watch and drive it with Wazza OS Remote Control.</p>
+
+<h2 id="sound-and-microphone">Sound and microphone<a class="anchor" href="#sound-and-microphone" aria-label="Link to Sound and microphone">#</a></h2>
+<p>Wazza OS plays the VM's sound and its voice, and listens to the microphone, through one sound server: the one of the
+computer that runs the container.</p>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>Where</th><th>How</th></tr></thead>
+<tbody>
+<tr><td data-label="Where">Linux, GUI image</td><td data-label="How">The line binds your sound server's folder (PulseAudio or PipeWire's Pulse server): speakers
+and microphones as in your other apps.</td></tr>
+<tr><td data-label="Where">Windows</td><td data-label="How">The line binds WSLg's sound server: Windows' speakers, and
+its microphone (WSLg's RDPSource: a Windows with no microphone has none).</td></tr>
+<tr><td data-label="Where">Mac</td><td data-label="How">PulseAudio on the Mac with its network module, which the line reaches on the Mac's port 4713
+(see <a href="#on-a-mac">On a Mac</a>; macOS asks once to let PulseAudio use the microphone). Without it, Wazza OS runs
+without sound.</td></tr>
+<tr><td data-label="Where">A microVM image</td><td data-label="How">The same folder as a GUI line, bound at <code>/run/wazza/pulse</code>: the microVM reaches it
+through the container.</td></tr>
+<tr><td data-label="Where">A headless image</td><td data-label="How">No sound server unless you bind one's folder at <code>/run/wazza/pulse</code>, as the GUI line
+does.</td></tr>
+</tbody></table></div>
+<p>A sound server that answers only after the container started serves the VMs started from then on.</p>
+
+<h2 id="use-it">Use it<a class="anchor" href="#use-it" aria-label="Link to Use it">#</a></h2>
+<p>Every image runs as one container named <code>wazza</code>, so one image runs at a time.</p>
+<table>
+<thead><tr><th>To</th><th>Do this</th></tr></thead>
+<tbody>
+<tr><td data-label="To">Open a <code>gui</code> image</td><td data-label="Do this">Nothing to do: its Wazza OS window opens on the screen when the start line runs.</td></tr>
+<tr><td data-label="To">Open a <code>headless</code> image</td><td data-label="Do this">Run <code>docker exec -u wazza wazza wazza remote pair</code> (microVM images: <code>docker exec wazza wazza-krun exec wazza remote pair</code>). It prints a link and a QR code: open the link in a browser on this computer, or scan the code with the <a href="remote-control.html">Remote Control app</a> or a phone's camera. Each code works once, within 2 minutes.</td></tr>
+<tr><td data-label="To">See what it is doing</td><td data-label="Do this"><code>docker logs wazza</code></td></tr>
+<tr><td data-label="To">Let an AI agent use it (MCP, <code>container</code> images)</td><td data-label="Do this"><code>docker exec -i -u wazza wazza wazza-os mcp</code> as the agent's MCP server command (see <a href="mcp.html">The Wazza OS MCP</a>).</td></tr>
+</tbody>
+</table>
+<p>Every command of <a href="cli.html">the command line</a> works inside the container, as its user:</p>
+<pre><code><span class="prompt">$ </span><span class="cmd">docker exec -u wazza wazza wazza --gui status</span>
+<span class="prompt">$ </span><span class="cmd">docker exec -u wazza wazza wazza --gui vm list</span>
+<span class="prompt">$ </span><span class="cmd">docker exec -u wazza wazza sh -c 'wazza --gui screenshot "$HOME/wazza.png"'</span></code></pre>
+<p>In a microVM image, commands run inside the microVM through its launcher:</p>
+<pre><code><span class="prompt">$ </span><span class="cmd">docker exec wazza wazza-krun exec wazza --gui status</span></code></pre>
+<p>Set it up without clicks with <a href="cli.html#set-up-without-clicks">the setup file</a>, as on a server.</p>
+
+<h2 id="stop-update-remove">Stop, update, remove<a class="anchor" href="#stop-update-remove" aria-label="Link to Stop, update, remove">#</a></h2>
+<table>
+<thead><tr><th>To</th><th>Do this</th></tr></thead>
+<tbody>
+<tr><td data-label="To">Stop it</td><td data-label="Do this"><code>docker stop wazza</code>. Wazza OS saves and stops its VMs first.</td></tr>
+<tr><td data-label="To">Start it again</td><td data-label="Do this"><code>docker start wazza</code>. The <code>headless</code> images also start again by themselves whenever Docker starts, unless you stopped them.</td></tr>
+<tr><td data-label="To">Update to a new version</td><td data-label="Do this"><code>docker stop wazza</code>, then <code>docker rm wazza</code>, then <code>docker load -i</code> the new file and run its start line. Your files, VMs and settings stay.</td></tr>
+<tr><td data-label="To">Switch to another image</td><td data-label="Do this"><code>docker stop wazza</code>, then <code>docker rm wazza</code>, then load and start the other image.</td></tr>
+<tr><td data-label="To">Remove it</td><td data-label="Do this"><code>docker stop wazza</code>, then <code>docker rm wazza</code>, then <code>docker image rm wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt; docker.io/daniel0wazza/wazza-os:0.3.5-git.z1797325001.6606381269b4-&lt;image&gt;</code></td></tr>
+<tr><td data-label="To">Find your files</td><td data-label="Do this"><code>gui</code> images: the <code>WazzaOS-Docker</code> folder in your home folder (Windows: <code>%USERPROFILE%\WazzaOS-Docker</code>). <code>headless</code> images: the Docker volume <code>wazza-home</code>.</td></tr>
+<tr><td data-label="To">Delete your files too</td><td data-label="Do this">Delete the <code>WazzaOS-Docker</code> folder (<code>gui</code>), or run <code>docker volume rm wazza-home</code> (<code>headless</code>).</td></tr>
+</tbody>
+</table>
+
+<h2 id="when-something-is-wrong">When something is wrong<a class="anchor" href="#when-something-is-wrong" aria-label="Link to When something is wrong">#</a></h2>
+<p><code>docker logs wazza</code> shows what the image said at its start, and <code>wazza-os --check</code> (above) what is
+missing. Common words:</p>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>It says</th><th>Do</th></tr></thead>
+<tbody>
+<tr><td data-label="It says">HOME … belongs to uid N, not to uid M</td><td data-label="Do">Run with that user's <code>WAZZA_UID</code> and
+<code>WAZZA_GID</code>, or give this user a folder or volume of its own.</td></tr>
+<tr><td data-label="It says">HOME … is not on a volume or a folder of your computer</td><td data-label="Do">Everything is lost with the container: add the
+line's folder or volume.</td></tr>
+<tr><td data-label="It says">/dev/kvm is missing in this container</td><td data-label="Do">Start it with <code>--device /dev/kvm</code> (the line has it) on a computer
+that has <code>/dev/kvm</code>.</td></tr>
+<tr><td data-label="It says">… gives no nested virtualization … (a microVM image)</td><td data-label="Do">Use the container image it names (the same graphics and screen,
+<code>container</code> in place of <code>microvm</code>), or turn nested virtualization on (the <code>kvm_amd</code> or
+<code>kvm_intel</code> module with <code>nested=1</code>).</td></tr>
+</tbody></table></div>
+</article>
+<!-- BOTTOM:BEGIN -->
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="cli-server.html" rel="prev"><span class="dir">← Previous</span>On a server (virtual screen)</a><a class="next" href="settings-general.html" rel="next"><span class="dir">Next →</span>General</a></nav>
+<p class="page-foot">Wazza OS user manual · written for Wazza OS 0.3.5 · screenshots from a test computer running Wazza OS 0.2.0.</p>
+</main>
+<aside class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="lvl2"><a href="#choose-an-image">Choose an image</a></li><li class="lvl2"><a href="#what-the-computer-needs">What the computer needs</a></li><li class="lvl2"><a href="#run-it">Load and start it</a></li><li class="lvl3"><a href="#start-on-linux">Linux (any image)</a></li><li class="lvl3"><a href="#start-on-windows-11">Windows 11 (cpu-container-gui or cpu-container-headless)</a></li><li class="lvl3"><a href="#start-on-a-mac">Mac (cpu-container-gui or cpu-container-headless)</a></li><li class="lvl3"><a href="#what-the-start-line-does">What the start line does, and why</a></li><li class="lvl2"><a href="#on-a-mac">On a Mac</a></li><li class="lvl2"><a href="#on-windows">On Windows</a></li><li class="lvl2"><a href="#sound-and-microphone">Sound and microphone</a></li><li class="lvl2"><a href="#use-it">Use it</a></li><li class="lvl2"><a href="#stop-update-remove">Stop, update, remove</a></li><li class="lvl2"><a href="#when-something-is-wrong">When something is wrong</a></li></ul></aside>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/manual.js"></script>
+<!-- BOTTOM:END -->
+</body>
+</html>
